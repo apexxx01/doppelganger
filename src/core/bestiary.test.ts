@@ -66,7 +66,7 @@ describe('mapViolations — named rule mappings', () => {
 describe('Property 6: Bestiary determinism and ID uniqueness', () => {
   it('JSON.stringify is byte-identical on two calls with the same input', () => {
     fc.assert(
-      fc.property(fc.array(auditResultArb, { maxSize: 10 }), (results) => {
+      fc.property(fc.array(auditResultArb, { maxLength: 10 }), (results) => {
         const first  = JSON.stringify(mapViolations(results));
         const second = JSON.stringify(mapViolations(results));
         expect(first).toBe(second);
@@ -76,7 +76,7 @@ describe('Property 6: Bestiary determinism and ID uniqueness', () => {
 
   it('no two entries share the same earId', () => {
     fc.assert(
-      fc.property(fc.array(auditResultArb, { maxSize: 10 }), (results) => {
+      fc.property(fc.array(auditResultArb, { maxLength: 10 }), (results) => {
         const entries = mapViolations(results);
         const ids = entries.map((e) => e.earId);
         const unique = new Set(ids);
@@ -94,7 +94,7 @@ describe('Property 6: Bestiary determinism and ID uniqueness', () => {
 describe('Property 7: BestiaryEntry shape completeness', () => {
   it('every entry has all required fields with correct types', () => {
     fc.assert(
-      fc.property(fc.array(auditResultArb, { minSize: 1, maxSize: 10 }), (results) => {
+      fc.property(fc.array(auditResultArb, { minLength: 1, maxLength: 10 }), (results) => {
         const entries = mapViolations(results);
         for (const entry of entries) {
           // monsterName: non-empty string
@@ -180,7 +180,7 @@ describe('Property 9: EARS ID sort order', () => {
 
           // Collect expected sorted rule ids
           const sortedRuleIds = [...new Set(results.map((r) => r.id))].sort((a, b) =>
-            a.localeCompare(b),
+            a < b ? -1 : a > b ? 1 : 0, // code-unit order: identical on every machine and locale
           );
 
           // Group entries by ruleId in the order they appear

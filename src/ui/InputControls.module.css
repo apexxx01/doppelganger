@@ -1,0 +1,37 @@
+.form { display: grid; gap: var(--space-m); align-content: start; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 700; color: var(--tarnish); }
+.field select, .field textarea {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #f9fbfb;
+  border: 1px solid #9aa6ac;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.field textarea { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; resize: vertical; }
+.field select:focus-visible, .field textarea:focus-visible, .reveal:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+.hint { margin: 0; font-size: 0.85rem; color: #46505c; }
+.reveal {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 14px 18px;
+  color: var(--quicksilver);
+  background: var(--tarnish);
+  border: 2px solid var(--foxing);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.reveal:hover:not(:disabled) { background: #3a2a24; }
+.reveal:disabled { cursor: not-allowed; color: #3d464f; background: #c9d0d3; border-color: #9aa6ac; }
+.error {
+  padding: var(--space-s) var(--space-m);
+  color: var(--quicksilver);
+  background: var(--oxblood);
+  border-radius: 8px;
+}

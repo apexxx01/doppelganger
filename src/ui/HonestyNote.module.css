@@ -1,0 +1,8 @@
+.note {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding-left: var(--space-s);
+  border-left: 3px solid var(--foxing);
+}

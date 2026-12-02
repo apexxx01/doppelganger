@@ -1,0 +1,94 @@
+.mirror {
+  margin: 0;
+  display: grid;
+  gap: var(--space-s);
+}
+
+.frame {
+  position: relative;
+  border-radius: 46% 46% 14px 14px / 120px 120px 14px 14px;
+  padding: 14px;
+  background:
+    linear-gradient(145deg, #4a372e, var(--tarnish) 40%, #3a2a24 70%, #17100e);
+  box-shadow:
+    inset 0 0 0 2px rgb(168 134 79 / 0.55),
+    inset 0 0 0 9px #2c201b,
+    inset 0 0 0 10px rgb(168 134 79 / 0.35),
+    0 24px 60px rgb(36 26 23 / 0.45);
+}
+
+.viewport {
+  position: relative;
+  height: min(70vh, 720px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 44% 44% 6px 6px / 106px 106px 6px 6px;
+  background: var(--quicksilver);
+  scrollbar-gutter: stable;
+  outline: none;
+}
+.viewport:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--oxblood);
+}
+
+.stage {
+  position: relative;
+}
+
+.twinLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.twin {
+  filter: saturate(0.25) sepia(0.35) brightness(0.94);
+}
+
+.foxing {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(circle at 12% 18%, rgb(168 134 79 / 0.35) 0 3%, transparent 9%),
+    radial-gradient(circle at 78% 9%, rgb(168 134 79 / 0.3) 0 2%, transparent 7%),
+    radial-gradient(circle at 63% 47%, rgb(122 38 48 / 0.16) 0 4%, transparent 12%),
+    radial-gradient(circle at 28% 72%, rgb(168 134 79 / 0.32) 0 3%, transparent 10%),
+    radial-gradient(circle at 88% 83%, rgb(168 134 79 / 0.28) 0 2%, transparent 8%),
+    linear-gradient(to right, rgb(36 26 23 / 0.18), transparent 30%, transparent 70%, rgb(36 26 23 / 0.24));
+}
+
+.markLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.clouding {
+  position: absolute;
+  inset: 14px;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  font-family: var(--font-bestiary);
+  font-size: 1.6rem;
+  color: var(--quicksilver);
+  background: rgb(36 26 23 / 0.72);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--space-l);
+  font-family: var(--font-bestiary);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clouding { animation: breathe 1.8s ease-in-out infinite; }
+  @keyframes breathe { 50% { background: rgb(36 26 23 / 0.86); } }
+}

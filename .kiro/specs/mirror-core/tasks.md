@@ -124,75 +124,75 @@ Implement the complete Doppelgänger mirror-core foundation: project scaffold, p
   - Use `@font-face` declarations pointing to self-hosted fonts in `public/fonts/` (zero-runtime-network-calls constraint); note in a comment that font files must be downloaded from Google Fonts and placed in `public/fonts/` before first build
   - _Requirements: R1.1_
 
-- [ ] 18. Create src/ui/CrackSlider.tsx, src/ui/CrackSlider.module.css, and src/ui/CrackSlider.test.tsx
+- [x] 18. Create src/ui/CrackSlider.tsx, src/ui/CrackSlider.module.css, and src/ui/CrackSlider.test.tsx
   - `CrackSlider.tsx`: WAI-ARIA slider (APG 1.2); `role="slider"`, `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-valuenow`, `aria-label="Mirror reveal"`, `tabIndex={0}`; keyboard handlers for ArrowRight (+1, cap 100), ArrowLeft (−1, floor 0), Home (0), End (100); pointer capture on drag
   - `CrackSlider.module.css`: crack thumb via `clip-path` polygon; `prefers-reduced-motion` variant (no animation)
   - `CrackSlider.test.tsx`: assert ARIA attributes (R6.3); fire keyboard events and assert `aria-valuenow` changes (R6.4–6.7); assert state updates within same render cycle (R6.8)
   - _Requirements: R6.2, R6.3, R6.4, R6.5, R6.6, R6.7, R6.8_
 
-- [~] 19. Create src/ui/MonsterMark.tsx and src/ui/MonsterMark.module.css
+- [x] 19. Create src/ui/MonsterMark.tsx and src/ui/MonsterMark.module.css
   - `MonsterMark.tsx`: after iframe `load` event, resolve each `BestiaryEntry`'s selectors against `iframeRef.current.contentDocument`, call `getBoundingClientRect()`, store position as percentage of scrollHeight/scrollWidth; render absolute-positioned `<div role="img" aria-label="{monsterName} — {earId}">` with foxing outline and label badge; silently skip + `console.warn` when `querySelector` returns null; entrance animation wrapped in `@media (prefers-reduced-motion: no-preference)`
   - `MonsterMark.module.css`: foxing-coloured border, label badge, highlighted state (`--oxblood`), reduced-motion entrance
   - _Requirements: R6.10_
 
-- [ ] 20. Create src/ui/MirrorFrame.tsx, src/ui/MirrorFrame.module.css, and src/ui/MirrorFrame.test.tsx
+- [x] 20. Create src/ui/MirrorFrame.tsx, src/ui/MirrorFrame.module.css, and src/ui/MirrorFrame.test.tsx
   - `MirrorFrame.tsx`: arched container (CSS border-radius arch); living side (`<SafeFrame html={cleanHtml} />`); twin side (`<SafeFrame>` + `.twin` CSS class); `MonsterMark` overlays in `.markLayer` (`position: absolute; inset: 0; pointer-events: none`); `CrackSlider` as divider; initial reveal animation (crack runs 0→50 over 600ms; reduced-motion: crossfade instead)
   - `MirrorFrame.module.css`: arch shape, `.twin` filter (`saturate(0.15) sepia(0.4)`, `mix-blend-mode: multiply`, `--foxing` background), `.markLayer` layout, crack reveal `@keyframes` with `prefers-reduced-motion` variant
   - `MirrorFrame.test.tsx`: property test:
-    - [ ]* 20.1 Write property test for monster mark count matching entry count (Property 10 — DOM `.mark` count equals `entries.length`)
+    - [x]* 20.1 Write property test for monster mark count matching entry count (Property 10 — DOM `.mark` count equals `entries.length`)
       - **Property 10: Monster mark count matches entry count**
       - **Validates: Requirements R6.10**
   - _Requirements: R6.1, R6.2, R6.9, R6.10_
 
-- [ ] 21. Create src/ui/BestiaryRail.tsx, src/ui/BestiaryRail.module.css, and src/ui/BestiaryRail.test.tsx
+- [x] 21. Create src/ui/BestiaryRail.tsx, src/ui/BestiaryRail.module.css, and src/ui/BestiaryRail.test.tsx
   - `BestiaryRail.tsx`: group entries by `ruleId` preserving sorted order; render one `<button>` card per distinct rule with monster name, plain-language description (from `BARRIER_DESCRIPTIONS` lookup), rule badge, WCAG SC, element count, and EARS_ID; `aria-pressed="true"` on selected card; on selection call parent's `onSelect` and move focus to mirror area
   - `BestiaryRail.module.css`: rail layout, card styles, `.selected` state
   - `BestiaryRail.test.tsx`: property tests:
-    - [ ]* 21.1 Write property test for rail entry count matching distinct rule IDs (Property 11)
+    - [x]* 21.1 Write property test for rail entry count matching distinct rule IDs (Property 11)
       - **Property 11: Bestiary rail entry count matches distinct rule IDs**
       - **Validates: Requirements R7.1**
-    - [ ]* 21.2 Write property test for rail entry containing all required display fields (Property 12)
+    - [x]* 21.2 Write property test for rail entry containing all required display fields (Property 12)
       - **Property 12: Rail entry contains all required display fields**
       - **Validates: Requirements R7.2**
   - Example tests: highlight on select (R7.3), focus move (R7.4), keyboard activation with Enter/Space (R7.5)
   - _Requirements: R7.1, R7.2, R7.3, R7.4, R7.5_
 
-- [ ] 22. Create src/ui/StatusLine.tsx, src/ui/StatusLine.module.css, and src/ui/StatusLine.test.tsx
+- [x] 22. Create src/ui/StatusLine.tsx, src/ui/StatusLine.module.css, and src/ui/StatusLine.test.tsx
   - `StatusLine.tsx`: renders `"${N} barrier${N !== 1 ? 's' : ''} hold this page. Bind them with Kiro."` for N > 0; renders `"No detectable barriers of these kinds found."` for N = 0 (never "accessible" or "compliant")
   - `StatusLine.module.css`: underline typography
   - `StatusLine.test.tsx`: property test:
-    - [ ]* 22.1 Write property test for status line format (Property 13 — plural/singular, no "accessible"/"compliant" at N=0)
+    - [x]* 22.1 Write property test for status line format (Property 13 — plural/singular, no "accessible"/"compliant" at N=0)
       - **Property 13: Status line format**
       - **Validates: Requirements R8.1, R8.5**
   - _Requirements: R8.1, R8.5_
 
-- [~] 23. Create src/ui/HonestyNote.tsx, src/ui/HonestyNote.module.css, and src/ui/HonestyNote.test.tsx
+- [x] 23. Create src/ui/HonestyNote.tsx, src/ui/HonestyNote.module.css, and src/ui/HonestyNote.test.tsx
   - `HonestyNote.tsx`: pure component, no props; always renders `<p>"Automated checks find only some barriers. A clean mirror is not a certificate."</p>`; never hidden via CSS while mounted
   - `HonestyNote.module.css`: small-print styling
   - `HonestyNote.test.tsx`: mount component, assert it is in the document and its `textContent` matches the exact required string (R8.3); assert no inline `display: none`, `visibility: hidden`, or `opacity: 0` (R8.4)
   - _Requirements: R8.2, R8.3, R8.4_
 
-- [ ] 24. Create src/ui/InputControls.tsx, src/ui/InputControls.module.css, and src/ui/InputControls.test.tsx
+- [x] 24. Create src/ui/InputControls.tsx, src/ui/InputControls.module.css, and src/ui/InputControls.test.tsx
   - `InputControls.tsx`: `<textarea id="paste-input">` with `<label for="paste-input">` and `<select id="demo-picker">` with `<label for="demo-picker">`; button labelled "Reveal the twin"; `disabled` on button when textarea empty and picker unselected; `aria-busy="true"` on form during loading; `<div role="alert">` for error state; internal `InputState` union type
   - `InputControls.module.css`: input layout, loading/error/empty state styles
   - `InputControls.test.tsx`: property test:
-    - [ ]* 24.1 Write property test for reveal button disabled when both inputs empty (Property 14)
+    - [x]* 24.1 Write property test for reveal button disabled when both inputs empty (Property 14)
       - **Property 14: Reveal button disabled when both inputs empty**
       - **Validates: Requirements R9.4**
   - Example tests: accessible name via `computeAccessibleName` (R9.1, R9.8); picker lists 3 demo pages (R9.2); button label "Reveal the twin" (R9.3); loading state renders `aria-busy` (R9.6); error state renders `role="alert"` (R9.7)
   - _Requirements: R9.1, R9.2, R9.3, R9.4, R9.5, R9.6, R9.7, R9.8_
 
-- [~] 25. Create src/types.ts
+- [x] 25. Create src/types.ts
   - Export `DemoName` union: `'bakery' | 'newsletter' | 'events'`
   - Export `AppState` discriminated union: `idle`, `loading`, `audited` (with `cleanHtml`, `entries`, `selectedRuleId`, `sliderPosition`), `error`
   - _Requirements: R6.1, R9.5_
 
-- [~] 26. Create src/main.tsx
+- [x] 26. Create src/main.tsx
   - React 18 `createRoot` entry point; mounts `<App />` into `document.getElementById('root')`
   - Import `src/ui/tokens.css` so custom properties are available globally
   - _Requirements: R1.10_
 
-- [~] 27. Create src/App.tsx — full application wiring
+- [x] 27. Create src/App.tsx — full application wiring
   - Single `useState<AppState>` with all state transitions: `idle → loading → audited | error`, `audited → loading`, `error → idle`
   - On "Reveal the twin": sanitize input, set hidden `<SafeFrame>` srcdoc, await `load` event, pass `contentDocument` to `audit()`, pass result to `mapViolations()`, transition to `audited`
   - Render `InputControls`, `MirrorFrame`, `BestiaryRail`, `StatusLine`; conditionally render `HonestyNote` only when `phase === 'audited'`; on `BestiaryRail` selection set `selectedRuleId` and call `mirrorRef.current?.focus()`

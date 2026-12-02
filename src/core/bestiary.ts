@@ -31,19 +31,20 @@ const WRAITH = { monsterName: 'The Wraith', wcagSC: 'per rule' } as const;
  */
 export function mapViolations(results: AuditResult[]): BestiaryEntry[] {
   // Stable lexicographic sort by ruleId — spread to avoid mutating the input array
-  const sorted = [...results].sort((a, b) => a.id.localeCompare(b.id));
+  const sorted = [...results].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
   const entries: BestiaryEntry[] = [];
-  // Null-prototype map so keys like "toString", "__proto__", "valueOf" are safe
-  const counters: Record<string, number> = Object.create(null) as Record<string, number>;
+  // A Map, so keys like "toString", "__proto__", "valueOf" are safe
+  const counters = new Map<string, number>();
 
   for (const result of sorted) {
     const ruleId = result.id;
     // Use Object.hasOwn to guard against prototype-chain collisions
-    const monster = Object.hasOwn(MONSTER_MAP, ruleId) ? MONSTER_MAP[ruleId]! : WRAITH;
+    const monster = (Object.hasOwn(MONSTER_MAP, ruleId) ? MONSTER_MAP[ruleId] : undefined) ?? WRAITH;
 
     for (const node of result.nodes) {
-      counters[ruleId] = ((counters[ruleId] as number | undefined) ?? 0) + 1;
+      const n = (counters.get(ruleId) ?? 0) + 1;
+      counters.set(ruleId, n);
 
       entries.push({
         monsterName: monster.monsterName,
@@ -52,7 +53,7 @@ export function mapViolations(results: AuditResult[]): BestiaryEntry[] {
         impact: result.impact,
         selectors: node.target,
         elementCount: result.nodes.length,
-        earId: `DG-${ruleId}-${counters[ruleId] as number}`,
+        earId: `DG-${ruleId}-${String(n)}`,
       });
     }
   }

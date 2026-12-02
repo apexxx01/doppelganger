@@ -26,6 +26,7 @@ export default [
   {
     files: ["src/**/*.{ts,tsx}"],
     ...reactPlugin.configs.flat.recommended,
+    settings: { react: { version: "detect" } },
   },
   {
     files: ["src/**/*.{ts,tsx}"],
@@ -39,6 +40,15 @@ export default [
   {
     files: ["src/**/*.{ts,tsx}"],
     ...reactPlugin.configs.flat["jsx-runtime"],
+  },
+
+  // --- Tests: fixtures may assert presence and build jsdom documents directly ---
+  {
+    files: ["src/**/*.test.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/no-non-null-assertion": "off",
+      "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+    },
   },
 
   // --- src/core: ban DOM globals; pass them as parameters instead ---
@@ -69,5 +79,9 @@ export default [
         },
       ],
     },
+  },
+  {
+    files: ["src/core/**/*.test.ts"],
+    rules: { "no-restricted-globals": "off" },
   },
 ];
