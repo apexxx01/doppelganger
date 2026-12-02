@@ -1,0 +1,366 @@
+{
+  "pbtResults": {
+    "9.1 Write property test for sanitizer idempotence (Property 1 — `sanitize(sanitize(html)) === sanitize(html)`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796195410562
+    },
+    "9.2 Write property test for no-scripts output (Property 2 — output must not contain `<script`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796195416231
+    },
+    "9.3 Write property test for no-event-handler attributes (Property 3 — output must not match `/\\s+on\\w+=/i`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796195422902
+    },
+    "10.1 Write property test for audit determinism (Property 4 — same `Document` → same results, `outerHTML` unchanged)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796195599699
+    },
+    "10.2 Write property test for AuditResult shape completeness (Property 5 — every element has non-empty `id`, `impact`, `description`, valid `nodes`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796195610258
+    },
+    "11.1 Write property test for bestiary determinism and ID uniqueness (Property 6 — `JSON.stringify` byte-identical, no duplicate `earId`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796197141797
+    },
+    "11.2 Write property test for BestiaryEntry shape completeness (Property 7 — all required fields present, `earId` matches `/^DG-.+-\\d+$/`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796197148316
+    },
+    "11.3 Write property test for unknown rule IDs mapping to The Wraith (Property 8)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796197153367
+    },
+    "11.4 Write property test for EARS ID sort order (Property 9 — ruleId lexicographic order, numeric suffix from 1, no gaps)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796197156719
+    }
+  },
+  "executionHistory": {
+    "1. Initialise package.json with all dependencies and npm scripts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194091892
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194101343
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194770889
+      }
+    ],
+    "2. Create TypeScript configurations": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194091947
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194775595
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194957472
+      }
+    ],
+    "3. Create vite.config.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194091972
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194972139
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195166399
+      }
+    ],
+    "4. Create eslint.config.js": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194091996
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194978855
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195171576
+      }
+    ],
+    "5. Create playwright.config.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092014
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194984454
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195176903
+      }
+    ],
+    "6. Create directory structure, placeholder files, and root files": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092033
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194781371
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194964666
+      }
+    ],
+    "7. Create GitHub Actions CI workflow": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092053
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194988986
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195183028
+      }
+    ],
+    "8. Create src/test-setup.ts and src/vite-env.d.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092077
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195187553
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195265461
+      }
+    ],
+    "12. Checkpoint — core logic complete": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092101
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796197173883
+      }
+    ],
+    "13. Create demo/pages/bakery.html and demo/pages/bakery.test.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092118
+      }
+    ],
+    "14. Create demo/pages/newsletter.html and demo/pages/newsletter.test.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092135
+      }
+    ],
+    "15. Create demo/pages/events.html and demo/pages/events.test.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092152
+      }
+    ],
+    "16. Create src/ui/SafeFrame.tsx and src/ui/SafeFrame.test.tsx": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092169
+      }
+    ],
+    "17. Create src/ui/tokens.css": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092186
+      }
+    ],
+    "18. Create src/ui/CrackSlider.tsx, src/ui/CrackSlider.module.css, and src/ui/CrackSlider.test.tsx": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092203
+      }
+    ],
+    "19. Create src/ui/MonsterMark.tsx and src/ui/MonsterMark.module.css": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092229
+      }
+    ],
+    "23. Create src/ui/HonestyNote.tsx, src/ui/HonestyNote.module.css, and src/ui/HonestyNote.test.tsx": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092249
+      }
+    ],
+    "25. Create src/types.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092267
+      }
+    ],
+    "26. Create src/main.tsx": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092283
+      }
+    ],
+    "27. Create src/App.tsx — full application wiring": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092302
+      }
+    ],
+    "28. Checkpoint — UI complete": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092319
+      }
+    ],
+    "29. Create e2e/smoke-load.spec.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092337
+      }
+    ],
+    "30. Create e2e/smoke-demo-audit.spec.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092355
+      }
+    ],
+    "31. Create e2e/smoke-honesty.spec.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092372
+      }
+    ],
+    "32. Create e2e/smoke-contrast.spec.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092402
+      }
+    ],
+    "33. Final verification and commit": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796194092420
+      }
+    ],
+    "9.1 Write property test for sanitizer idempotence (Property 1 — `sanitize(sanitize(html)) === sanitize(html)`)": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195286037
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195449767
+      }
+    ],
+    "9. Implement src/core/sanitize.ts and src/core/sanitize.test.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195449790
+      }
+    ],
+    "10.1 Write property test for audit determinism (Property 4 — same `Document` → same results, `outerHTML` unchanged)": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195454053
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195624742
+      }
+    ],
+    "10. Implement src/core/audit.ts and src/core/audit.test.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195624770
+      }
+    ],
+    "11.1 Write property test for bestiary determinism and ID uniqueness (Property 6 — `JSON.stringify` byte-identical, no duplicate `earId`)": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796195630366
+      },
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796197168211
+      }
+    ],
+    "11. Implement src/core/bestiary.ts and src/core/bestiary.test.ts": [
+      {
+        "executionId": "ecd7e572-dc9a-4d8d-b661-780c90a24b7d",
+        "chatSessionId": "sess_b32d58e7-62c2-4568-bc2e-daf9a22a0cd5",
+        "timestamp": 1796197168245
+      }
+    ]
+  }
+}

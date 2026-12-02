@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Spike \u2013 Prompt Submit",
+      "trigger": "UserPromptSubmit",
+      "description": "Logs every user prompt submission",
+      "action": {
+        "type": "command",
+        "command": "node spike/log-hook.mjs promptsubmit"
+      },
+      "enabled": false
+    }
+  ]
+}

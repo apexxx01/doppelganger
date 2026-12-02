@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Spike \u2013 Pre Tool Use",
+      "trigger": "PreToolUse",
+      "description": "Logs every tool call and blocks any tool that would write FORBIDDEN.txt",
+      "action": {
+        "type": "command",
+        "command": "node spike/log-hook.mjs pretool"
+      },
+      "matcher": "*",
+      "enabled": false
+    }
+  ]
+}

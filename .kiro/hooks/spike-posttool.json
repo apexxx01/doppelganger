@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Spike \u2013 Post Tool Use",
+      "trigger": "PostToolUse",
+      "description": "Logs the result of every tool call",
+      "action": {
+        "type": "command",
+        "command": "node spike/log-hook.mjs posttool"
+      },
+      "matcher": "*",
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Spike \u2013 Pre Task Execution",
+      "trigger": "PreTaskExec",
+      "description": "Logs every task execution start",
+      "action": {
+        "type": "command",
+        "command": "node spike/log-hook.mjs pretask"
+      },
+      "enabled": false
+    }
+  ]
+}
