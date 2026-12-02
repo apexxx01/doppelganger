@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saltmarsh Events — Upcoming Shows &amp; Gatherings</title>
+  <style>
+    /* ---- Reset ---- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Atkinson Hyperlegible", Georgia, serif;
+      background: #f5f2ed;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    /* ---- Header ---- */
+    header {
+      background: #1E2430;
+      color: #DDE3E6;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    header h1 {
+      font-size: 1.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* ---- Toolbar ---- */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: #fff;
+      border-bottom: 1px solid #d8d2c8;
+    }
+
+    /* BARRIER: label — search input has no associated <label> */
+    .toolbar input[type="text"] {
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      padding: 0.45rem 0.75rem;
+      font-size: 1rem;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    /* BARRIER: button-name — filter toggle contains only an SVG, no text */
+    .filter-btn {
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      background: #fff;
+      padding: 0.45rem 0.6rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+    .filter-btn svg {
+      display: block;
+    }
+
+    /* ---- Events grid ---- */
+    .events {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #d8d2c8;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      background: #c8bfb0;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-body h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* BARRIER: color-contrast — date in a low-contrast accent on white (#b8a890 on #fff fails 4.5:1) */
+    .event-date {
+      color: #b8a890;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-body p {
+      font-size: 0.95rem;
+      color: #3a3a3a;
+      margin-bottom: 0.75rem;
+    }
+
+    /* BARRIER: link-name — read-more anchor has empty content */
+    .read-more {
+      font-size: 0.875rem;
+      color: #7A2630;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      color: #666;
+      border-top: 1px solid #d8d2c8;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Saltmarsh Events</h1>
+    <span>Upcoming shows, readings &amp; gatherings at The Saltmarsh Rooms</span>
+  </header>
+
+  <!-- Toolbar: search + filter -->
+  <div class="toolbar">
+    <!-- BARRIER (label): input has no associated label element -->
+    <input type="text" id="event-search" />
+
+    <!-- BARRIER (button-name): button contains only an SVG, no accessible text -->
+    <button class="filter-btn">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M3 5h14M6 10h8M9 15h2" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Events listing -->
+  <main>
+    <div class="events">
+
+      <!-- Card 1 -->
+      <article class="card">
+        <!-- BARRIER (image-alt): img has no alt attribute -->
+        <img src="assets/events/folk-evening.jpg" width="560" height="320">
+        <div class="card-body">
+          <h2>Folk Evening with the Ashvale Trio</h2>
+          <p class="event-date">Saturday, 14 June 2025 · 7:30 pm</p>
+          <p>Three-part harmonies and original compositions from the Ashvale Trio, performing
+             material from their new record <em>Tideline</em>.</p>
+          <!-- BARRIER (link-name): anchor has empty text content -->
+          <a class="read-more" href="events/folk-evening.html"></a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card">
+        <!-- BARRIER (image-alt): img has no alt attribute -->
+        <img src="assets/events/poetry-night.jpg" width="560" height="320">
+        <div class="card-body">
+          <h2>Open Mic Poetry Night</h2>
+          <p class="event-date">Thursday, 19 June 2025 · 8:00 pm</p>
+          <p>Sign up at the door. Five-minute slots, all forms welcome. Hosted by the
+             Saltmarsh Writers' Circle.</p>
+          <!-- BARRIER (link-name): anchor has empty text content -->
+          <a class="read-more" href="events/poetry-night.html"></a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <!-- BARRIER (image-alt): img has no alt attribute -->
+        <img src="assets/events/jazz-brunch.jpg" width="560" height="320">
+        <div class="card-body">
+          <h2>Sunday Jazz Brunch</h2>
+          <p class="event-date">Sunday, 22 June 2025 · 11:00 am</p>
+          <p>Live jazz from the Moorgate Quartet while you eat. Table reservations recommended;
+             walk-ins welcome until 12:30 pm.</p>
+          <!-- BARRIER (link-name): anchor has empty text content -->
+          <a class="read-more" href="events/jazz-brunch.html"></a>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card">
+        <!-- BARRIER (image-alt): img has no alt attribute -->
+        <img src="assets/events/documentary-screening.jpg" width="560" height="320">
+        <div class="card-body">
+          <h2>Documentary Screening: <em>Salt &amp; Shore</em></h2>
+          <p class="event-date">Wednesday, 25 June 2025 · 6:00 pm</p>
+          <p>An 80-minute film about the estuary communities of the north-west coast, followed
+             by a short discussion with the director.</p>
+          <!-- BARRIER (link-name): anchor has empty text content -->
+          <a class="read-more" href="events/documentary-screening.html"></a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>The Saltmarsh Rooms · 14 Estuary Lane · All events subject to availability</p>
+  </footer>
+
+</body>
+</html>

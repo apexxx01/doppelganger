@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fernwood Newsletter — Community Voice Since 1987</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 1rem 2rem;
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+
+    /* barrier: color-contrast — subheading #b0b0b0 on #ffffff fails 1.4.3 */
+    .subheading {
+      color: #b0b0b0;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    header {
+      border-bottom: 2px solid #1a1a1a;
+      padding: 1.5rem 0 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .masthead-banner {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin: 0 0 0.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    section {
+      grid-column: 1 / -1;
+    }
+
+    .subscribe-form {
+      background: #f7f5f0;
+      padding: 1.5rem;
+      border: 1px solid #d8d4ca;
+    }
+
+    .subscribe-form h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .field-row input[type="text"] {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #aaa;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    input[type="email"] {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #aaa;
+      font-size: 1rem;
+      font-family: inherit;
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+    }
+
+    /* barrier: button-name — button contains only → with no accessible text */
+    .subscribe-btn {
+      background: #1a1a1a;
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .issues-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .issues-list li {
+      border-bottom: 1px solid #e0dcd4;
+      padding: 0.75rem 0;
+    }
+
+    .issues-list li a {
+      font-weight: bold;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    .issues-list li a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ccc;
+      font-size: 0.85rem;
+      color: #555;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    footer a {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!--
+      barrier: image-alt
+      Banner image for the publication masthead has no alt attribute.
+    -->
+    <img
+      class="masthead-banner"
+      src="images/fernwood-masthead.jpg"
+    >
+
+    <h1>Fernwood Newsletter</h1>
+    <!-- barrier: color-contrast — #b0b0b0 on #ffffff, contrast ratio ~1.9:1 -->
+    <p class="subheading">Community Voice of Fernwood — Est. 1987</p>
+  </header>
+
+  <main>
+
+    <section class="subscribe-form">
+      <h2>Stay in the loop</h2>
+      <p>Receive each issue the morning it goes out. No third-party tracking, no advertising.</p>
+
+      <div class="field-row">
+        <!--
+          barrier: label (×3)
+          First-name and last-name inputs plus the file input have no <label>
+          element and no aria-label. Placeholders are not a substitute for labels.
+        -->
+        <input
+          type="text"
+          id="first-name"
+          name="first_name"
+          placeholder="First name"
+        >
+        <input
+          type="text"
+          id="last-name"
+          name="last_name"
+          placeholder="Last name"
+        >
+      </div>
+
+      <!--
+        barrier: label
+        File input for profile photo has no label.
+      -->
+      <input
+        type="file"
+        id="profile-photo"
+        name="profile_photo"
+        accept="image/*"
+        style="display: block; margin-bottom: 1rem;"
+      >
+
+      <label for="email">Email address</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        autocomplete="email"
+      >
+
+      <!--
+        barrier: button-name
+        The subscribe button contains only an SVG icon with aria-hidden; there
+        is no accessible name from aria-label, aria-labelledby, title, or text
+        content visible to the accessibility tree.
+      -->
+      <button class="subscribe-btn" type="submit">
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">
+          <path d="M3 10h14M10 3l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+      </button>
+    </section>
+
+    <section>
+      <h2>Recent issues</h2>
+      <ul class="issues-list">
+        <li>
+          <a href="issues/2025-05.html">May 2025 — Spring Market &amp; Council Update</a>
+          <p>The Fernwood Spring Market returns to the village green on 17 May.</p>
+        </li>
+        <li>
+          <a href="issues/2025-04.html">April 2025 — Library Expansion Plans</a>
+          <p>The trustees have approved an extension to the reading room.</p>
+        </li>
+        <li>
+          <a href="issues/2025-03.html">March 2025 — New Allotment Plots Available</a>
+          <p>Twelve new plots on Meadow Lane are open for applications.</p>
+        </li>
+        <li>
+          <a href="issues/2025-02.html">February 2025 — Winter Warmers Appeal</a>
+          <p>The community hub collected over 400 items for the local food bank.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>About Fernwood Newsletter</h2>
+      <p>
+        Fernwood Newsletter is an independent, volunteer-run publication covering
+        planning, community events, local business, and the natural environment
+        around Fernwood village. We publish ten issues per year.
+      </p>
+      <p>
+        We accept short letters and event listings from residents.
+        Contact us at <a href="mailto:editor@fernwood-newsletter.example">editor@fernwood-newsletter.example</a>.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© 2025 Fernwood Newsletter</span>
+    <!--
+      barrier: link-name (×2)
+      Footer links are empty anchors with no visible text, no aria-label,
+      and no title.  axe flags these as link-name violations.
+    -->
+    <a href="/privacy"></a>
+    <a href="/contact"></a>
+    <a href="https://fernwood-newsletter.example/archive">Full archive</a>
+  </footer>
+
+</body>
+</html>

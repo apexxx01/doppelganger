@@ -96,35 +96,35 @@ Implement the complete Doppelgänger mirror-core foundation: project scaffold, p
       - **Validates: Requirements R5.4**
   - _Requirements: R5.1, R5.2, R5.3, R5.4, R5.5, R5.6, R5.7_
 
-- [-] 12. Checkpoint — core logic complete
+- [x] 12. Checkpoint — core logic complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [~] 13. Create demo/pages/bakery.html and demo/pages/bakery.test.ts
+- [x] 13. Create demo/pages/bakery.html and demo/pages/bakery.test.ts
   - `bakery.html`: Foxglove Bakery landing page; naturally embeds `color-contrast`, `image-alt`, `label`, `link-name`, `button-name`, and `html-has-lang` barriers; no `lang` attribute on `<html>`; no third-party brands
   - `bakery.test.ts`: load `bakery.html` into jsdom, run `audit()`, assert ≥4 distinct axe rule violations excluding `color-contrast` (which jsdom cannot evaluate)
   - _Requirements: R2.1, R2.2, R2.3, R2.4, R2.5, R2.6, R2.7_
 
-- [~] 14. Create demo/pages/newsletter.html and demo/pages/newsletter.test.ts
+- [x] 14. Create demo/pages/newsletter.html and demo/pages/newsletter.test.ts
   - `newsletter.html`: Fernwood Newsletter sign-up page; naturally embeds `color-contrast`, `image-alt`, `label`, `link-name`, `button-name` barriers; has `<html lang="en">` (no `html-has-lang` violation); no third-party brands
   - `newsletter.test.ts`: same jsdom audit assertion — ≥4 distinct violations excluding `color-contrast`
   - _Requirements: R2.1, R2.2, R2.3, R2.5, R2.6, R2.7_
 
-- [~] 15. Create demo/pages/events.html and demo/pages/events.test.ts
+- [x] 15. Create demo/pages/events.html and demo/pages/events.test.ts
   - `events.html`: Saltmarsh Events listing page; naturally embeds `color-contrast`, `image-alt`, `label`, `link-name`, `button-name` barriers; has `<html lang="en">`; no third-party brands
   - `events.test.ts`: same jsdom audit assertion — ≥4 distinct violations excluding `color-contrast`
   - _Requirements: R2.1, R2.2, R2.3, R2.5, R2.6, R2.7_
 
-- [~] 16. Create src/ui/SafeFrame.tsx and src/ui/SafeFrame.test.tsx
+- [x] 16. Create src/ui/SafeFrame.tsx and src/ui/SafeFrame.test.tsx
   - `SafeFrame.tsx`: renders `<iframe sandbox="allow-same-origin" srcdoc={html} title="Page under audit">` — the `sandbox` attribute value is a string literal, never constructed dynamically; `allow-scripts` must not appear
   - `SafeFrame.test.tsx`: mount `SafeFrame` in jsdom, query the `<iframe>`, assert `sandbox === "allow-same-origin"` and that the string does not contain `allow-scripts`
   - _Requirements: R3.2, R3.3_
 
-- [~] 17. Create src/ui/tokens.css
+- [x] 17. Create src/ui/tokens.css
   - Define all CSS custom properties: palette (`--silver`, `--ink`, `--tarnish`, `--foxing`, `--oxblood`, `--quicksilver`), typography (`--font-ui`, `--font-bestiary`, `--font-size-base`, `--line-height`, `--measure`, `--scale`), spacing (`--space-xs` through `--space-xl`), mirror vars (`--arch-radius`, `--crack-width`)
   - Use `@font-face` declarations pointing to self-hosted fonts in `public/fonts/` (zero-runtime-network-calls constraint); note in a comment that font files must be downloaded from Google Fonts and placed in `public/fonts/` before first build
   - _Requirements: R1.1_
 
-- [~] 18. Create src/ui/CrackSlider.tsx, src/ui/CrackSlider.module.css, and src/ui/CrackSlider.test.tsx
+- [ ] 18. Create src/ui/CrackSlider.tsx, src/ui/CrackSlider.module.css, and src/ui/CrackSlider.test.tsx
   - `CrackSlider.tsx`: WAI-ARIA slider (APG 1.2); `role="slider"`, `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-valuenow`, `aria-label="Mirror reveal"`, `tabIndex={0}`; keyboard handlers for ArrowRight (+1, cap 100), ArrowLeft (−1, floor 0), Home (0), End (100); pointer capture on drag
   - `CrackSlider.module.css`: crack thumb via `clip-path` polygon; `prefers-reduced-motion` variant (no animation)
   - `CrackSlider.test.tsx`: assert ARIA attributes (R6.3); fire keyboard events and assert `aria-valuenow` changes (R6.4–6.7); assert state updates within same render cycle (R6.8)

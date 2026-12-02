@@ -1,0 +1,77 @@
+/* Fonts: self-hosted in public/fonts/ — download from Google Fonts before first build.
+   Required files:
+   - AtkinsonHyperlegible-Regular.woff2
+   - AtkinsonHyperlegible-Bold.woff2
+   - AtkinsonHyperlegible-Italic.woff2
+   - IMFellEnglish-Regular.woff2
+   - IMFellEnglish-Italic.woff2
+*/
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IM Fell English';
+  src: url('/fonts/IMFellEnglish-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IM Fell English';
+  src: url('/fonts/IMFellEnglish-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ── Palette ─────────────────────────────── */
+  --silver:      #DDE3E6;   /* clear mirror glass, living side */
+  --ink:         #1E2430;   /* text on glass */
+  --tarnish:     #241A17;   /* the twin's backing */
+  --foxing:      #A8864F;   /* decay spots, monster marks */
+  --oxblood:     #7A2630;   /* wards, blocks, danger */
+  --quicksilver: #F4F7F8;   /* the heal glint */
+
+  /* ── Typography ──────────────────────────── */
+  --font-ui:        'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-bestiary:  'IM Fell English', Georgia, serif;
+  --font-size-base: 17px;
+  --line-height:    1.55;
+  --measure:        72ch;
+  --scale:          1.25;
+
+  /* ── Spacing ─────────────────────────────── */
+  --space-xs: 0.25rem;
+  --space-s:  0.5rem;
+  --space-m:  1rem;
+  --space-l:  1.5rem;
+  --space-xl: 2.5rem;
+
+  /* ── Mirror ──────────────────────────────── */
+  --arch-radius: 50%;
+  --crack-width: 2px;
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foxglove Bakery — Handmade breads &amp; pastries</title>
+  <style>
+    /* Intentionally light colour pairing for the hero headline: near-invisible against cream */
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #fdf8f0;
+      color: #2a1f0e;
+    }
+
+    header {
+      background: #faebd7;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #3b2a1a;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #3b2a1a;
+      font-size: 1rem;
+    }
+
+    /* color-contrast barrier: beige text (#d4c09a) on cream background (#faebd7) — ratio ~1.5:1 */
+    .hero {
+      background: #faebd7;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      color: #d4c09a;
+      margin: 0 0 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #2a1f0e;
+      max-width: 48ch;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-primary {
+      background: #3b2a1a;
+      color: #fdf8f0;
+      border: none;
+      padding: 0.75rem 1.75rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    /* Cart button in nav — icon only, no text */
+    .btn-cart {
+      background: none;
+      border: 1px solid #3b2a1a;
+      padding: 0.4rem 0.6rem;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .menu {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .menu h2 {
+      font-size: 1.6rem;
+      border-bottom: 2px solid #d4c09a;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .menu-item h3 {
+      margin: 0.5rem 0 0.25rem;
+      font-size: 1.1rem;
+    }
+
+    .menu-item p {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      color: #5a4a35;
+    }
+
+    .newsletter {
+      background: #f0e6d2;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .newsletter p {
+      margin-bottom: 1.5rem;
+      color: #5a4a35;
+    }
+
+    .newsletter form {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      border: 1px solid #c0a97a;
+      border-radius: 3px;
+      width: 260px;
+    }
+
+    .newsletter button {
+      background: #3b2a1a;
+      color: #fdf8f0;
+      border: none;
+      padding: 0.6rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    footer {
+      background: #3b2a1a;
+      color: #d4c09a;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer .social-links a {
+      display: inline-block;
+      margin-left: 1rem;
+      color: #d4c09a;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="logo">Foxglove Bakery</span>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!-- button-name barrier: shopping basket button with decorative SVG only, no text or aria-label -->
+    <button class="btn-cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- color-contrast barrier: .hero h1 uses #d4c09a on #faebd7 — contrast ratio ~1.5:1 -->
+  <section class="hero">
+    <h1>Baked with patience, shared with love</h1>
+    <p>Artisan breads, seasonal pastries, and morning buns made fresh every day in our Marlow Street kitchen.</p>
+    <button class="btn-primary">See today's menu</button>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>This week's favourites</h2>
+    <div class="menu-grid">
+
+      <div class="menu-item">
+        <!-- image-alt barrier: product photo with no alt attribute -->
+        <img src="photos/sourdough-miche.jpg">
+        <h3>Country Sourdough Miche</h3>
+        <p>Open crumb, blistered crust. Wednesday &amp; Saturday only.</p>
+      </div>
+
+      <div class="menu-item">
+        <!-- image-alt barrier: second product photo with no alt attribute -->
+        <img src="photos/almond-croissant.jpg">
+        <h3>Almond Croissant</h3>
+        <p>Twice-baked with frangipane and flaked almonds.</p>
+      </div>
+
+      <div class="menu-item">
+        <!-- image-alt barrier: third product photo with no alt attribute -->
+        <img src="photos/rye-loaf.jpg">
+        <h3>Dark Rye Loaf</h3>
+        <p>Dense, earthy, made with 80% rye flour and caraway.</p>
+      </div>
+
+      <div class="menu-item">
+        <!-- image-alt barrier: fourth product photo with no alt attribute -->
+        <img src="photos/morning-bun.jpg">
+        <h3>Orange Morning Bun</h3>
+        <p>Laminated dough rolled in orange sugar. Fridays only.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- newsletter section -->
+  <section class="newsletter" id="contact">
+    <h2>Never miss a bake</h2>
+    <p>We email once a week with what's coming out of the oven.</p>
+    <form>
+      <!-- label barrier: email input with no associated <label> element and no placeholder -->
+      <input type="email" name="email">
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <footer>
+    <span>© 2024 Foxglove Bakery</span>
+    <div class="social-links">
+      <!-- link-name barrier: icon-only anchor with no text and no aria-label -->
+      <a href="#">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.265.07 1.645.07 4.849 0 3.205-.012 3.584-.07 4.85-.062 1.366-.333 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.265.058-1.645.07-4.85.07-3.204 0-3.584-.012-4.849-.07-1.366-.062-2.633-.333-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12c0-3.204.012-3.584.07-4.849.062-1.366.333-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163c-3.259 0-3.667.014-4.947.072-1.615.073-3.1.45-4.253 1.603C1.647 2.828 1.27 4.313 1.197 5.927.14 7.207.126 7.615.126 12s.014 4.793.072 6.073c.073 1.614.45 3.1 1.603 4.253 1.153 1.153 2.638 1.53 4.252 1.603C7.333 23.986 7.741 24 12 24s4.667-.014 5.947-.072c1.614-.073 3.099-.45 4.252-1.603 1.153-1.153 1.53-2.639 1.603-4.253.058-1.28.072-1.688.072-6.073s-.014-4.793-.072-6.073c-.073-1.614-.45-3.099-1.603-4.252-1.153-1.153-2.638-1.53-4.252-1.603C16.667.014 16.259 0 12 0z"/>
+          <path d="M12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8z"/>
+        </svg>
+      </a>
+      <a href="#">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 4.557a9.83 9.83 0 01-2.828.775 4.932 4.932 0 002.165-2.724 9.864 9.864 0 01-3.127 1.195 4.916 4.916 0 00-3.594-1.555c-3.179 0-5.515 2.966-4.797 6.045A13.978 13.978 0 011.64 3.161a4.822 4.822 0 001.523 6.574 4.903 4.903 0 01-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.935 4.935 0 01-2.224.084 4.928 4.928 0 004.6 3.419A9.9 9.9 0 010 19.54a13.94 13.94 0 007.548 2.212c9.142 0 14.307-7.721 13.995-14.646A10.025 10.025 0 0024 4.557z"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
