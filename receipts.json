@@ -112,5 +112,26 @@
     "keyboardLightPressed": true,
     "reducedMotionRoomLit": true,
     "reducedMotionLoopStopped": true
+  },
+  "frameBudget": {
+    "method": "Headless Chromium, production build. Time inside requestAnimationFrame callbacks per frame (the shared Frame_Loop, so all Effects together) while the bakery demo is revealed, Possession is playing and the pointer sweeps the Mirror.",
+    "budgetMs": 8,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "sampleWindowMs": 6000,
+    "frames": 408,
+    "meanMs": 0.295,
+    "p50Ms": 0.3,
+    "p95Ms": 0.4,
+    "maxMs": 0.9,
+    "withinBudget": true,
+    "machine": {
+      "cpu": "Apple M5",
+      "cores": 10,
+      "platform": "darwin arm64"
+    },
+    "browser": "159.0.8154.6"
   }
 }
