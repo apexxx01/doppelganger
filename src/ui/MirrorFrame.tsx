@@ -14,13 +14,14 @@ interface MirrorFrameProps {
   sliderPosition: number; // 0–100; the twin shows to the right of the crack
   onSliderChange: (position: number) => void;
   onLivingReady?: ((doc: Document) => void) | undefined;
+  onTwinReady?: ((doc: Document) => void) | undefined;
   busy?: boolean | undefined;
   label: string;
 }
 
 /** The arched mirror: the living page on the left of the crack, its twin on the right. */
 export const MirrorFrame = forwardRef<HTMLDivElement, MirrorFrameProps>(function MirrorFrame(
-  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, busy, label },
+  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, onTwinReady, busy, label },
   focusRef,
 ) {
   const livingRef = useRef<HTMLIFrameElement>(null);
@@ -87,7 +88,11 @@ export const MirrorFrame = forwardRef<HTMLDivElement, MirrorFrameProps>(function
                 title={`${label}, its twin`}
                 className={styles.twin}
                 height={height}
-                onLoad={() => { setTwinLoaded((n) => n + 1); }}
+                onLoad={(frame) => {
+                  setTwinLoaded((n) => n + 1);
+                  const doc = frame.contentDocument;
+                  if (doc?.documentElement) onTwinReady?.(doc);
+                }}
               />
               <div className={styles.foxing} />
               <div className={cx('markLayer', styles.markLayer)}>

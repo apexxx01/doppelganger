@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { sanitize } from './core/sanitize';
 import { audit } from './core/audit';
 import { mapViolations } from './core/bestiary';
@@ -10,15 +10,40 @@ import { BestiaryRail } from './ui/BestiaryRail';
 import { StatusLine } from './ui/StatusLine';
 import { HonestyNote } from './ui/HonestyNote';
 import { BindPanel } from './ui/BindPanel';
+import { VoicePlayer } from './ui/VoicePlayer';
 import styles from './App.module.css';
 
 const LOAD_TIMEOUT_MS = 8000;
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+/** Tracks the user's `prefers-reduced-motion` setting. */
+function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(
+    () => typeof window.matchMedia === 'function' && window.matchMedia(REDUCED_MOTION_QUERY).matches,
+  );
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+    const onChange = (e: MediaQueryListEvent) => { setReduced(e.matches); };
+    mql.addEventListener('change', onChange);
+    return () => { mql.removeEventListener('change', onChange); };
+  }, []);
+  return reduced;
+}
 
 export function App() {
   const [state, setState] = useState<AppState>({ phase: 'idle' });
   const mirrorRef = useRef<HTMLDivElement>(null);
   const runId = useRef(0);
   const timer = useRef<number | undefined>(undefined);
+  const twinDoc = useRef<Document | null>(null);
+  const reducedMotion = useReducedMotion();
+
+  const getTwinDocument = useCallback(() => twinDoc.current, []);
+  const onTwinReady = useCallback((doc: Document) => { twinDoc.current = doc; }, []);
+  const onSliderFloor = useCallback((max: number) => {
+    setState((s) => (s.phase === 'audited' && s.sliderPosition > max ? { ...s, sliderPosition: max } : s));
+  }, []);
 
   const reveal = useCallback((req: RevealRequest) => {
     const raw = req.source === 'paste' ? req.html : DEMO_HTML[req.demo];
@@ -29,6 +54,7 @@ export function App() {
       return;
     }
     runId.current += 1;
+    twinDoc.current = null;
     const id = runId.current;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
@@ -89,6 +115,7 @@ export function App() {
               sliderPosition={state.phase === 'audited' ? state.sliderPosition : 35}
               onSliderChange={(p) => { setState((s) => (s.phase === 'audited' ? { ...s, sliderPosition: p } : s)); }}
               onLivingReady={onLivingReady}
+              onTwinReady={onTwinReady}
               busy={busy}
             />
           ) : (
@@ -100,6 +127,14 @@ export function App() {
           {state.phase === 'audited' && (
             <div className={styles.verdict}>
               <StatusLine entryCount={state.entries.length} />
+              <VoicePlayer
+                getTwinDocument={getTwinDocument}
+                entries={state.entries}
+                phase={state.phase}
+                reducedMotion={reducedMotion}
+                onSliderFloor={onSliderFloor}
+                sliderPosition={state.sliderPosition}
+              />
               <HonestyNote />
             </div>
           )}

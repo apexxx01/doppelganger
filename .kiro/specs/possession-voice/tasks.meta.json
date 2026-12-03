@@ -1,0 +1,557 @@
+{
+  "pbtResults": {
+    "2.2 Write property test for `timerFallbackMs`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796266515052
+    },
+    "3.4 Write property test for walk determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1796266902314
+    },
+    "3.5 Write property test for walk purity and round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796266991349
+    },
+    "3.6 Write property test for violation coverage": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267055753
+    },
+    "3.7 Write property test for no invented EARS IDs": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267089545
+    },
+    "3.8 Write property test for no raw markup in spoken text": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267123441
+    },
+    "3.9 Write property test for healed-mode monotonicity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796267156949
+    }
+  },
+  "executionHistory": {
+    "1. Align requirements.md wording with the selector resolution": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420507
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266430721
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266471192
+      }
+    ],
+    "2.1 Create `src/core/timerFallback.ts`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420532
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266430749
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266470733
+      }
+    ],
+    "2.2 Write property test for `timerFallbackMs`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420562
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266476308
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266697343
+      }
+    ],
+    "3.1 Create `src/core/a11yWalk.ts` with types, traversal and selectors": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420581
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266476858
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266697315
+      }
+    ],
+    "3.2 Add spoken-text construction and healed mode to `a11yWalk.ts`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420597
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266702186
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266852268
+      }
+    ],
+    "3.3 Write unit tests for `a11yWalk`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420613
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266853031
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266961850
+      }
+    ],
+    "3.4 Write property test for walk determinism": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420637
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266853469
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266961813
+      }
+    ],
+    "3.5 Write property test for walk purity and round trip": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420654
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266966349
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267000843
+      }
+    ],
+    "3.6 Write property test for violation coverage": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420670
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267001326
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267066041
+      }
+    ],
+    "3.7 Write property test for no invented EARS IDs": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420687
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267066510
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267098416
+      }
+    ],
+    "3.8 Write property test for no raw markup in spoken text": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420704
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267098911
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267133143
+      }
+    ],
+    "3.9 Write property test for healed-mode monotonicity": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420722
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267133552
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267165612
+      }
+    ],
+    "4. Checkpoint - Core complete": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420740
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267170354
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267194357
+      }
+    ],
+    "5.1 Add `onTwinReady` to `src/ui/MirrorFrame.tsx`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420763
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266431275
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266471965
+      }
+    ],
+    "5.2 Add a unit test for `onTwinReady`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420779
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266477403
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266697249
+      }
+    ],
+    "6.1 Create the `VoicePlayer` shell, captions and approximation label": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420796
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267194391
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267253568
+      }
+    ],
+    "6.2 Add speech engine selection, playback loop and timer fallback": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420813
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267254149
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267438044
+      }
+    ],
+    "6.3 Add the spoken highlight to `VoicePlayer.tsx`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420829
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267438555
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267514971
+      }
+    ],
+    "6.4 Add playback controls and the healed toggle to `VoicePlayer.tsx`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420846
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267515718
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267581505
+      }
+    ],
+    "6.5 Add teardown to `VoicePlayer.tsx`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420863
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267580918
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267633562
+      }
+    ],
+    "6.6 Write unit tests for `VoicePlayer`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420879
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267634341
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267743560
+      }
+    ],
+    "6.7 Write unit tests for the spoken highlight": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420900
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267635146
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267741998
+      }
+    ],
+    "7. Wire VoicePlayer into the app": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420924
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267635728
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267742792
+      }
+    ],
+    "8. Checkpoint - Feature wired": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420953
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267748136
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267774220
+      }
+    ],
+    "9.1 Extend `e2e/smoke-demo-audit.spec.ts` with the Possession path": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420970
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267774934
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267892256
+      }
+    ],
+    "10.1 Run `npm test`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266420987
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267892479
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267928881
+      }
+    ],
+    "10.2 Run `npm run lint`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266421004
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267929442
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267953357
+      }
+    ],
+    "10.3 Run `npm run build`": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266421020
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267953886
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267973881
+      }
+    ],
+    "10.4 Commit the feature": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266421037
+      },
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267974234
+      }
+    ],
+    "5. Expose the Twin document from MirrorFrame": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266697291
+      }
+    ],
+    "2. Implement the timer fallback duration function": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796266697374
+      }
+    ],
+    "3. Implement the accessibility-tree walk": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267165635
+      }
+    ],
+    "6. Build the VoicePlayer": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267743580
+      }
+    ],
+    "9. Smoke coverage": [
+      {
+        "executionId": "cc53630b-7a19-470d-b7cb-740fbf796cca",
+        "chatSessionId": "sess_d910b5a1-ef9a-42eb-8979-af37514d5b3f",
+        "timestamp": 1796267892324
+      }
+    ]
+  }
+}
