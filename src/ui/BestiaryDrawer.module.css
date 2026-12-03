@@ -1,0 +1,87 @@
+.drawer {
+  position: absolute;
+  top: var(--space-s);
+  right: var(--space-s);
+  z-index: 20;
+  width: min(var(--drawer-width), calc(100% - 2 * var(--space-s)));
+  max-height: calc(100% - 2 * var(--space-s));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+  pointer-events: none;
+}
+.toggle, .panel { pointer-events: auto; }
+
+.toggle {
+  font: inherit;
+  padding: var(--space-s) var(--space-m);
+  color: var(--quicksilver);
+  background: var(--tarnish);
+  border: 1px solid var(--foxing);
+  cursor: pointer;
+}
+.toggle:focus-visible { outline: 3px solid var(--oxblood); outline-offset: 2px; }
+
+.panel {
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: var(--space-s);
+  align-content: start;
+  padding: var(--space-m);
+  color: var(--quicksilver);
+  background: var(--tarnish);
+  border: 1px solid var(--foxing);
+}
+.closed { visibility: hidden; pointer-events: none; }
+
+.heading {
+  margin: 0;
+  font-family: var(--font-bestiary);
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+.empty { margin: 0; }
+.structural {
+  font: inherit;
+  text-align: left;
+  padding: var(--space-xs) var(--space-s);
+  color: var(--quicksilver);
+  background: transparent;
+  border: 1px solid var(--foxing);
+  cursor: pointer;
+}
+.structural[aria-pressed='true'] { background: var(--oxblood); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; }
+
+.row { border-top: 1px solid var(--foxing); }
+.selected { background: rgba(168, 134, 79, 0.22); }
+.rowButton {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-s);
+  text-align: left;
+  padding: var(--space-s) var(--space-xs);
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.rowButton:hover { background: rgba(244, 247, 248, 0.08); }
+.rowButton:focus-visible { outline: 3px solid var(--quicksilver); outline-offset: -3px; }
+.name { font-family: var(--font-bestiary); font-size: 1.25rem; line-height: 1.15; }
+.meta { font-size: 0.85rem; white-space: nowrap; }
+
+.details { padding: 0 var(--space-xs) var(--space-s); display: grid; gap: var(--space-xs); }
+.desc, .rule { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+.ids { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 0.82rem; }
+
+/* Desktop shell: keep the drawer inside the glass, above the "As written" caption line. */
+@media (min-width: 1100px) and (min-height: 600px) {
+  .drawer { max-height: calc(100% - 2.5rem - 2 * var(--space-s)); }
+}

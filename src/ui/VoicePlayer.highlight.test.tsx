@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { MirrorFrame } from './MirrorFrame';
+import { Mirror } from './Mirror';
 import { SPOKEN_INNER, SPOKEN_OUTER, VoicePlayer, setSpokenHighlight, spokenCss } from './VoicePlayer';
 
 const PAGE = '<button id="a">Buy</button><button id="b">Sell</button><button id="c">Swap</button>';
@@ -167,7 +167,7 @@ describe('setSpokenHighlight: colour pair (R7.8)', () => {
 describe('Twin iframe is not altered by highlighting (R7.9)', () => {
   it('keeps srcdoc and sandbox identical after the highlight is applied and cleared', () => {
     const { container } = render(
-      <MirrorFrame
+      <Mirror
         cleanHtml={PAGE}
         entries={[]}
         selectedRuleId={null}

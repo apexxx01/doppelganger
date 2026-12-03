@@ -10,3 +10,16 @@ body {
     radial-gradient(ellipse at 50% -10%, #f4f7f8 0%, var(--silver) 55%, #cdd5d9 100%) fixed;
 }
 code { font-family: ui-monospace, Menlo, monospace; }
+
+/* Calm_Mode (mirror-redesign R9.5): no animation, no transition, except a
+   0.01s opacity or colour change on elements that opt in with .calm-fade. */
+[data-calm] *,
+[data-calm] *::before,
+[data-calm] *::after {
+  animation: none !important;
+  transition-duration: 0s !important;
+}
+[data-calm] .calm-fade {
+  transition-property: opacity, color, background-color, border-color !important;
+  transition-duration: 0.01s !important;
+}

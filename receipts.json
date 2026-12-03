@@ -1,1 +1,108 @@
-{}
+{
+  "dogfood": {
+    "method": "Headless Chromium and axe-core after the bakery audit. Scope: app UI, excluding preview iframes and decorative canvases.",
+    "runs": [
+      {
+        "revision": "be38fb1",
+        "demo": "bakery",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "violations": [
+          {
+            "id": "scrollable-region-focusable",
+            "nodes": 1
+          }
+        ],
+        "mirror": {
+          "tabIndex": -1,
+          "scrollHeight": 1979,
+          "viewportHeight": 504
+        }
+      },
+      {
+        "revision": "ed0e468",
+        "demo": "bakery",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "violations": [],
+        "mirror": {
+          "tabIndex": 0,
+          "scrollHeight": 1979,
+          "viewportHeight": 504
+        }
+      }
+    ]
+  },
+  "wardRehearsal": {
+    "baselineRevision": "5351a2c",
+    "tool": "Kiro IDE Replace in File",
+    "observedResult": "PreToolUse Ward blocked removal of the cart button accessible name",
+    "requirement": "DG-button-name-1",
+    "retainedLabel": "Shopping cart",
+    "localCheckAfterBlock": {
+      "source": "index.html",
+      "spec": "hollow-lane-apothecary-a11y",
+      "banished": [
+        "DG-button-name-1"
+      ],
+      "remaining": [
+        "DG-html-has-lang-1",
+        "DG-image-alt-1",
+        "DG-image-alt-2",
+        "DG-image-alt-3",
+        "DG-link-name-1",
+        "DG-link-name-2",
+        "DG-link-name-3"
+      ],
+      "unverified": []
+    }
+  },
+  "fullBleedCheckpoint": {
+    "scope": "Mirror redesign Task 1 after desktop sizing correction",
+    "unitAndPropertyTests": 231,
+    "playwrightTests": 9,
+    "demos": {
+      "bakery": 17,
+      "newsletter": 6,
+      "events": 15
+    },
+    "mobileAudit": {
+      "violations": [],
+      "mirror": {
+        "tabIndex": 0,
+        "scrollHeight": 2182,
+        "viewportHeight": 591
+      }
+    },
+    "mobileHorizontalOverflow": false,
+    "mobilePasteFits": true,
+    "desktopAudit": {
+      "violations": [],
+      "mirror": {
+        "tabIndex": 0,
+        "scrollHeight": 1387,
+        "viewportHeight": 365
+      }
+    },
+    "layout": {
+      "toolbarHeight": 56,
+      "bezel": {
+        "left": 0,
+        "right": 1280
+      },
+      "actionsInInitialViewport": {
+        "Hear it": true,
+        "Bind with Kiro": true
+      }
+    },
+    "bindKeyboard": {
+      "focusInside": true,
+      "modalDownloadCount": 1,
+      "focusReturned": true
+    }
+  }
+}

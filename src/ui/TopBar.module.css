@@ -1,0 +1,78 @@
+.bar {
+  position: relative;
+  z-index: 30;
+  display: grid;
+  gap: var(--space-xs);
+  padding: 0 clamp(var(--space-s), 2vw, var(--space-l));
+  background: var(--silver);
+}
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  min-height: var(--topbar-height);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-bestiary);
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--tarnish);
+}
+.field { display: flex; align-items: center; gap: var(--space-s); }
+.pickerLabel { font-weight: 700; color: var(--tarnish); font-size: 0.9rem; }
+.picker {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #f9fbfb;
+  border: 1px solid #9aa6ac;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.picker:focus-visible, .secondary:focus-visible, .reveal:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+.secondary {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  color: var(--tarnish);
+  background: transparent;
+  border: 1px solid var(--tarnish);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.secondary[aria-pressed='true'] { color: var(--quicksilver); background: var(--tarnish); }
+.reveal {
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 16px;
+  color: var(--quicksilver);
+  background: var(--tarnish);
+  border: 2px solid var(--foxing);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.reveal:hover:not(:disabled) { background: #3a2a24; }
+.reveal:disabled { cursor: not-allowed; color: #3d464f; background: #c9d0d3; border-color: #9aa6ac; }
+.notice { margin: 0; font-size: 0.85rem; color: var(--ink); }
+.error {
+  padding: var(--space-s) var(--space-m);
+  color: var(--quicksilver);
+  background: var(--oxblood);
+  border-radius: 8px;
+}
+
+/* Laptop: one compact row, title and controls shrink instead of wrapping. */
+@media (min-width: 1100px) {
+  .form { flex-wrap: nowrap; gap: var(--space-s) var(--space-s); height: var(--topbar-height); min-height: 0; }
+  .title { font-size: 1.5rem; white-space: nowrap; }
+  .field { flex: 0 0 auto; }
+  .pickerLabel { font-size: 0.85rem; white-space: nowrap; }
+  .secondary, .reveal { white-space: nowrap; padding-block: 6px; }
+  .reveal { padding-inline: 12px; }
+}

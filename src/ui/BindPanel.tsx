@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import JSZip from 'jszip';
 import type { BestiaryEntry } from '../core/bestiary';
 import { exportSpec } from '../core/specExport';
+import { downloadSpec } from './downloadSpec';
 import styles from './BindPanel.module.css';
 
 interface BindPanelProps {
@@ -18,16 +18,8 @@ export function BindPanel({ entries, pageName }: BindPanelProps) {
   const reqPath = `${bundle.dir}/requirements.md`;
 
   async function download() {
-    const zip = new JSZip();
-    for (const [p, text] of Object.entries(bundle.files)) zip.file(p, text);
-    const blob = await zip.generateAsync({ type: 'blob' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${bundle.dir.split('/').pop() ?? 'doppelganger'}-spec.zip`;
-    a.click();
-    URL.revokeObjectURL(url);
-    setSaved(`Saved ${String(Object.keys(bundle.files).length)} files. Unzip at your repo root, then open it in Kiro.`);
+    const { fileCount } = await downloadSpec(entries, pageName, source);
+    setSaved(`Saved ${String(fileCount)} files. Unzip at your repo root, then open it in Kiro.`);
   }
 
   if (entries.length === 0) return null;

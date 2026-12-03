@@ -1,0 +1,15 @@
+.dialog {
+  max-width: min(46rem, 92vw);
+  padding: var(--space-m);
+  border: 1px solid var(--foxing);
+  border-radius: 14px;
+  background: var(--tarnish);
+  color: var(--quicksilver);
+}
+.dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.close {
+  font: inherit; font-weight: 700; cursor: pointer; margin-bottom: var(--space-s);
+  padding: 8px 14px; border-radius: 8px; color: var(--quicksilver);
+  background: transparent; border: 2px solid var(--foxing);
+}
+.close:focus-visible { outline: 3px solid var(--foxing); outline-offset: 2px; }

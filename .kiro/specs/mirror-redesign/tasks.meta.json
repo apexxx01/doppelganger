@@ -1,0 +1,177 @@
+{
+  "pbtResults": {
+    "1.3 Write property test for Calm_Mode persistence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796296964697
+    },
+    "1.5 Write property test for count invariance": {
+      "status": "passed",
+      "lastRunTimestamp": 1796297058889
+    }
+  },
+  "executionHistory": {
+    "1.1 Update steering and add design tokens": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796296762301
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796296817418
+      }
+    ],
+    "1.2 Implement Calm_Mode core and hook": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796296825574
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796296909328
+      }
+    ],
+    "1.4 Implement structural-rule predicate and shared Bestiary grouping": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796296922630
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297014768
+      }
+    ],
+    "1.3 Write property test for Calm_Mode persistence": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796296922664
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297014567
+      }
+    ],
+    "1.5 Write property test for count invariance": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297019830
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297189934
+      }
+    ],
+    "1.6 Replace MirrorFrame with a full-bleed Mirror": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297019865
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297189977
+      }
+    ],
+    "1.7 Replace BestiaryRail with BestiaryDrawer and Structural_Toggle": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297197908
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297423696
+      }
+    ],
+    "1.9 Extract the shared downloadSpec function": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297197951
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297423343
+      }
+    ],
+    "1.8 Add Top_Bar, Paste_Field and Calm_Toggle": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297430157
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297593070
+      }
+    ],
+    "1.10 Add Dock, Dock_Download_Button and Bind_Dialog": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297599226
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297734419
+      }
+    ],
+    "1.11 Write component tests for the layout": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297742813
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796298109605
+      }
+    ],
+    "1.12 Add the app-UI axe e2e spec": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796297743276
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796298109998
+      }
+    ],
+    "1.13 Gate: increment 1 green": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796298125574
+      },
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796298271944
+      }
+    ],
+    "1. Increment 1: Full-bleed mirror layout": [
+      {
+        "executionId": "031f1588-2184-418f-b2e4-6bf59796c1d4",
+        "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
+        "timestamp": 1796298271980
+      }
+    ]
+  }
+}

@@ -27,4 +27,17 @@
   /* ── Mirror ──────────────────────────────── */
   --arch-radius: 50%;
   --crack-width: 2px;
+
+  /* ── Full-bleed layout ───────────────────── */
+  --bezel-width:   6px;     /* Bezel around the Mirror edge (R1.3: 6px or less) */
+  --topbar-height: 56px;    /* Top_Bar (R1.1: 56px plus or minus 4px) */
+  --dock-height:   72px;    /* Dock along the bottom edge */
+  --drawer-width:  320px;   /* Bestiary_Drawer on the right edge of the Mirror */
+
+  /* ── Glow colours ────────────────────────── */
+  --glow-candle:     #E8B36A;                    /* Candle_Glow warmth */
+  --glow-candle-dim: rgba(232, 179, 106, 0.18);  /* Candle_Glow falloff */
+  --glow-oxblood:    rgba(122, 38, 48, 0.65);    /* Possession glow on the spoken element */
+  --glow-quicksilver: rgba(244, 247, 248, 0.85); /* Seam specular edge, heal glint */
+  --candle-diameter: 220px;                      /* Candle_Glow size */
 }

@@ -5,3 +5,7 @@
   line-height: 1.2;
   color: var(--tarnish);
 }
+
+@media (min-width: 1100px) and (min-height: 600px) {
+  .status { font-size: 1.25rem; }
+}

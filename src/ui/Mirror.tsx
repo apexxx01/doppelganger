@@ -3,11 +3,12 @@ import type { BestiaryEntry } from '../core/bestiary';
 import { SafeFrame } from './SafeFrame';
 import { CrackSlider } from './CrackSlider';
 import { MonsterMark, measureEntries, type MarkRect } from './MonsterMark';
-import styles from './MirrorFrame.module.css';
+import styles from './Mirror.module.css';
 import { cx } from './cx';
 import { haunt } from './haunt';
+import { isStructuralRule } from '../core/structuralRule';
 
-interface MirrorFrameProps {
+interface MirrorProps {
   cleanHtml: string;
   entries: BestiaryEntry[];
   selectedRuleId: string | null;
@@ -17,11 +18,13 @@ interface MirrorFrameProps {
   onTwinReady?: ((doc: Document) => void) | undefined;
   busy?: boolean | undefined;
   label: string;
+  /** Draw marks for Structural_Rule entries (region, landmark-*). Counts are never filtered. */
+  showStructural?: boolean | undefined;
 }
 
-/** The arched mirror: the living page on the left of the crack, its twin on the right. */
-export const MirrorFrame = forwardRef<HTMLDivElement, MirrorFrameProps>(function MirrorFrame(
-  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, onTwinReady, busy, label },
+/** The full-bleed mirror: the living page on the left of the crack, its twin on the right. */
+export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
+  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, onTwinReady, busy, label, showStructural = false },
   focusRef,
 ) {
   const livingRef = useRef<HTMLIFrameElement>(null);
@@ -96,7 +99,7 @@ export const MirrorFrame = forwardRef<HTMLDivElement, MirrorFrameProps>(function
               />
               <div className={styles.foxing} />
               <div className={cx('markLayer', styles.markLayer)}>
-                {entries.map((entry) => {
+                {entries.filter((entry) => showStructural || !isStructuralRule(entry.ruleId)).map((entry) => {
                   const rect = rects.get(entry.earId);
                   return rect ? (
                     <MonsterMark
@@ -112,6 +115,10 @@ export const MirrorFrame = forwardRef<HTMLDivElement, MirrorFrameProps>(function
             </div>
           </div>
         </div>
+        <span className={cx(styles.spot, styles.spotTl)} aria-hidden="true" />
+        <span className={cx(styles.spot, styles.spotTr)} aria-hidden="true" />
+        <span className={cx(styles.spot, styles.spotBl)} aria-hidden="true" />
+        <span className={cx(styles.spot, styles.spotBr)} aria-hidden="true" />
         <CrackSlider position={sliderPosition} onChange={onSliderChange} />
         {busy && <div className={styles.clouding}>The glass is clouding…</div>}
       </div>
