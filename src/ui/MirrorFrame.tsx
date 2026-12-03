@@ -56,7 +56,7 @@ export const MirrorFrame = forwardRef<HTMLDivElement, MirrorFrameProps>(function
         <div
           ref={focusRef}
           className={styles.viewport}
-          tabIndex={-1}
+          tabIndex={0}
           aria-label={`Mirror showing ${label}`}
           role="region"
         >

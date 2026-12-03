@@ -28,7 +28,9 @@
   outline: none;
 }
 .viewport:focus-visible {
-  box-shadow: inset 0 0 0 3px var(--oxblood);
+  /* An outline paints above the viewport's own background; an inset box-shadow can be covered by the child iframes. */
+  outline: 3px solid var(--oxblood);
+  outline-offset: -3px;
 }
 
 .stage {

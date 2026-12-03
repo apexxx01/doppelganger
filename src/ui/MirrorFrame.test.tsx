@@ -1,7 +1,8 @@
-import { describe, it } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, screen } from '@testing-library/react';
 import { MonsterMark } from './MonsterMark';
+import { MirrorFrame } from './MirrorFrame';
 import type { BestiaryEntry } from '../core/bestiary';
 
 const entryArb = (i: number): fc.Arbitrary<BestiaryEntry> =>
@@ -32,5 +33,27 @@ describe('Property 10: monster mark count matches entry count (R6.10)', () => {
       }),
       { numRuns: 60 },
     );
+  });
+});
+
+describe('mirror viewport is keyboard-focusable (axe scrollable-region-focusable, WCAG 2.1.1)', () => {
+  it('is a tabbable, labelled region that can receive focus programmatically', () => {
+    const ref = { current: null as HTMLDivElement | null };
+    render(
+      <MirrorFrame
+        ref={ref}
+        cleanHtml="<p>Hello</p>"
+        entries={[]}
+        selectedRuleId={null}
+        sliderPosition={50}
+        onSliderChange={() => undefined}
+        label="a bakery page"
+      />,
+    );
+    const region = screen.getByRole('region', { name: 'Mirror showing a bakery page' });
+    expect(region.tabIndex).toBe(0);
+    expect(ref.current).toBe(region);
+    ref.current?.focus();
+    expect(document.activeElement).toBe(region);
   });
 });
