@@ -1,0 +1,92 @@
+.mark {
+  position: absolute;
+  border: 2px solid var(--foxing);
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 20% 30%, rgb(168 134 79 / 0.35) 0 18%, transparent 19%),
+    radial-gradient(circle at 70% 65%, rgb(168 134 79 / 0.28) 0 14%, transparent 15%),
+    radial-gradient(circle at 45% 80%, rgb(122 38 48 / 0.22) 0 10%, transparent 11%),
+    rgb(36 26 23 / 0.18);
+  box-shadow: 0 0 0 1px rgb(36 26 23 / 0.6), 0 0 18px rgb(168 134 79 / 0.45);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--quicksilver);
+  /* --c-dissolve is set by the Frame_Loop during "Hear it healed"; absent, the art is whole. */
+  opacity: calc(0.85 * (1 - var(--c-dissolve, 0)));
+}
+
+.mark:focus-visible {
+  outline: 3px solid var(--quicksilver);
+  outline-offset: 2px;
+}
+
+.highlighted {
+  border-color: var(--oxblood);
+  box-shadow: 0 0 0 2px var(--quicksilver), 0 0 26px rgb(122 38 48 / 0.75);
+}
+
+/* Possession: oxblood glow while spoken. The Frame_Loop sets --c-tx/--c-ty to tremble the
+   Creature; `translate` is separate from `transform`, so the surface keyframes cannot override it.
+   Without the properties (Calm_Mode) this is a static oxblood outline. */
+.speaking {
+  translate: var(--c-tx, 0) var(--c-ty, 0);
+  border-color: var(--oxblood);
+  outline: 3px solid var(--oxblood);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--quicksilver), 0 0 24px var(--glow-oxblood);
+}
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px 8px;
+  font-family: var(--font-bestiary);
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--quicksilver);
+  background: var(--tarnish);
+  border: 1px solid var(--foxing);
+  border-radius: 4px;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark { animation: surface 700ms ease-out both; }
+  @keyframes surface {
+    from { opacity: 0; transform: scale(1.06); filter: blur(3px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+}
+
+/* Animated parts. The Frame_Loop sets the --c-* custom properties on .mark; the
+   fallbacks are the static pose, so Calm_Mode and culled Creatures need no extra rules. */
+.pupil,
+.lid,
+.ash,
+.smudge,
+.hole,
+.swirl,
+.wisp {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pupil { transform: translate(calc(var(--c-px, 0) * 4px), calc(var(--c-py, 0) * 2.5px)); }
+.lid { transform: scaleY(var(--c-blink, 0)); transform-origin: center top; }
+.ash {
+  transform: translateY(calc(var(--c-ash, 0) * 5px));
+  opacity: calc(1 - var(--c-ash, 0));
+}
+.smudge { transform: scale(calc(1 + var(--c-smudge, 0) * 0.08), calc(1 - var(--c-smudge, 0) * 0.06)); }
+.hole { transform: scale(calc(1 + var(--c-hole, 0) * 0.1)); }
+.swirl { transform: rotate(calc(var(--c-swirl, 0) * 1deg)); }
+.wisp { transform: translateX(calc(var(--c-wisp, 0) * 1px)); }

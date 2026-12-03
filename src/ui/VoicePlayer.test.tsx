@@ -183,12 +183,12 @@ describe('VoicePlayer messages', () => {
 });
 
 describe('VoicePlayer speech playback', () => {
-  it('hides the caption container from assistive technology', async () => {
+  it('exposes the full caption line to assistive technology at once', async () => {
     installSpeech();
     render(ui());
     await hearIt();
-    const box = screen.getByTestId('caption-line').parentElement as HTMLElement;
-    expect(box.getAttribute('aria-hidden')).toBe('true');
+    const line = screen.getByTestId('caption-line');
+    expect(line.closest('[aria-hidden="true"]')).toBeNull();
     expect(caption()).toBe('heading, Hello');
   });
 

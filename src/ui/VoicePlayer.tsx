@@ -5,6 +5,7 @@ import type { Utterance, WalkMode } from '../core/a11yWalk';
 import type { BestiaryEntry } from '../core/bestiary';
 import { timerFallbackMs } from '../core/timerFallback';
 import type { AppState } from '../types';
+import { Caption } from './Caption';
 import styles from './VoicePlayer.module.css';
 
 export interface VoicePlayerProps {
@@ -18,6 +19,8 @@ export interface VoicePlayerProps {
   onSliderFloor: (max: number) => void;
   /** Current crack position (0-100). The twin shows to the right of it. Defaults to the reveal position. */
   sliderPosition?: number;
+  /** Called with the EARS id of the element being spoken, and with null when speech ends, pauses or stops (R6.1, R6.9). */
+  onSpeaking?: (earId: string | null, healed?: boolean) => void;
 }
 
 const SPOKEN_ATTR = 'data-dg-spoken';
@@ -147,7 +150,7 @@ function resolveEngine(lang: string): Promise<Engine> {
 }
 
 /** "Hear it": reads the twin aloud with live captions. Always labelled as an approximation. */
-export function VoicePlayer({ getTwinDocument, entries, phase, reducedMotion, onSliderFloor, sliderPosition }: VoicePlayerProps) {
+export function VoicePlayer({ getTwinDocument, entries, phase, reducedMotion, onSliderFloor, sliderPosition, onSpeaking }: VoicePlayerProps) {
   const labelId = useId();
   const healedNoteId = useId();
   const [playback, setPlayback] = useState<PlaybackState>('idle');
@@ -186,6 +189,18 @@ export function VoicePlayer({ getTwinDocument, entries, phase, reducedMotion, on
       ...(pos === undefined ? {} : { sliderPosition: pos }),
     });
   }, [activeSelector, getTwinDocument]);
+
+  // Speaking signal: the matching Creature trembles and glows while its utterance plays.
+  // Pause, Stop and the end of the page all make this null, so the effects end on the next render (R6.9).
+  const speakingEarId = playback === 'playing' ? (utterances[index]?.earId ?? null) : null;
+  const onSpeakingRef = useRef(onSpeaking);
+  useEffect(() => {
+    onSpeakingRef.current = onSpeaking;
+  });
+  useEffect(() => {
+    onSpeakingRef.current?.(speakingEarId, mode === 'healed' && speakingEarId !== null);
+  }, [speakingEarId, mode]);
+  useEffect(() => () => { onSpeakingRef.current?.(null); }, []);
 
   // Teardown (R8.13, R8.14). The cleanup runs when the phase changes, when the audited page changes
   // (a new audit produces a new `entries` array), and on unmount. It cancels speech, clears the
@@ -393,11 +408,7 @@ export function VoicePlayer({ getTwinDocument, entries, phase, reducedMotion, on
         <p className={styles.message} role="status">{VOICE_UNAVAILABLE}</p>
       )}
       {message && <p className={styles.message} role="status">{message}</p>}
-      {caption !== undefined && (
-        <div className={styles.captionBox} aria-hidden="true">
-          <p className={styles.caption} data-testid="caption-line">{caption}</p>
-        </div>
-      )}
+      {caption !== undefined && <Caption text={caption} calm={reducedMotion} />}
     </div>
   );
 }

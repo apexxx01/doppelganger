@@ -68,10 +68,36 @@
     linear-gradient(to right, rgb(36 26 23 / 0.18), transparent 30%, transparent 70%, rgb(36 26 23 / 0.24));
 }
 
+/* Shiver: red and cyan fringes at the Mirror edges, driven by --shiver-offset. Never takes pointer input. */
+.shiver {
+  position: absolute;
+  inset: var(--bezel-width);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    inset var(--shiver-offset, 0px) 0 0 rgb(122 38 48 / 0.55),
+    inset calc(var(--shiver-offset, 0px) * -1) 0 0 rgb(120 190 200 / 0.45);
+}
+
 .markLayer {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+/* Ash: specks lifted off a banished Monster by the Frame_Loop. Decorative, never takes pointer input. */
+.ashLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ashLayer > span {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--foxing);
+  box-shadow: 0 0 4px var(--foxing);
 }
 
 .clouding {

@@ -25,18 +25,10 @@
 .healedNote { margin: 0; max-width: var(--measure); font-size: 0.9rem; color: #e9dcc0; }
 .approximation { margin: 0; max-width: var(--measure); font-size: 0.9rem; color: #e9dcc0; }
 .message { margin: 0; max-width: var(--measure); color: var(--quicksilver); }
-.captionBox {
-  padding: var(--space-s) var(--space-m);
-  background: #120c0a;
-  border-left: 3px solid var(--foxing);
-  border-radius: 6px;
-}
-.caption { margin: 0; max-width: var(--measure); font-size: 1.1rem; color: #efe6d4; }
 
 @media (min-width: 1100px) and (min-height: 600px) {
   .player { padding: var(--space-s) var(--space-m); gap: var(--space-xs); border-radius: 10px; }
   .primary, .control, .toggle { padding-block: 6px; }
   .row { gap: var(--space-s) var(--space-m); }
   .approximation, .healedNote { font-size: 0.8rem; max-width: none; }
-  .caption { font-size: 1rem; }
 }

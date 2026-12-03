@@ -1,13 +1,13 @@
 import { describe, it, expect, vi } from 'vitest';
 import * as fc from 'fast-check';
 import { render, cleanup, screen, fireEvent } from '@testing-library/react';
-import { MonsterMark } from './MonsterMark';
+import { Creature } from './Creature';
 import { Mirror } from './Mirror';
 import type { BestiaryEntry } from '../core/bestiary';
 
 // jsdom has no layout, so give every entry a rect; the filtering under test is in Mirror.
-vi.mock('./MonsterMark', async (orig) => {
-  const actual = await orig<typeof import('./MonsterMark')>();
+vi.mock('./Creature', async (orig) => {
+  const actual = await orig<typeof import('./Creature')>();
   return {
     ...actual,
     measureEntries: (_doc: Document, entries: BestiaryEntry[]) =>
@@ -33,7 +33,7 @@ describe('Property 10: monster mark count matches entry count (R6.10)', () => {
         const { container } = render(
           <div>
             {entries.map((e) => (
-              <MonsterMark key={e.earId} entry={e} rect={{ left: 0, top: 0, width: 10, height: 10 }} isHighlighted={false} showLabel={false} />
+              <Creature key={e.earId} entry={e} rect={{ left: 0, top: 0, width: 10, height: 10 }} isHighlighted={false} showLabel={false} />
             ))}
           </div>,
         );

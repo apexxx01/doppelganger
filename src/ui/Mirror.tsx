@@ -2,12 +2,17 @@ import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import type { BestiaryEntry } from '../core/bestiary';
 import { SafeFrame } from './SafeFrame';
 import { Seam } from './Seam';
-import { MonsterMark, measureEntries, type MarkRect } from './MonsterMark';
+import { Creature, measureEntries, type MarkRect } from './Creature';
 import styles from './Mirror.module.css';
 import { cx } from './cx';
 import { haunt } from './haunt';
 import { isStructuralRule } from '../core/structuralRule';
 import { Shatter, type ShatterRequest } from './Shatter';
+import { useCreatureAnimation } from './useCreatureAnimation';
+import { useSpeakingEffect } from './useSpeakingEffect';
+import { useShiverEffect } from './useShiverEffect';
+import { useAshDissolve } from './useAshDissolve';
+import { Atmosphere } from './Atmosphere';
 import { Darkness, LightTheRoom, type DarknessHandle } from './Darkness';
 
 interface MirrorProps {
@@ -28,11 +33,17 @@ interface MirrorProps {
   shatter?: ShatterRequest | null | undefined;
   /** Test_Seam: fixes the Shatter seed. Production never sets it. */
   shatterSeedOverride?: number | undefined;
+  /** Selects a Monster by rule id when a Creature is activated with Enter or Space. */
+  onSelectRule?: ((ruleId: string) => void) | undefined;
+  /** earId of the element being read aloud, or null (R6.1). */
+  speakingEarId?: string | null | undefined;
+  /** earId of the banished Monster being read aloud in "Hear it healed" mode, or null (R6.7). */
+  healedEarId?: string | null | undefined;
 }
 
 /** The full-bleed mirror: the living page on the left of the crack, its twin on the right. */
 export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
-  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, onTwinReady, busy, label, showStructural = false, calm = false, shatter = null, shatterSeedOverride },
+  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, onTwinReady, busy, label, showStructural = false, calm = false, shatter = null, shatterSeedOverride, onSelectRule, speakingEarId = null, healedEarId = null },
   focusRef,
 ) {
   const hostRef = useRef<HTMLElement>(null);
@@ -42,7 +53,16 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
   const [height, setHeight] = useState(640);
   const [lit, setLit] = useState(false);
   const darknessRef = useRef<DarknessHandle>(null);
+  const markLayerRef = useRef<HTMLDivElement>(null);
+  const pointerRef = useRef<{ x: number; y: number } | null>(null);
   const [rects, setRects] = useState<Map<string, MarkRect>>(new Map());
+
+  useCreatureAnimation(markLayerRef, pointerRef, rects, calm);
+  useSpeakingEffect(markLayerRef, speakingEarId, calm);
+  const ashRef = useRef<HTMLDivElement>(null);
+  useAshDissolve(markLayerRef, ashRef, rects, healedEarId, calm);
+  const shiverRef = useRef<HTMLDivElement>(null);
+  useShiverEffect(shiverRef, speakingEarId, calm);
 
   const remeasure = useCallback(() => {
     const doc = livingRef.current?.contentDocument;
@@ -57,6 +77,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
     if (!doc) return;
     doc.addEventListener('pointermove', (event: PointerEvent) => {
       const box = frame.getBoundingClientRect();
+      pointerRef.current = { x: box.left + event.clientX, y: box.top + event.clientY };
       darknessRef.current?.lightAt(box.left + event.clientX, box.top + event.clientY);
     });
   }, []);
@@ -84,7 +105,10 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
           tabIndex={0}
           aria-label={`Mirror showing ${label}`}
           role="region"
-          onPointerMove={(event) => { darknessRef.current?.lightAt(event.clientX, event.clientY); }}
+          onPointerMove={(event) => {
+            pointerRef.current = { x: event.clientX, y: event.clientY };
+            darknessRef.current?.lightAt(event.clientX, event.clientY);
+          }}
         >
           <div className={styles.stage} style={{ height }}>
             <SafeFrame
@@ -106,8 +130,8 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
             <div
               className={styles.twinLayer}
               style={{ clipPath: `inset(0 0 0 ${String(sliderPosition)}%)` }}
-              aria-hidden="true"
             >
+              <div aria-hidden="true">
               <SafeFrame
                 ref={twinRef}
                 html={cleanHtml}
@@ -121,21 +145,26 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
                   if (doc?.documentElement) onTwinReady?.(doc);
                 }}
               />
-              <div className={styles.foxing} />
-              <div className={cx('markLayer', styles.markLayer)}>
+              </div>
+              <div className={styles.foxing} aria-hidden="true" />
+              <div ref={markLayerRef} className={cx('markLayer', styles.markLayer)}>
                 {entries.filter((entry) => showStructural || !isStructuralRule(entry.ruleId)).map((entry) => {
                   const rect = rects.get(entry.earId);
                   return rect ? (
-                    <MonsterMark
+                    <Creature
                       key={entry.earId}
                       entry={entry}
                       rect={rect}
                       isHighlighted={entry.ruleId === selectedRuleId}
                       showLabel={rect.width >= 70 && rect.height >= 18}
+                      calm={calm}
+                      speaking={entry.earId === speakingEarId}
+                      onSelect={onSelectRule}
                     />
                   ) : null;
                 })}
               </div>
+              <div ref={ashRef} className={styles.ashLayer} aria-hidden="true" />
               <Darkness ref={darknessRef} on={!lit && !calm} calm={calm} />
             </div>
           </div>
@@ -144,6 +173,8 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
         <span className={cx(styles.spot, styles.spotTr)} aria-hidden="true" />
         <span className={cx(styles.spot, styles.spotBl)} aria-hidden="true" />
         <span className={cx(styles.spot, styles.spotBr)} aria-hidden="true" />
+        <div ref={shiverRef} className={styles.shiver} aria-hidden="true" />
+        <Atmosphere barrierCount={entries.length} pointerRef={pointerRef} calm={calm} />
         <Shatter request={shatter} hostRef={hostRef} calm={calm} shatterSeedOverride={shatterSeedOverride} />
         <Seam position={sliderPosition} onChange={onSliderChange} calm={calm} />
         {busy && <div className={styles.clouding}>The glass is clouding…</div>}
