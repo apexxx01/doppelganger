@@ -9,6 +9,7 @@ import { MirrorFrame } from './ui/MirrorFrame';
 import { BestiaryRail } from './ui/BestiaryRail';
 import { StatusLine } from './ui/StatusLine';
 import { HonestyNote } from './ui/HonestyNote';
+import { BindPanel } from './ui/BindPanel';
 import styles from './App.module.css';
 
 const LOAD_TIMEOUT_MS = 8000;
@@ -102,6 +103,7 @@ export function App() {
               <HonestyNote />
             </div>
           )}
+          {state.phase === 'audited' && <BindPanel entries={state.entries} pageName={state.label} />}
         </section>
 
         <aside className={styles.rail}>

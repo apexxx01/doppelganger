@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "source": "index.html",
+  "wards": [
+    {
+      "earId": "DG-button-name-1",
+      "ruleId": "button-name",
+      "monster": "The Faceless",
+      "wcag": "4.1.2",
+      "selector": ".cart"
+    },
+    {
+      "earId": "DG-html-has-lang-1",
+      "ruleId": "html-has-lang",
+      "monster": "The Babbler",
+      "wcag": "3.1.1",
+      "selector": "html"
+    },
+    {
+      "earId": "DG-image-alt-1",
+      "ruleId": "image-alt",
+      "monster": "The Blind Eye",
+      "wcag": "1.1.1",
+      "selector": "img[src$=\"elderberry.jpg\"]"
+    },
+    {
+      "earId": "DG-image-alt-2",
+      "ruleId": "image-alt",
+      "monster": "The Blind Eye",
+      "wcag": "1.1.1",
+      "selector": "img[src$=\"valerian.jpg\"]"
+    },
+    {
+      "earId": "DG-image-alt-3",
+      "ruleId": "image-alt",
+      "monster": "The Blind Eye",
+      "wcag": "1.1.1",
+      "selector": "img[src$=\"ginger.jpg\"]"
+    },
+    {
+      "earId": "DG-link-name-1",
+      "ruleId": "link-name",
+      "monster": "The Void Link",
+      "wcag": "2.4.4 / 4.1.2",
+      "selector": "a[href$=\"elderberry\"]"
+    },
+    {
+      "earId": "DG-link-name-2",
+      "ruleId": "link-name",
+      "monster": "The Void Link",
+      "wcag": "2.4.4 / 4.1.2",
+      "selector": "a[href$=\"valerian\"]"
+    },
+    {
+      "earId": "DG-link-name-3",
+      "ruleId": "link-name",
+      "monster": "The Void Link",
+      "wcag": "2.4.4 / 4.1.2",
+      "selector": "a[href$=\"ginger\"]"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "haunted-shop",
+  "private": true,
+  "description": "A small demo storefront with real accessibility barriers, used to show Doppelgänger's Kiro spec + ward loop.",
+  "scripts": {
+    "ward": "node ../packages/ward/ward.mjs"
+  }
+}

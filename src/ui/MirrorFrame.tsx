@@ -67,9 +67,13 @@ export const MirrorFrame = forwardRef<HTMLDivElement, MirrorFrameProps>(function
               title={`${label}, as written`}
               height={height}
               onLoad={(frame) => {
-                remeasure();
                 const doc = frame.contentDocument;
-                if (doc) onLivingReady?.(doc);
+                if (!doc?.documentElement) return;
+                // Grow to full height *before* auditing: axe cannot check contrast on text outside the frame's viewport
+                const full = Math.max(480, doc.documentElement.scrollHeight);
+                frame.style.height = `${String(full)}px`;
+                remeasure();
+                onLivingReady?.(doc);
               }}
             />
             <div

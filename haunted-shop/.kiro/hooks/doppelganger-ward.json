@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Doppelgänger ward",
+      "description": "Blocks writes that bring a banished accessibility barrier back",
+      "trigger": "PreToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "node ../packages/ward/ward.mjs hook"
+      },
+      "enabled": false
+    }
+  ]
+}

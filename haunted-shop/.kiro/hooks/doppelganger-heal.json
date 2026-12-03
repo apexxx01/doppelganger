@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Doppelgänger heal",
+      "description": "Re-audits warded pages after each save",
+      "trigger": "PostFileSave",
+      "matcher": "\\.html$",
+      "action": {
+        "type": "command",
+        "command": "node ../packages/ward/ward.mjs check"
+      },
+      "enabled": false
+    }
+  ]
+}
