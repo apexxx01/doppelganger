@@ -133,5 +133,51 @@
       "platform": "darwin arm64"
     },
     "browser": "159.0.8154.6"
+  },
+  "releaseVerification": {
+    "appRevision": "df4c521",
+    "unitAndPropertyTests": 274,
+    "playwrightTests": 12,
+    "viewportChecks": {
+      "demos": {
+        "bakery": 17,
+        "newsletter": 6,
+        "events": 15
+      },
+      "mobileAudit": {
+        "violations": [],
+        "mirror": {
+          "tabIndex": 0,
+          "scrollHeight": 2182,
+          "viewportHeight": 591
+        }
+      },
+      "mobileHorizontalOverflow": false,
+      "mobilePasteFits": true,
+      "desktopAudit": {
+        "violations": [],
+        "mirror": {
+          "tabIndex": 0,
+          "scrollHeight": 1387,
+          "viewportHeight": 344
+        }
+      },
+      "layout": {
+        "toolbarHeight": 56,
+        "bezel": {
+          "left": 0,
+          "right": 1280
+        },
+        "actionsInInitialViewport": {
+          "Hear it": true,
+          "Bind with Kiro": true
+        }
+      },
+      "bindKeyboard": {
+        "focusInside": true,
+        "modalDownloadCount": 1,
+        "focusReturned": true
+      }
+    }
   }
 }

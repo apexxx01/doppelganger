@@ -293,8 +293,8 @@ Rules that apply to every task:
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (including `e2e/smoke-axe-ui.spec.ts` and the Calm_Mode spec). Confirm `package.json` has no new `dependencies` or `devDependencies`, and that no network request happens at runtime. Fix any failure.
     - _Requirements: 13.1, 13.4, 13.11, 13.12_
 
-- [ ] 9. Final: full suite and commit
-  - [-] 9.1 Run the full suite and commit
+- [x] 9. Final: full suite and commit
+  - [x] 9.1 Run the full suite and commit
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (including `e2e/smoke-axe-ui.spec.ts`), plus `npm run receipts`. Confirm `src/core` existing files are unchanged with `git diff --stat` and that exported specs for the demo pages are byte-identical.
     - Commit the work with a real, descriptive message and no AI attribution anywhere.
     - _Requirements: 13.1, 13.2, 13.4, 13.13, 13.14_
