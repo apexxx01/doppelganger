@@ -7,6 +7,7 @@ import styles from './Mirror.module.css';
 import { cx } from './cx';
 import { haunt } from './haunt';
 import { isStructuralRule } from '../core/structuralRule';
+import { Shatter, type ShatterRequest } from './Shatter';
 import { Darkness, LightTheRoom, type DarknessHandle } from './Darkness';
 
 interface MirrorProps {
@@ -23,13 +24,18 @@ interface MirrorProps {
   showStructural?: boolean | undefined;
   /** Calm_Mode: the room is lit and nothing flickers (R9.4). */
   calm?: boolean | undefined;
+  /** The latest reveal, with its origin, for the Shatter. */
+  shatter?: ShatterRequest | null | undefined;
+  /** Test_Seam: fixes the Shatter seed. Production never sets it. */
+  shatterSeedOverride?: number | undefined;
 }
 
 /** The full-bleed mirror: the living page on the left of the crack, its twin on the right. */
 export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
-  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, onTwinReady, busy, label, showStructural = false, calm = false },
+  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, onTwinReady, busy, label, showStructural = false, calm = false, shatter = null, shatterSeedOverride },
   focusRef,
 ) {
+  const hostRef = useRef<HTMLElement>(null);
   const livingRef = useRef<HTMLIFrameElement>(null);
   const twinRef = useRef<HTMLIFrameElement>(null);
   const [twinLoaded, setTwinLoaded] = useState(0);
@@ -70,7 +76,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
   }, [remeasure]);
 
   return (
-    <figure className={styles.mirror} aria-busy={busy ? 'true' : undefined}>
+    <figure ref={hostRef} className={styles.mirror} aria-busy={busy ? 'true' : undefined}>
       <div className={styles.frame}>
         <div
           ref={focusRef}
@@ -138,6 +144,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
         <span className={cx(styles.spot, styles.spotTr)} aria-hidden="true" />
         <span className={cx(styles.spot, styles.spotBl)} aria-hidden="true" />
         <span className={cx(styles.spot, styles.spotBr)} aria-hidden="true" />
+        <Shatter request={shatter} hostRef={hostRef} calm={calm} shatterSeedOverride={shatterSeedOverride} />
         <Seam position={sliderPosition} onChange={onSliderChange} calm={calm} />
         {busy && <div className={styles.clouding}>The glass is clouding…</div>}
       </div>

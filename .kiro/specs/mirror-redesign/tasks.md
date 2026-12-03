@@ -157,12 +157,12 @@ Rules that apply to every task:
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (which includes `e2e/smoke-axe-ui.spec.ts`, so zero app-UI axe violations is required). Fix any failure.
     - _Requirements: 13.1, 13.4_
 
-- [ ] 4. Increment 4: The shattering
-  - [ ] 4.1 Implement Shatter geometry
+- [~] 4. Increment 4: The shattering
+  - [x] 4.1 Implement Shatter geometry
     - Create `src/core/shatterGeometry.ts` with `ShatterSegment` and `generateShatter(seed, origin, size)`: a seeded PRNG (mulberry32), recursive branching, every `delayMs` at most 900, no `Date.now` and no `Math.random`.
     - _Requirements: 4.3, 4.6_
 
-  - [ ] 4.2 Implement the Shatter run reducer
+  - [x] 4.2 Implement the Shatter run reducer
     - Create `src/core/shatterRun.ts`, a pure reducer where each start event increments the active run id and any earlier run is cancelled.
     - _Requirements: 4.10_
 
@@ -176,7 +176,7 @@ Rules that apply to every task:
     - Create `src/core/shatterRun.props.test.ts` with arbitrary start-event sequences. Assert only the last run is active.
     - **Validates: Requirements 4.10**
 
-  - [ ] 4.5 Implement the Shatter canvas and wire it to Reveal
+  - [x] 4.5 Implement the Shatter canvas and wire it to Reveal
     - Create `src/ui/Shatter.tsx`: an `aria-hidden` Decorative_Canvas sized by CSS size times `devicePixelRatio`, drawn by a Frame_Loop effect over 900 ms (plus or minus 100 ms) from the click point, or from the Mirror centre for keyboard activation. Each silver flash gates on `flashBudget.request`.
     - Pick a fresh seed outside `src/core`. Accept a `shatterSeedOverride` prop as the Test_Seam that production never sets. On finish set `data-shatter="done"` on the Mirror and clear the canvas. Calm_Mode skips straight to `done`. The audit runs in parallel.
     - Keep the Seam, Bestiary_Toggle and Dock operable while it plays. Let the canvas have `pointer-events: none`.
@@ -186,7 +186,7 @@ Rules that apply to every task:
     - Test the origin for pointer and keyboard activation, `data-shatter="done"` after the animation with a fake clock, cancel-and-restart, Calm_Mode skip, and the seed override.
     - _Requirements: 4.1, 4.2, 4.7, 4.8, 4.10, 4.11_
 
-  - [ ] 4.7 Gate: increment 4 green
+  - [-] 4.7 Gate: increment 4 green
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (which includes `e2e/smoke-axe-ui.spec.ts`, so zero app-UI axe violations is required). Fix any failure.
     - _Requirements: 13.1, 13.4_
 

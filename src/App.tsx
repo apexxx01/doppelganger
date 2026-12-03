@@ -11,15 +11,22 @@ import { Mirror } from './ui/Mirror';
 import { BestiaryDrawer } from './ui/BestiaryDrawer';
 import { Dock } from './ui/Dock';
 import { BindDialog } from './ui/BindDialog';
+import type { ShatterRequest } from './ui/Shatter';
 import styles from './App.module.css';
 
 const LOAD_TIMEOUT_MS = 8000;
-export function App() {
+interface AppProps {
+  /** Test_Seam: fixes the Shatter seed. Production never sets it. */
+  shatterSeedOverride?: number | undefined;
+}
+
+export function App({ shatterSeedOverride }: AppProps = {}) {
   const [state, setState] = useState<AppState>({ phase: 'idle' });
   const [showStructural, setShowStructural] = useState(false);
   const [bindOpen, setBindOpen] = useState(false);
   const bindDialog = useRef<HTMLDialogElement>(null);
   const bindButton = useRef<HTMLButtonElement>(null);
+  const [shatter, setShatter] = useState<ShatterRequest | null>(null);
   const runId = useRef(0);
   const timer = useRef<number | undefined>(undefined);
   const twinDoc = useRef<Document | null>(null);
@@ -45,7 +52,7 @@ export function App() {
     bindButton.current?.focus();
   }, []);
 
-  const reveal = useCallback((req: RevealRequest) => {
+  const reveal = useCallback((req: RevealRequest, origin: { x: number; y: number } | null) => {
     const raw = req.source === 'paste' ? req.html : DEMO_HTML[req.demo];
     const label = req.source === 'paste' ? 'your page' : DEMO_LABELS[req.demo];
     const cleanHtml = sanitize(raw);
@@ -55,6 +62,8 @@ export function App() {
       setState({ phase: 'error', message: 'Nothing was left after removing scripts. Paste a full HTML page.' });
       return;
     }
+    // The Shatter plays while the audit runs in parallel; it never delays it.
+    setShatter((prev) => ({ id: (prev?.id ?? 0) + 1, origin }));
     runId.current += 1;
     twinDoc.current = null;
     const id = runId.current;
@@ -113,6 +122,8 @@ export function App() {
             <Mirror
               showStructural={showStructural}
               calm={calm}
+              shatter={shatter}
+              shatterSeedOverride={shatterSeedOverride}
               cleanHtml={state.cleanHtml}
               label={state.label}
               entries={state.phase === 'audited' ? state.entries : []}

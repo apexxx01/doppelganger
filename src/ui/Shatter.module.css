@@ -1,0 +1,9 @@
+/* Decorative: never intercepts input, sits above the glass but below the loading cloud and every Dock control. */
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

@@ -15,7 +15,8 @@ interface TopBarProps {
   busy: boolean;
   error: string | null;
   initialDemo?: DemoName | '' | undefined;
-  onReveal: (req: RevealRequest) => void;
+  /** `origin` is the click point (client coordinates), or null for keyboard activation. */
+  onReveal: (req: RevealRequest, origin: { x: number; y: number } | null) => void;
   calm: boolean;
   /** True when the system asks for reduced motion, which locks Calm_Mode on. */
   calmLocked: boolean;
@@ -27,6 +28,7 @@ export function TopBar({ busy, error, initialDemo = 'bakery', onReveal, calm, ca
   const [demo, setDemo] = useState<DemoName | ''>(initialDemo);
   const [collapseSignal, setCollapseSignal] = useState(0);
   const [lockedNotice, setLockedNotice] = useState(false);
+  const originRef = useRef<{ x: number; y: number } | null>(null);
   const pasteRef = useRef<HTMLTextAreaElement>(null);
   const hasPaste = html.trim().length > 0;
   const disabled = !hasPaste && demo === '';
@@ -34,8 +36,10 @@ export function TopBar({ busy, error, initialDemo = 'bakery', onReveal, calm, ca
   function submit(e: FormEvent) {
     e.preventDefault();
     setCollapseSignal((n) => n + 1);
-    if (hasPaste) onReveal({ source: 'paste', html });
-    else if (demo !== '') onReveal({ source: 'demo', demo });
+    const origin = originRef.current;
+    originRef.current = null;
+    if (hasPaste) onReveal({ source: 'paste', html }, origin);
+    else if (demo !== '') onReveal({ source: 'demo', demo }, origin);
   }
 
   function toggleCalm() {
@@ -66,7 +70,15 @@ export function TopBar({ busy, error, initialDemo = 'bakery', onReveal, calm, ca
         <button type="button" className={styles.secondary} onClick={() => { pasteRef.current?.focus(); }}>
           Paste HTML
         </button>
-        <button type="submit" className={styles.reveal} disabled={disabled}>
+        <button
+          type="submit"
+          className={styles.reveal}
+          disabled={disabled}
+          onClick={(e) => {
+            // detail is 0 for keyboard activation (and implicit submit), so the Shatter starts at the Mirror centre.
+            originRef.current = e.detail === 0 ? null : { x: e.clientX, y: e.clientY };
+          }}
+        >
           {busy ? 'Looking…' : 'Reveal the twin'}
         </button>
         <button

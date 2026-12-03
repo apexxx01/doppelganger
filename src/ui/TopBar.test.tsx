@@ -32,7 +32,7 @@ describe('TopBar', () => {
     render(bar({ onReveal }));
     fireEvent.change(screen.getByRole('textbox'), { target: { value: '<p>hi</p>' } });
     fireEvent.click(screen.getByRole('button', { name: 'Reveal the twin' }));
-    expect(onReveal).toHaveBeenCalledWith({ source: 'paste', html: '<p>hi</p>' });
+    expect(onReveal).toHaveBeenCalledWith({ source: 'paste', html: '<p>hi</p>' }, null);
   });
 
   it('shows busy and error states', () => {
