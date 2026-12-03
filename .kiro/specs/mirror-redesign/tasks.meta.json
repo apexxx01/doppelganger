@@ -172,6 +172,61 @@
         "chatSessionId": "sess_212ed18d-d3c7-4bd2-b149-2f4c3643c8ae",
         "timestamp": 1796298271980
       }
+    ],
+    "2.1 Implement the shared Frame_Loop": [
+      {
+        "executionId": "cfa5b056-99c7-4bfb-a14d-0813a103b92d",
+        "chatSessionId": "sess_f5d2bf75-4acb-4bb9-81df-e83e20d3a85d",
+        "timestamp": 1796298891199
+      },
+      {
+        "executionId": "cfa5b056-99c7-4bfb-a14d-0813a103b92d",
+        "chatSessionId": "sess_f5d2bf75-4acb-4bb9-81df-e83e20d3a85d",
+        "timestamp": 1796299061618
+      }
+    ],
+    "2.3 Implement the shared flash budget": [
+      {
+        "executionId": "cfa5b056-99c7-4bfb-a14d-0813a103b92d",
+        "chatSessionId": "sess_f5d2bf75-4acb-4bb9-81df-e83e20d3a85d",
+        "timestamp": 1796299069435
+      },
+      {
+        "executionId": "cfa5b056-99c7-4bfb-a14d-0813a103b92d",
+        "chatSessionId": "sess_f5d2bf75-4acb-4bb9-81df-e83e20d3a85d",
+        "timestamp": 1796299152434
+      }
+    ],
+    "2.6 Implement Darkness, Candle_Glow and \"Light the room\"": [
+      {
+        "executionId": "cfa5b056-99c7-4bfb-a14d-0813a103b92d",
+        "chatSessionId": "sess_f5d2bf75-4acb-4bb9-81df-e83e20d3a85d",
+        "timestamp": 1796299157820
+      },
+      {
+        "executionId": "cfa5b056-99c7-4bfb-a14d-0813a103b92d",
+        "chatSessionId": "sess_f5d2bf75-4acb-4bb9-81df-e83e20d3a85d",
+        "timestamp": 1796299374890
+      }
+    ],
+    "2.8 Gate: increment 2 green": [
+      {
+        "executionId": "cfa5b056-99c7-4bfb-a14d-0813a103b92d",
+        "chatSessionId": "sess_f5d2bf75-4acb-4bb9-81df-e83e20d3a85d",
+        "timestamp": 1796299378435
+      },
+      {
+        "executionId": "cfa5b056-99c7-4bfb-a14d-0813a103b92d",
+        "chatSessionId": "sess_f5d2bf75-4acb-4bb9-81df-e83e20d3a85d",
+        "timestamp": 1796299435703
+      }
+    ],
+    "2. Increment 2: Candlelight (introduces frameLoop and flashBudget)": [
+      {
+        "executionId": "cfa5b056-99c7-4bfb-a14d-0813a103b92d",
+        "chatSessionId": "sess_f5d2bf75-4acb-4bb9-81df-e83e20d3a85d",
+        "timestamp": 1796299435729
+      }
     ]
   }
 }

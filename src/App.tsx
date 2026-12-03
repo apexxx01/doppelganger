@@ -1,4 +1,6 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { FrameLoopContext, useCreateFrameLoop } from './ui/useFrameLoop';
+import { createFlashBudget } from './core/flashBudget';
 import { sanitize } from './core/sanitize';
 import { mapViolations } from './core/bestiary';
 import type { AppState } from './types';
@@ -22,6 +24,10 @@ export function App() {
   const timer = useRef<number | undefined>(undefined);
   const twinDoc = useRef<Document | null>(null);
   const { calm, locked: calmLocked, toggle: toggleCalm } = useCalmMode();
+
+  const loop = useCreateFrameLoop(calm);
+  const [flashBudget] = useState(() => createFlashBudget());
+  const frameLoopValue = useMemo(() => ({ loop, flashBudget }), [loop, flashBudget]);
 
   const getTwinDocument = useCallback(() => twinDoc.current, []);
   const onTwinReady = useCallback((doc: Document) => { twinDoc.current = doc; }, []);
@@ -89,6 +95,7 @@ export function App() {
   const showMirror = state.phase === 'loading' || state.phase === 'audited';
 
   return (
+    <FrameLoopContext.Provider value={frameLoopValue}>
     <div className={styles.app} data-calm={calm ? '' : undefined}>
       <TopBar
         busy={busy}
@@ -105,6 +112,7 @@ export function App() {
           {showMirror ? (
             <Mirror
               showStructural={showStructural}
+              calm={calm}
               cleanHtml={state.cleanHtml}
               label={state.label}
               entries={state.phase === 'audited' ? state.entries : []}
@@ -152,5 +160,6 @@ export function App() {
         onClose={closeBind}
       />
     </div>
+    </FrameLoopContext.Provider>
   );
 }

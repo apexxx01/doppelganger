@@ -63,15 +63,15 @@ The power lives at `power/doppelganger`. It lets any repository use the bind, ba
 ### From GitHub
 
 1. Open Kiro.
-2. Open the Powers panel.
-3. Add the power from the GitHub URL: `https://github.com/apexxx01/doppelganger`.
+2. Open the Powers panel from Kiro Settings and choose **Add Custom Power**.
+3. Choose **Import power from a repository URL** and use the GitHub URL `https://github.com/apexxx01/doppelganger`.
 4. Select `power/doppelganger`.
 5. Click Install.
 
 ### From a local folder
 
 1. Clone this repository.
-2. In the Powers panel, choose "Import power from a folder".
+2. In **Powers**, choose **Add Custom Power**, then **Import power from a folder**.
 3. Select `power/doppelganger`.
 
 ### Requirements

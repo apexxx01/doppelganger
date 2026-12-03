@@ -7,6 +7,7 @@ import styles from './Mirror.module.css';
 import { cx } from './cx';
 import { haunt } from './haunt';
 import { isStructuralRule } from '../core/structuralRule';
+import { Darkness, LightTheRoom, type DarknessHandle } from './Darkness';
 
 interface MirrorProps {
   cleanHtml: string;
@@ -20,17 +21,21 @@ interface MirrorProps {
   label: string;
   /** Draw marks for Structural_Rule entries (region, landmark-*). Counts are never filtered. */
   showStructural?: boolean | undefined;
+  /** Calm_Mode: the room is lit and nothing flickers (R9.4). */
+  calm?: boolean | undefined;
 }
 
 /** The full-bleed mirror: the living page on the left of the crack, its twin on the right. */
 export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
-  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, onTwinReady, busy, label, showStructural = false },
+  { cleanHtml, entries, selectedRuleId, sliderPosition, onSliderChange, onLivingReady, onTwinReady, busy, label, showStructural = false, calm = false },
   focusRef,
 ) {
   const livingRef = useRef<HTMLIFrameElement>(null);
   const twinRef = useRef<HTMLIFrameElement>(null);
   const [twinLoaded, setTwinLoaded] = useState(0);
   const [height, setHeight] = useState(640);
+  const [lit, setLit] = useState(false);
+  const darknessRef = useRef<DarknessHandle>(null);
   const [rects, setRects] = useState<Map<string, MarkRect>>(new Map());
 
   const remeasure = useCallback(() => {
@@ -39,6 +44,16 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
     setHeight(Math.max(480, doc.documentElement.scrollHeight));
     setRects(measureEntries(doc, entries));
   }, [entries]);
+
+  /** Follows the pointer over an iframe's document: its client coordinates are offset by the frame's own position. */
+  const trackPointer = useCallback((frame: HTMLIFrameElement) => {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    doc.addEventListener('pointermove', (event: PointerEvent) => {
+      const box = frame.getBoundingClientRect();
+      darknessRef.current?.lightAt(box.left + event.clientX, box.top + event.clientY);
+    });
+  }, []);
 
   useEffect(() => {
     const doc = twinRef.current?.contentDocument;
@@ -63,6 +78,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
           tabIndex={0}
           aria-label={`Mirror showing ${label}`}
           role="region"
+          onPointerMove={(event) => { darknessRef.current?.lightAt(event.clientX, event.clientY); }}
         >
           <div className={styles.stage} style={{ height }}>
             <SafeFrame
@@ -77,6 +93,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
                 const full = Math.max(480, doc.documentElement.scrollHeight);
                 frame.style.height = `${String(full)}px`;
                 remeasure();
+                trackPointer(frame);
                 onLivingReady?.(doc);
               }}
             />
@@ -93,6 +110,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
                 height={height}
                 onLoad={(frame) => {
                   setTwinLoaded((n) => n + 1);
+                  trackPointer(frame);
                   const doc = frame.contentDocument;
                   if (doc?.documentElement) onTwinReady?.(doc);
                 }}
@@ -112,6 +130,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
                   ) : null;
                 })}
               </div>
+              <Darkness ref={darknessRef} on={!lit && !calm} calm={calm} />
             </div>
           </div>
         </div>
@@ -124,6 +143,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
       </div>
       <figcaption className={styles.caption}>
         <span>As written</span>
+        <LightTheRoom lit={lit} calm={calm} onToggle={() => { setLit((v) => !v); }} />
         <span>As some visitors meet it</span>
       </figcaption>
     </figure>

@@ -1,0 +1,46 @@
+/* The Darkness: a near-black cover over the Twin side. It never takes pointer events,
+   so clicks reach the Twin, the Marks and the Seam beneath it. It is never inert or hidden from assistive technology
+   beyond what its parent already is: it holds no content. */
+.root {
+  --glow-x: 50%;
+  --glow-y: 30%;
+  --glow-d: var(--candle-diameter, 220px);
+  --glow-warmth: 0.18;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.darkness {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Luminance well under --tarnish (#241A17) */
+  background: rgb(7 4 3 / 0.97);
+  -webkit-mask-image: radial-gradient(circle at var(--glow-x) var(--glow-y), transparent 0, transparent calc(var(--glow-d) * 0.3), #000 calc(var(--glow-d) * 0.5));
+  mask-image: radial-gradient(circle at var(--glow-x) var(--glow-y), transparent 0, transparent calc(var(--glow-d) * 0.3), #000 calc(var(--glow-d) * 0.5));
+}
+
+/* Warm light inside the glow, painted over the revealed Twin */
+.warmth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--glow-x) var(--glow-y), rgb(232 179 106 / var(--glow-warmth)) 0, transparent calc(var(--glow-d) * 0.5));
+  mix-blend-mode: soft-light;
+}
+
+.lightButton {
+  font: inherit;
+  font-style: normal;
+  padding: var(--space-xs) var(--space-s);
+  color: var(--quicksilver);
+  background: var(--tarnish);
+  border: 1px solid var(--foxing);
+  cursor: pointer;
+}
+.lightButton:hover:not(:disabled) { background: #3a2b26; }
+.lightButton:focus-visible { outline: 3px solid var(--oxblood); outline-offset: 2px; }
+.lightButton[aria-pressed='true'] { color: var(--tarnish); background: var(--glow-candle); border-color: var(--tarnish); }
+.lightButton:disabled { cursor: default; }

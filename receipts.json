@@ -104,5 +104,13 @@
       "modalDownloadCount": 1,
       "focusReturned": true
     }
+  },
+  "candlelightBrowserCheck": {
+    "observedMs": 1500,
+    "diameterChanges": 4,
+    "maximumInOneSecond": 3,
+    "keyboardLightPressed": true,
+    "reducedMotionRoomLit": true,
+    "reducedMotionLoopStopped": true
   }
 }

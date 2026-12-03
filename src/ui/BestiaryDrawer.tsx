@@ -78,6 +78,7 @@ export function BestiaryDrawer({ entries, selectedRuleId, onSelect, showStructur
                   <button
                     type="button"
                     className={styles.rowButton}
+                    data-bestiary-row=""
                     aria-expanded={isOpen}
                     onClick={() => { onRow(g.ruleId); }}
                   >

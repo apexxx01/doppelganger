@@ -100,8 +100,8 @@ Rules that apply to every task:
     - Run `npm test` (including the optional test sub-tasks 1.3, 1.5 and 1.11, which are executed for Task 1), `npm run lint`, `npm run build` and `npm run test:e2e`, which runs the five existing specs unmodified plus `e2e/smoke-axe-ui.spec.ts`. Fix any failure in the app, not by editing the existing specs.
     - _Requirements: 13.1, 13.4, 13.5, 13.6_
 
-- [ ] 2. Increment 2: Candlelight (introduces frameLoop and flashBudget)
-  - [ ] 2.1 Implement the shared Frame_Loop
+- [x] 2. Increment 2: Candlelight (introduces frameLoop and flashBudget)
+  - [x] 2.1 Implement the shared Frame_Loop
     - Create `src/core/frameLoop.ts` (`Clock`, `FrameLoop`, `createFrameLoop`) with register, unregister, `setVisible`, `isRunning`, delta passing and per-effect fault isolation that removes the effect and calls `console.error`.
     - Create `src/ui/useFrameLoop.ts` and a `FrameLoopContext` using real `requestAnimationFrame`, `performance.now` and `visibilitychange`. Provide it in `App`. Expose a Test_Seam that reports `isRunning()`.
     - Add example tests with a fake clock.
@@ -112,7 +112,7 @@ Rules that apply to every task:
     - Create `src/core/frameLoop.props.test.ts` with arbitrary sequences of register, unregister and `setVisible` using a fake `Clock`.
     - **Validates: Requirements 12.2, 12.3, 12.4, 13.9**
 
-  - [ ] 2.3 Implement the shared flash budget
+  - [x] 2.3 Implement the shared flash budget
     - Create `src/core/flashBudget.ts` (`createFlashBudget(maxPerWindow = 3, windowMs = 1000)` with `request(nowMs)`). Create one instance in `App` and share it through the `FrameLoopContext` provider.
     - _Requirements: 11.1, 11.3, 11.4_
 
@@ -126,7 +126,7 @@ Rules that apply to every task:
     - Create `src/core/flashBudget.props.test.ts` with arbitrary timestamp sequences. Assert no 1000 ms window of admitted events exceeds 3.
     - **Validates: Requirements 11.1, 11.2, 11.3, 11.5, 13.9**
 
-  - [ ] 2.6 Implement Darkness, Candle_Glow and "Light the room"
+  - [x] 2.6 Implement Darkness, Candle_Glow and "Light the room"
     - Create `src/ui/Darkness.tsx` inside `Mirror`: a near-black cover on the Twin side with a 220px (plus or minus 20px) radial `mask-image` centred on the Light_Target set by `--glow-x` and `--glow-y`. The Light_Target follows the pointer, glides to a focused Bestiary_Row or Mark, and stays at the last position when the pointer leaves.
     - Register the flicker as a Frame_Loop effect that gates each change on `flashBudget.request` (diameter variation 10% or less, at most 3 changes per second).
     - Add the "Light the room" button with `aria-pressed` toggling Darkness. Calm_Mode renders the room lit with no flicker.
@@ -138,7 +138,7 @@ Rules that apply to every task:
     - Test Light_Target following the pointer, gliding to focused elements, the toggle's `aria-pressed`, Calm_Mode lit state, and a flicker cadence that never exceeds 3 changes per second with a fake clock.
     - _Requirements: 2.3, 2.6, 2.7, 2.8, 2.9, 2.4, 9.4_
 
-  - [ ] 2.8 Gate: increment 2 green
+  - [x] 2.8 Gate: increment 2 green
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (which includes `e2e/smoke-axe-ui.spec.ts`, so zero app-UI axe violations is required). Fix any failure.
     - _Requirements: 13.1, 13.4_
 
