@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "doppelganger",
+  "version": "0.1.0",
+  "description": "Doppelgänger: banish accessibility barriers. Binds an audited page into EARS accessibility specs, banishes each barrier with a real fix, and wards the repo so banished barriers cannot return.",
+  "author": {
+    "name": "apexxx01"
+  },
+  "homepage": "https://github.com/apexxx01/doppelganger",
+  "repository": "https://github.com/apexxx01/doppelganger",
+  "license": "MIT",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "alt text",
+    "color contrast",
+    "screen reader",
+    "axe",
+    "doppelganger",
+    "ward",
+    "banish"
+  ],
+  "extensions": {
+    "dev.kiro": {}
+  }
+}

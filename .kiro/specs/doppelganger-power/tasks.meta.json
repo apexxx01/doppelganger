@@ -1,0 +1,360 @@
+{
+  "pbtResults": {
+    "2.3 Write property test for byte-identical sync": {
+      "status": "passed",
+      "lastRunTimestamp": 1796284933051
+    },
+    "2.4 Write property test for sync idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796284973475
+    }
+  },
+  "executionHistory": {
+    "1. Create the plugin manifest": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581523
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284589312
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284800385
+      }
+    ],
+    "2.1 Write `scripts/sync-power.mjs`": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581551
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284589781
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284800903
+      }
+    ],
+    "2.2 Wire the npm script and generate the Ward_Copy": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581582
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284811052
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284879847
+      }
+    ],
+    "2.3 Write property test for byte-identical sync": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581604
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284889669
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284945372
+      }
+    ],
+    "2.4 Write property test for sync idempotence": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581627
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284948532
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284982465
+      }
+    ],
+    "2.5 Write unit test for the missing-source error path": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581646
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284889881
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284944938
+      }
+    ],
+    "3.1 Create `power/doppelganger/dev.kiro/steering/ears-a11y.md`": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581664
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284590691
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284801703
+      }
+    ],
+    "3.2 Create `power/doppelganger/dev.kiro/steering/barrier-fixes.md`": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581701
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284591069
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284802201
+      }
+    ],
+    "4.1 Create `power/doppelganger/skills/ward/SKILL.md`": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581719
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284811864
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284878605
+      }
+    ],
+    "4.2 Create `power/doppelganger/skills/banish/SKILL.md`": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581738
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284812196
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284879392
+      }
+    ],
+    "5. Create the activation overview": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581757
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284890115
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284943632
+      }
+    ],
+    "6. Add install instructions to the README": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581779
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284890726
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284944125
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581802
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284987451
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285033018
+      }
+    ],
+    "8.1 Create helpers and the Power_Test core": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581827
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285037781
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285129187
+      }
+    ],
+    "8.2 Write property test for exact byte equality": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581846
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285138599
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285204386
+      }
+    ],
+    "8.3 Write property test for the link-set bijection": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581868
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285208213
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285237606
+      }
+    ],
+    "8.4 Write content unit tests": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581887
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285139315
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285204822
+      }
+    ],
+    "9. Run the full verification": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581905
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285244580
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285310203
+      }
+    ],
+    "10. Commit the change": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284581927
+      },
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285313322
+      }
+    ],
+    "3. Write the steering files": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284802227
+      }
+    ],
+    "4. Write the skills": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284879418
+      }
+    ],
+    "2. Implement the sync script and synced ward copy": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796284982495
+      }
+    ],
+    "8. Implement the power consistency tests": [
+      {
+        "executionId": "3acd44c0-233f-4e01-b3bb-ec42cfecac82",
+        "chatSessionId": "sess_5c59f81a-b8f8-4d2e-8c03-75b318e87b48",
+        "timestamp": 1796285237639
+      }
+    ]
+  }
+}

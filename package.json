@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "test:e2e": "playwright test",
     "receipts": "node scripts/receipts.js",
-    "ward": "node packages/ward/cli.js"
+    "ward": "node packages/ward/cli.js",
+    "power:sync": "node scripts/sync-power.mjs"
   },
   "dependencies": {
     "axe-core": "^4.14.1",
