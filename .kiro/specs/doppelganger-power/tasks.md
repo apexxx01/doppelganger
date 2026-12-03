@@ -133,7 +133,7 @@ Test files are split to keep each task on its own file: `power/sync.test.ts` and
   - Fix any failure before continuing
   - _Requirements: R6.1, R8.11, R10.1, R10.2, R10.3, R10.4_
 
-- [-] 10. Commit the change
+- [x] 10. Commit the change
   - Stage the files by name: `power/`, `scripts/sync-power.mjs`, `package.json`, `package-lock.json` if changed, `README.md`, and `.kiro/specs/doppelganger-power/`
   - Commit with a real message such as "Package Doppelgänger as an installable Kiro power"
   - Include no AI or assistant attribution in the message or trailers

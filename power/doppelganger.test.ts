@@ -215,10 +215,12 @@ const read = (p: string): string => readFileSync(p, 'utf8');
 function frontMatter(text: string): Record<string, string> {
   const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
   const out: Record<string, string> = {};
-  if (!m) return out;
-  for (const line of m[1].split(/\r?\n/)) {
+  const body = m?.[1];
+  if (body === undefined) return out;
+  for (const line of body.split(/\r?\n/)) {
     const kv = /^([A-Za-z_-]+):\s*(.*)$/.exec(line);
-    if (kv) out[kv[1]] = kv[2].trim();
+    const key = kv?.[1];
+    if (key !== undefined) out[key] = (kv?.[2] ?? '').trim();
   }
   return out;
 }

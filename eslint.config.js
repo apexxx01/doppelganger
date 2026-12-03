@@ -13,7 +13,7 @@ export default [
   // --- TypeScript strict (type-checked) for all source files ---
   ...tseslint.config({
     extends: tseslint.configs.strictTypeChecked,
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["src/**/*.{ts,tsx}", "power/**/*.ts"],
     languageOptions: {
       parserOptions: {
         project: "./tsconfig.json",
@@ -44,7 +44,7 @@ export default [
 
   // --- Tests: fixtures may assert presence and build jsdom documents directly ---
   {
-    files: ["src/**/*.test.{ts,tsx}"],
+    files: ["src/**/*.test.{ts,tsx}", "power/**/*.ts"],
     rules: {
       "@typescript-eslint/no-non-null-assertion": "off",
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
