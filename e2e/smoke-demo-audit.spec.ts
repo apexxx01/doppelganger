@@ -26,6 +26,8 @@ test('the crack slider is keyboard operable (R6.4–R6.7)', async ({ page }) => 
   await page.getByRole('button', { name: 'Reveal the twin' }).click();
   const slider = page.getByRole('slider', { name: 'Mirror reveal' });
   await expect(slider).toBeVisible({ timeout: 10_000 });
+  // The slider renders while the audit loads but only moves once the page is audited.
+  await expect(page.getByText('Automated checks find only some barriers.', { exact: false })).toBeVisible({ timeout: 10_000 });
   await slider.focus();
   await page.keyboard.press('End');
   await expect(slider).toHaveAttribute('aria-valuenow', '100');

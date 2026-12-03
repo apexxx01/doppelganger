@@ -129,7 +129,7 @@ describe('a11yWalk: healed fallback order (R5.1 to R5.3)', () => {
   });
 
   it('falls back to the image file name, then the bare role word', () => {
-    expect(texts('<img src="/a/cake_1.png">', 'healed')).toEqual(['image, cake_1 dot png']);
+    expect(texts('<img src="/a/cake_1.png">', 'healed')).toEqual(['image, cake 1']);
     expect(texts('<img>', 'healed')).toEqual(['image']);
     expect(texts('<a href="/x"></a>', 'healed')).toEqual(['link']);
     expect(texts('<button></button>', 'healed')).toEqual(['button']);

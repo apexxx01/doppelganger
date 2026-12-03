@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sanitize } from './core/sanitize';
-import { audit } from './core/audit';
 import { mapViolations } from './core/bestiary';
 import type { AppState } from './types';
 import { DEMO_HTML } from './demoPages';
@@ -69,7 +68,7 @@ export function App() {
     const id = runId.current;
     setState((s) => {
       if (s.phase !== 'loading') return s;
-      void audit(doc).then(
+      void import('./core/audit').then(({ audit }) => audit(doc)).then(
         (results) => {
           if (runId.current !== id) return;
           window.clearTimeout(timer.current);

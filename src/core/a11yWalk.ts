@@ -89,13 +89,26 @@ function fileNameFromSrc(src: string | null): string {
   return clean(last.replace(/\./g, ' dot ').replace(/[^A-Za-z0-9_\- ]/g, ' '));
 }
 
-/** Healed-mode fallback name: title, then placeholder, then image file name. */
+/**
+ * `photos/sourdough-miche.jpg` -> `sourdough miche`: the file name a person would
+ * read aloud, without its extension or separators. Healed mode only; still a
+ * generated name that needs human review.
+ */
+function humanFileName(src: string | null): string {
+  if (src === null) return '';
+  const value = stripTags(src).trim();
+  if (value === '' || /^data:/i.test(value)) return '';
+  const last = value.replace(/[?#].*$/s, '').split('/').pop() ?? '';
+  return clean(last.replace(/\.[A-Za-z0-9]+$/, '').replace(/[^A-Za-z0-9]+/g, ' '));
+}
+
+/** Healed-mode fallback name: title, then placeholder, then the image file name as words. */
 function fallbackName(el: Element): string {
   const title = clean(el.getAttribute('title') ?? '');
   if (title !== '') return title;
   const placeholder = clean(el.getAttribute('placeholder') ?? '');
   if (placeholder !== '') return placeholder;
-  return el.tagName.toLowerCase() === 'img' ? fileNameFromSrc(el.getAttribute('src')) : '';
+  return el.tagName.toLowerCase() === 'img' ? humanFileName(el.getAttribute('src')) : '';
 }
 
 function isHidden(el: Element): boolean {

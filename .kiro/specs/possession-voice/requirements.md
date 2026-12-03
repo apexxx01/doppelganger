@@ -94,7 +94,7 @@ Acceptance criteria use stable IDs `R<story>.<n>`. Utterances for violating elem
 #### Acceptance Criteria
 
 1. R5.1 WHILE Walk_Mode is `healed`, THE A11y_Walk SHALL speak each control that has a non-empty accessible name as the role word, a comma, a space and that name.
-2. R5.2 WHILE Walk_Mode is `healed`, THE A11y_Walk SHALL speak an unnamed control using the best available fallback name, taken in this order: `title` attribute, `placeholder` attribute, `alt`-free image file name converted with the R2.1 rules, then the role word alone.
+2. R5.2 WHILE Walk_Mode is `healed`, THE A11y_Walk SHALL speak an unnamed control using the best available fallback name, taken in this order: `title` attribute, `placeholder` attribute, `alt`-free image file name spoken as words (extension dropped, every run of characters other than letters and digits replaced by one space, so `photos/sourdough-miche.jpg` becomes `sourdough miche`), then the role word alone.
 3. R5.3 WHILE Walk_Mode is `healed`, THE A11y_Walk SHALL speak `link` or `button` or `edit text` for an unnamed control that has none of the fallbacks in R5.2.
 4. R5.4 WHEN the Voice_Player switches Walk_Mode, THE Voice_Player SHALL stop playback, reset the current position to the first Utterance and recompute Utterances from the same Document.
 5. R5.5 THE Mirror_Area SHALL show a toggle labelled "Hear it healed" that has `aria-pressed` equal to `true` while Walk_Mode is `healed` and `false` otherwise.

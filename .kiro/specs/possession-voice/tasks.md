@@ -192,7 +192,7 @@ The design resolves the R7.7 selector gap with option (i): every DOM-backed Utte
     - Assert the approximation label is visible. Do not assert on sound.
     - _Requirements: 6.1, 6.3, 6.5, 8.6, 10.1_
 
-- [ ] 10. Final verification and commit
+- [x] 10. Final verification and commit
   - [x] 10.1 Run `npm test`
     - Run `npm test -- --run` and fix any failure. Do not weaken or skip tests.
     - _Requirements: 11.8_
@@ -205,7 +205,7 @@ The design resolves the R7.7 selector gap with option (i): every DOM-backed Utte
     - Fix any type or build error.
     - _Requirements: 11.8_
 
-  - [-] 10.4 Commit the feature
+  - [x] 10.4 Commit the feature
     - Run `git status` and stage only the files changed for this feature, by name (no `git add -A` or `git add .`). These are the possession-voice spec files, `requirements.md` and `tasks.md`, plus `src/core/a11yWalk.ts`, `src/core/timerFallback.ts`, their test files, `src/ui/VoicePlayer.tsx`, `src/ui/VoicePlayer.module.css`, `src/ui/VoicePlayer.test.tsx`, `src/ui/VoicePlayer.highlight.test.tsx`, `src/ui/MirrorFrame.tsx`, `src/ui/MirrorFrame.test.tsx`, `src/App.tsx` and `e2e/smoke-demo-audit.spec.ts`, whichever of them changed.
     - Commit with a real, descriptive message, for example `Add Possession: spoken walk of the twin with captions, highlight and timer fallback`. Include no AI attribution or co-author trailer.
     - Do not push.

@@ -296,4 +296,27 @@ describe('a11yWalk healed-mode monotonicity', () => {
       { numRuns: 100 },
     );
   });
+
+  /**
+   * Property 6b: Healed mode speaks the same elements in the same order, and never
+   * reads an image file name out character by character.
+   * **Validates: Requirements 5.1, 5.2, 5.7**
+   */
+  it('Property 6b: healed walks the same selectors as as-met and never says "dot"', () => {
+    fc.assert(
+      fc.property(bodyTreeArb, entriesArb, (tree, entries) => {
+        const doc = docFromTree(tree);
+        const asMet = a11yWalk(doc, entries, 'as-met');
+        const healed = a11yWalk(doc, entries, 'healed');
+        expect(healed.map((u) => u.selector)).toEqual(asMet.map((u) => u.selector));
+        healed.forEach((u, i) => {
+          const before = asMet[i];
+          if (before === undefined) return;
+          if (u.role === 'image' && u.name === '') expect(u.text).not.toMatch(/ dot /);
+          if (before.name !== '') expect(u.text).toBe(before.text);
+        });
+      }),
+      { numRuns: 100 },
+    );
+  });
 });
