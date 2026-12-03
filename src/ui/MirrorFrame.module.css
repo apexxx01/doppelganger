@@ -94,3 +94,9 @@
   .clouding { animation: breathe 1.8s ease-in-out infinite; }
   @keyframes breathe { 50% { background: rgb(36 26 23 / 0.86); } }
 }
+
+/* The iframes paint over an outline drawn on the viewport itself, so the visible ring lives on the arched frame */
+.frame:has(> .viewport:focus-visible) {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 4px;
+}

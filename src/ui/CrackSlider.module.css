@@ -2,11 +2,14 @@
   position: absolute;
   inset: 0;
   z-index: 10;
-  cursor: ew-resize;
-  touch-action: none;
+  /* The track only measures; it must not swallow wheel/trackpad scrolling or clicks meant for the mirror */
+  pointer-events: none;
 }
 
 .thumb {
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
   position: absolute;
   top: 0;
   bottom: 0;

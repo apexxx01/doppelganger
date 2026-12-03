@@ -36,20 +36,7 @@ export function CrackSlider({ position, onChange }: CrackSliderProps) {
   }
 
   return (
-    <div
-      ref={trackRef}
-      className={styles.track}
-      onPointerDown={(e) => {
-        e.currentTarget.setPointerCapture(e.pointerId);
-        fromPointer(e);
-      }}
-      onPointerMove={(e) => {
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) fromPointer(e);
-      }}
-      onPointerUp={(e) => {
-        e.currentTarget.releasePointerCapture(e.pointerId);
-      }}
-    >
+    <div ref={trackRef} className={styles.track}>
       <div
         className={styles.thumb}
         role="slider"
@@ -61,6 +48,16 @@ export function CrackSlider({ position, onChange }: CrackSliderProps) {
         tabIndex={0}
         style={{ left: `${String(position)}%` }}
         onKeyDown={onKeyDown}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          fromPointer(e);
+        }}
+        onPointerMove={(e) => {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) fromPointer(e);
+        }}
+        onPointerUp={(e) => {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }}
       >
         <span className={styles.crack} aria-hidden="true" />
         <span className={styles.grip} aria-hidden="true" />
