@@ -142,8 +142,8 @@ Rules that apply to every task:
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (which includes `e2e/smoke-axe-ui.spec.ts`, so zero app-UI axe violations is required). Fix any failure.
     - _Requirements: 13.1, 13.4_
 
-- [ ] 3. Increment 3: Quicksilver crack
-  - [ ] 3.1 Replace CrackSlider with the mercury Seam
+- [x] 3. Increment 3: Quicksilver crack
+  - [x] 3.1 Replace CrackSlider with the mercury Seam
     - Rename `CrackSlider` to `Seam` (`src/ui/Seam.tsx`, CSS module) with `smart_relocate`. Keep `role="slider"`, the name "Mirror reveal", `aria-valuemin/max/now`, the Arrow, PageUp/PageDown and Home/End handling, and `onSliderFloor` behaviour.
     - Add the SVG `feTurbulence` and `feDisplacementMap` band with a bright specular edge, ripple of 6px or less via a Frame_Loop effect, and a spring that lags the pointer while dragging and settles within 1200 ms after release.
     - Add a shared `StaticSeam` (silver line with specular edge) used under Calm_Mode and when the filter capability check fails. Do not build the WebGL path.
@@ -153,7 +153,7 @@ Rules that apply to every task:
     - Port the `CrackSlider` keyboard tests. Add tests for spring settle time under 1200 ms with a fake clock, no ripple or spring under Calm_Mode, and the filter-unsupported fallback keeping every slider behaviour.
     - _Requirements: 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10_
 
-  - [ ] 3.3 Gate: increment 3 green
+  - [x] 3.3 Gate: increment 3 green
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (which includes `e2e/smoke-axe-ui.spec.ts`, so zero app-UI axe violations is required). Fix any failure.
     - _Requirements: 13.1, 13.4_
 

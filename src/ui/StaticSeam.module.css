@@ -1,0 +1,21 @@
+/* Silver line with a bright specular edge on its left side. Shared by the Calm_Mode seam,
+   the filter-unsupported fallback and the base of the animated mercury band. */
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  margin-left: -5px;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgb(255 255 255 / 0) 0,
+    #fff 14%,
+    var(--quicksilver) 26%,
+    var(--silver) 55%,
+    #8d979c 85%,
+    rgb(36 26 23 / 0.55) 100%
+  );
+  box-shadow: 0 0 6px rgb(244 247 248 / 0.45), 1px 0 3px rgb(0 0 0 / 0.5);
+}

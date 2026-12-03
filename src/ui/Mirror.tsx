@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import type { BestiaryEntry } from '../core/bestiary';
 import { SafeFrame } from './SafeFrame';
-import { CrackSlider } from './CrackSlider';
+import { Seam } from './Seam';
 import { MonsterMark, measureEntries, type MarkRect } from './MonsterMark';
 import styles from './Mirror.module.css';
 import { cx } from './cx';
@@ -138,7 +138,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
         <span className={cx(styles.spot, styles.spotTr)} aria-hidden="true" />
         <span className={cx(styles.spot, styles.spotBl)} aria-hidden="true" />
         <span className={cx(styles.spot, styles.spotBr)} aria-hidden="true" />
-        <CrackSlider position={sliderPosition} onChange={onSliderChange} />
+        <Seam position={sliderPosition} onChange={onSliderChange} calm={calm} />
         {busy && <div className={styles.clouding}>The glass is clouding…</div>}
       </div>
       <figcaption className={styles.caption}>

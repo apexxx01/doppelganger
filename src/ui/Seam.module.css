@@ -20,19 +20,16 @@
   outline: none;
 }
 
-.crack {
+.filterDefs {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 14px;
-  margin-left: -7px;
-  background: linear-gradient(to bottom, var(--quicksilver), var(--foxing) 30%, var(--ink) 55%, var(--foxing) 80%, var(--quicksilver));
-  clip-path: polygon(
-    40% 0%, 62% 6%, 44% 14%, 66% 23%, 38% 33%, 60% 41%, 42% 52%, 68% 61%, 40% 71%, 62% 80%, 45% 90%, 58% 100%,
-    52% 100%, 39% 90%, 56% 80%, 34% 71%, 62% 61%, 36% 52%, 54% 41%, 32% 33%, 60% 23%, 38% 14%, 56% 6%, 34% 0%
-  );
-  filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.5));
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* The animated band is the shared silver line plus the displacement filter and the lag transform. */
+.band {
+  will-change: transform;
 }
 
 .grip {
