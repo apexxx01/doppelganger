@@ -11,7 +11,9 @@ import { Mirror } from './ui/Mirror';
 import { BestiaryDrawer } from './ui/BestiaryDrawer';
 import { Dock } from './ui/Dock';
 import { BindDialog } from './ui/BindDialog';
+import { Intro } from './ui/Intro';
 import type { ShatterRequest } from './ui/Shatter';
+import { useSound } from './ui/sound';
 import styles from './App.module.css';
 
 const LOAD_TIMEOUT_MS = 8000;
@@ -24,12 +26,21 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
   const [state, setState] = useState<AppState>({ phase: 'idle' });
   const [showStructural, setShowStructural] = useState(false);
   const [bindOpen, setBindOpen] = useState(false);
+  const [glowPicker, setGlowPicker] = useState(false);
   const bindDialog = useRef<HTMLDialogElement>(null);
   const bindButton = useRef<HTMLButtonElement>(null);
   const [shatter, setShatter] = useState<ShatterRequest | null>(null);
+  const [speakingEarId, setSpeakingEarId] = useState<string | null>(null);
+  const [healedEarId, setHealedEarId] = useState<string | null>(null);
+  const onSpeaking = useCallback((earId: string | null, healed = false) => {
+    setSpeakingEarId(earId);
+    setHealedEarId(healed ? earId : null);
+  }, []);
   const runId = useRef(0);
   const timer = useRef<number | undefined>(undefined);
   const twinDoc = useRef<Document | null>(null);
+  const sound = useSound();
+  const { crack } = sound;
   const { calm, locked: calmLocked, toggle: toggleCalm } = useCalmMode();
 
   const loop = useCreateFrameLoop(calm);
@@ -64,6 +75,7 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
     }
     // The Shatter plays while the audit runs in parallel; it never delays it.
     setShatter((prev) => ({ id: (prev?.id ?? 0) + 1, origin }));
+    crack();
     runId.current += 1;
     twinDoc.current = null;
     const id = runId.current;
@@ -74,7 +86,7 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
       }
     }, LOAD_TIMEOUT_MS);
     setState({ phase: 'loading', cleanHtml, label });
-  }, []);
+  }, [crack]);
 
   const onLivingReady = useCallback((doc: Document) => {
     const id = runId.current;
@@ -103,6 +115,9 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
   const busy = state.phase === 'loading';
   const showMirror = state.phase === 'loading' || state.phase === 'audited';
 
+  const selectRule = (ruleId: string) => {
+    setState((s) => (s.phase === 'audited' ? { ...s, selectedRuleId: s.selectedRuleId === ruleId ? null : ruleId, sliderPosition: Math.min(s.sliderPosition, 30) } : s));
+  };
   return (
     <FrameLoopContext.Provider value={frameLoopValue}>
     <div className={styles.app} data-calm={calm ? '' : undefined}>
@@ -113,7 +128,9 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
         calm={calm}
         calmLocked={calmLocked}
         onToggleCalm={toggleCalm}
+        glowPicker={glowPicker}
       />
+      <Intro calm={calm} idle={!showMirror} onGlow={setGlowPicker} />
 
       <main className={styles.main}>
         <section className={styles.stage} aria-label="The mirror">
@@ -133,6 +150,9 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
               onLivingReady={onLivingReady}
               onTwinReady={onTwinReady}
               busy={busy}
+              onSelectRule={selectRule}
+              speakingEarId={speakingEarId}
+              healedEarId={healedEarId}
             />
           ) : (
             <div className={styles.empty}>
@@ -143,9 +163,7 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
           <BestiaryDrawer
             entries={state.phase === 'audited' ? state.entries : []}
             selectedRuleId={state.phase === 'audited' ? state.selectedRuleId : null}
-            onSelect={(ruleId) => {
-              setState((s) => (s.phase === 'audited' ? { ...s, selectedRuleId: s.selectedRuleId === ruleId ? null : ruleId, sliderPosition: Math.min(s.sliderPosition, 30) } : s));
-            }}
+            onSelect={selectRule}
             showStructural={showStructural}
             onToggleStructural={() => { setShowStructural((v) => !v); }}
           />
@@ -162,6 +180,8 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
         getTwinDocument={getTwinDocument}
         reducedMotion={calm}
         onSliderFloor={onSliderFloor}
+        onSpeaking={onSpeaking}
+        sound={sound}
       />
       <BindDialog
         open={bindOpen}

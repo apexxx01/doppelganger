@@ -1,5 +1,5 @@
-/* The Dock sits below every effect layer: no z-index above the base, no entrance animation. */
-.dock { position: relative; z-index: 0; display: grid; gap: var(--space-s); padding: 0 clamp(var(--space-s), 2vw, var(--space-l)); }
+/* The Dock has no entrance animation and no stacking context of its own, so the Caption can sit over the Mirror's bottom edge. */
+.dock { position: relative; display: grid; gap: var(--space-s); padding: 0 clamp(var(--space-s), 2vw, var(--space-l)); }
 .verdict { display: grid; gap: var(--space-s); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; }
 .download { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; }
@@ -21,3 +21,12 @@
   .primary, .secondary { padding-block: 6px; min-height: 40px; }
   .line { font-size: 0.8rem; }
 }
+
+.footRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); }
+.sound {
+  font: inherit; font-size: 0.85rem; padding: 4px 12px; color: var(--tarnish); background: transparent;
+  border: 1px solid var(--tarnish); border-radius: 8px; cursor: pointer;
+}
+.sound[aria-pressed='true'] { color: var(--quicksilver); background: var(--tarnish); }
+.sound:disabled { cursor: not-allowed; color: #3d464f; border-color: #6b747c; }
+.sound:focus-visible { outline: 3px solid var(--foxing); outline-offset: 2px; }

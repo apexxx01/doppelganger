@@ -4,6 +4,7 @@ import { StatusLine } from './StatusLine';
 import { VoicePlayer } from './VoicePlayer';
 import { HonestyNote } from './HonestyNote';
 import { downloadSpec } from './downloadSpec';
+import { SOUND_UNAVAILABLE, type SoundControl } from './sound';
 import styles from './Dock.module.css';
 
 export interface DockAudit {
@@ -21,6 +22,8 @@ interface DockProps {
   getTwinDocument: () => Document | null;
   reducedMotion: boolean;
   onSliderFloor: (max: number) => void;
+  onSpeaking?: ((earId: string | null, healed?: boolean) => void) | undefined;
+  sound: SoundControl;
 }
 
 function DockDownloadButton({ entries, pageName }: { entries: BestiaryEntry[]; pageName: string }) {
@@ -49,7 +52,7 @@ function DockDownloadButton({ entries, pageName }: { entries: BestiaryEntry[]; p
   );
 }
 
-export function Dock({ audit, bindOpen, onBind, bindButtonRef, getTwinDocument, reducedMotion, onSliderFloor }: DockProps) {
+export function Dock({ audit, bindOpen, onBind, bindButtonRef, getTwinDocument, reducedMotion, onSliderFloor, onSpeaking, sound }: DockProps) {
   const hasEntries = audit !== null && audit.entries.length > 0;
   return (
     <footer className={styles.dock}>
@@ -63,6 +66,7 @@ export function Dock({ audit, bindOpen, onBind, bindButtonRef, getTwinDocument, 
             reducedMotion={reducedMotion}
             onSliderFloor={onSliderFloor}
             sliderPosition={audit.sliderPosition}
+            {...(onSpeaking ? { onSpeaking } : {})}
           />
           <div className={styles.actions}>
             {hasEntries && !bindOpen && <DockDownloadButton entries={audit.entries} pageName={audit.pageName} />}
@@ -75,9 +79,21 @@ export function Dock({ audit, bindOpen, onBind, bindButtonRef, getTwinDocument, 
           <HonestyNote />
         </div>
       )}
-      <p className={styles.line}>
-        Everything runs in your browser: no uploads, no network calls, no AI. Built spec-first with Kiro.
-      </p>
+      <div className={styles.footRow}>
+        <p className={styles.line}>
+          Everything runs in your browser: no uploads, no network calls, no AI. Built spec-first with Kiro.
+        </p>
+        <button
+          type="button"
+          className={styles.sound}
+          aria-pressed={sound.on}
+          disabled={!sound.available}
+          onClick={sound.toggle}
+        >
+          Sound
+        </button>
+        {!sound.available && <p className={styles.line}>{SOUND_UNAVAILABLE}</p>}
+      </div>
     </footer>
   );
 }

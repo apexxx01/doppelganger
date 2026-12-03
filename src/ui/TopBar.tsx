@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import type { DemoName } from '../types';
 import { PasteField } from './PasteField';
+import { cx } from './cx';
 import styles from './TopBar.module.css';
 
 export const DEMO_LABELS: Record<DemoName, string> = {
@@ -21,9 +22,11 @@ interface TopBarProps {
   /** True when the system asks for reduced motion, which locks Calm_Mode on. */
   calmLocked: boolean;
   onToggleCalm: () => void;
+  /** The Intro's last beat: a glow on the demo picker. */
+  glowPicker?: boolean | undefined;
 }
 
-export function TopBar({ busy, error, initialDemo = 'bakery', onReveal, calm, calmLocked, onToggleCalm }: TopBarProps) {
+export function TopBar({ busy, error, initialDemo = 'bakery', onReveal, calm, calmLocked, onToggleCalm, glowPicker = false }: TopBarProps) {
   const [html, setHtml] = useState('');
   const [demo, setDemo] = useState<DemoName | ''>(initialDemo);
   const [collapseSignal, setCollapseSignal] = useState(0);
@@ -56,7 +59,7 @@ export function TopBar({ busy, error, initialDemo = 'bakery', onReveal, calm, ca
           <label htmlFor="demo-picker" className={styles.pickerLabel}>Pick a demo page</label>
           <select
             id="demo-picker"
-            className={styles.picker}
+            className={cx(styles.picker, glowPicker && styles.pickerGlow)}
             value={demo}
             onChange={(e) => { setDemo(e.target.value as DemoName | ''); }}
           >

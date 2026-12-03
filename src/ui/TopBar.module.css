@@ -32,6 +32,7 @@
   border-radius: 8px;
   padding: 6px 10px;
 }
+.pickerGlow { box-shadow: 0 0 0 3px var(--foxing), 0 0 14px 4px var(--glow-candle-dim); }
 .picker:focus-visible, .secondary:focus-visible, .reveal:focus-visible {
   outline: 3px solid var(--oxblood);
   outline-offset: 2px;
