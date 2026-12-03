@@ -190,12 +190,12 @@ Rules that apply to every task:
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (which includes `e2e/smoke-axe-ui.spec.ts`, so zero app-UI axe violations is required). Fix any failure.
     - _Requirements: 13.1, 13.4_
 
-- [ ] 5. Increment 5: Living monsters
-  - [ ] 5.1 Implement Creature culling
+- [x] 5. Increment 5: Living monsters
+  - [x] 5.1 Implement Creature culling
     - Create `src/core/creatureCulling.ts` with `animatedCreatureIds(rects, viewport, glow, limit)`. It returns every id when the count is at or below the limit, otherwise exactly the ids whose rect intersects the viewport or the glow circle.
     - _Requirements: 5.16_
 
-  - [ ] 5.2 Replace MonsterMark with static Creatures
+  - [x] 5.2 Replace MonsterMark with static Creatures
     - Create `src/ui/Creature.tsx` and its CSS module, replacing `MonsterMark` (retire it). Keep the `.mark` class, the accessible name format, focus ring, Enter and Space selection, and highlight.
     - Add seven sub-components keyed by rule id (Blind Eye, Fading, Faceless, Nameless, Void Link, Babbler, Wraith as the fallback), each with a static pose and a text label naming the Monster. Copy describes what the barrier does and never portrays a user or disability.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.10, 5.11, 5.12, 5.13, 5.14, 5.15_
@@ -205,7 +205,7 @@ Rules that apply to every task:
     - Create `src/core/creatureCulling.props.test.ts`.
     - **Validates: Requirements 5.16**
 
-  - [ ] 5.4 Animate Creatures and apply culling
+  - [x] 5.4 Animate Creatures and apply culling
     - Add Frame_Loop-driven animation to each sub-component (blink, ash shed, ink smudge, hole shading, glyph swirl, wisp) and pupils that turn toward the pointer. Use custom properties set by the loop, not free-running `@keyframes`.
     - Call `animatedCreatureIds` when there are more than 150 Creatures and draw the rest in the static pose. Calm_Mode keeps the static pose.
     - _Requirements: 5.9, 5.14, 5.16, 9.4, 12.1_
@@ -214,25 +214,25 @@ Rules that apply to every task:
     - Test accessible name, `.mark` class, keyboard selection, the static pose with label under Calm_Mode, and that no rendered text or label contains terms that frame a user or disability as the barrier.
     - _Requirements: 5.10, 5.11, 5.12, 5.13, 5.14, 5.15, 13.14_
 
-  - [ ] 5.6 Gate: increment 5 green
+  - [x] 5.6 Gate: increment 5 green
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (which includes `e2e/smoke-axe-ui.spec.ts`, so zero app-UI axe violations is required). Fix any failure, including `smoke-contrast` and `smoke-demo-audit` locators.
     - _Requirements: 13.1, 13.4_
 
-- [ ] 6. Increment 6: Possession effects
-  - [ ] 6.1 Add the speaking signal, tremble and oxblood glow
+- [x] 6. Increment 6: Possession effects
+  - [x] 6.1 Add the speaking signal, tremble and oxblood glow
     - Add an optional `onSpeaking(earId | null)` prop to `VoicePlayer`, threaded through `App` and `Mirror` to the matching Creature. Apply tremble and an `--oxblood` glow while spoken. Keep `setSpokenHighlight` and the existing outline unchanged. Calm_Mode uses a static oxblood outline.
     - Unregister the effects in the existing teardown so "Stop" ends them within 100 ms. Keep the names "Possession", "Hear it" and "Stop".
     - _Requirements: 6.1, 6.8, 6.9, 6.10_
 
-  - [ ] 6.2 Add the chromatic-aberration shiver
+  - [x] 6.2 Add the chromatic-aberration shiver
     - Add a Frame_Loop effect on utterance start that applies a shiver of 250 ms or less across the Mirror, gated on `flashBudget.request`. Extra shivers beyond 3 per second are dropped. Calm_Mode skips it.
     - _Requirements: 6.2, 6.3, 6.8, 11.1, 11.3_
 
-  - [ ] 6.3 Add the ghostly Caption
+  - [x] 6.3 Add the ghostly Caption
     - Restyle the Caption as a film subtitle near the bottom of the Mirror with letters fading in one after another. Keep `data-testid="caption-line"` and expose the full line to assistive technology at once. Keep a 4.5:1 contrast ratio against its backing. Calm_Mode shows the text at once.
     - _Requirements: 6.4, 6.5, 6.6, 6.8, 10.9_
 
-  - [ ] 6.4 Add the "Hear it healed" ash dissolve
+  - [x] 6.4 Add the "Hear it healed" ash dissolve
     - Create `src/ui/particles.ts`, shared with `CreatureFading`, and dissolve each banished Monster into rising ash as its element is spoken. Calm_Mode shows the static highlight only.
     - _Requirements: 6.7, 6.8_
 
@@ -240,12 +240,12 @@ Rules that apply to every task:
     - Test the shiver rate cap with a fake clock, effects ending on "Stop", Calm_Mode static replacements, and that the Caption keeps its test id and full text.
     - _Requirements: 6.3, 6.5, 6.8, 6.9, 6.10_
 
-  - [ ] 6.6 Gate: increment 6 green
+  - [x] 6.6 Gate: increment 6 green
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (which includes `e2e/smoke-axe-ui.spec.ts`, so zero app-UI axe violations is required). Fix any failure, including `smoke-honesty` and the Possession locators.
     - _Requirements: 13.1, 13.4_
 
-- [ ] 7. Increment 7: Atmosphere
-  - [ ] 7.1 Implement the heartbeat rate function
+- [x] 7. Increment 7: Atmosphere
+  - [x] 7.1 Implement the heartbeat rate function
     - Create `src/core/heartbeatRate.ts` with `heartbeatRate(barrierCount)` returning pulses per second, 0.5 at 1 barrier, rising monotonically, capped at 2. It is only called for counts of 1 or more.
     - _Requirements: 7.3_
 
@@ -254,11 +254,11 @@ Rules that apply to every task:
     - Create `src/core/heartbeatRate.props.test.ts`.
     - **Validates: Requirements 7.3**
 
-  - [ ] 7.3 Add motes, fog and the Heartbeat_Vignette
+  - [x] 7.3 Add motes, fog and the Heartbeat_Vignette
     - Create `src/ui/Atmosphere.tsx`: one `aria-hidden` Decorative_Canvas with 150 to 400 motes drifting through the Candle_Glow and fog along the bottom, as a Frame_Loop effect. Add the vignette with a pulse step of 0.15 or less per pulse, gated on `flashBudget.request`. Pause while the document is hidden through the loop's visibility handling. Calm_Mode renders none of it.
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 10.8, 11.3, 12.5_
 
-  - [ ] 7.4 Add synthesized sound and the Sound_Toggle
+  - [x] 7.4 Add synthesized sound and the Sound_Toggle
     - Create `src/ui/sound.ts` with a WebAudio drone started from the toggle click and a soft crack on Shatter start while the toggle is on. Off by default, `aria-pressed`, all nodes released within 500 ms of switching off, no audio files, no network. When `AudioContext` is missing, disable it and show "Sound is unavailable in this browser." Sound stays available under Calm_Mode.
     - _Requirements: 7.7, 7.8, 7.9, 7.10, 7.11, 7.12, 7.13_
 
@@ -266,12 +266,12 @@ Rules that apply to every task:
     - Test the mote count range, no frames scheduled under Calm_Mode, toggle state, the unavailable message, and node release on switch-off with a fake `AudioContext`.
     - _Requirements: 7.1, 7.7, 7.10, 7.12, 9.6_
 
-  - [ ] 7.6 Gate: increment 7 green
+  - [x] 7.6 Gate: increment 7 green
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (which includes `e2e/smoke-axe-ui.spec.ts`, so zero app-UI axe violations is required). Fix any failure.
     - _Requirements: 13.1, 13.4_
 
-- [ ] 8. Increment 8: The arrival, plus release checks
-  - [ ] 8.1 Implement the Intro
+- [x] 8. Increment 8: The arrival, plus release checks
+  - [x] 8.1 Implement the Intro
     - Create `src/ui/Intro.tsx`: dark screen, flickering candle, unlit mirror, finger-drawn SVG Tagline stroke over real DOM text present from first render, then a glow on the demo picker. Flicker and stroke gate on `flashBudget.request` and stay at 3 brightness changes per second or fewer.
     - Any key, click or tap ends it at once. "Reveal the twin" during the Intro ends it and proceeds. It runs once per page load and skips under Calm_Mode. Never block the Top_Bar controls.
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10_
@@ -280,21 +280,21 @@ Rules that apply to every task:
     - Test that the Tagline text is in the DOM at first render, skip on any input, once per load, Calm_Mode skip, and that Reveal during the Intro both ends it and starts the reveal.
     - _Requirements: 8.4, 8.5, 8.7, 8.8, 8.10_
 
-  - [ ] 8.3 Add the Calm_Mode e2e spec
+  - [x] 8.3 Add the Calm_Mode e2e spec
     - Add an e2e spec that turns on Calm_Mode and checks that no element has a running CSS animation, the Frame_Loop reports not running, and every Monster is visible.
     - The app-UI axe spec already exists from task 1.12 and keeps running in every gate. Extend it only to also cover the Intro and Calm_Mode states if that can be done without changing its bakery-reveal test.
     - _Requirements: 13.7, 9.3, 9.4, 9.5, 9.6_
 
-  - [ ] 8.4 Add the frame-budget receipt script
+  - [x] 8.4 Add the frame-budget receipt script
     - Add a script under `scripts/` that records the per-frame draw time of all Effects (headless Playwright run) and writes it to `receipts.json` through `npm run receipts`. The number is never hand-edited.
     - _Requirements: 12.8_
 
-  - [ ] 8.5 Gate: increment 8 green
+  - [x] 8.5 Gate: increment 8 green
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (including `e2e/smoke-axe-ui.spec.ts` and the Calm_Mode spec). Confirm `package.json` has no new `dependencies` or `devDependencies`, and that no network request happens at runtime. Fix any failure.
     - _Requirements: 13.1, 13.4, 13.11, 13.12_
 
 - [ ] 9. Final: full suite and commit
-  - [ ] 9.1 Run the full suite and commit
+  - [-] 9.1 Run the full suite and commit
     - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (including `e2e/smoke-axe-ui.spec.ts`), plus `npm run receipts`. Confirm `src/core` existing files are unchanged with `git diff --stat` and that exported specs for the demo pages are byte-identical.
     - Commit the work with a real, descriptive message and no AI attribution anywhere.
     - _Requirements: 13.1, 13.2, 13.4, 13.13, 13.14_

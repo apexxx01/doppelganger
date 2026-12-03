@@ -199,26 +199,26 @@ Implement the complete Doppelgänger mirror-core foundation: project scaffold, p
   - Iframe load timeout: if `load` does not fire within a reasonable threshold, transition to `error` with the timeout message
   - _Requirements: R3.3, R6.1, R7.3, R7.4, R8.2, R9.5, R9.6, R9.7_
 
-- [~] 28. Checkpoint — UI complete
+- [ ] 28. Checkpoint — UI complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [~] 29. Create e2e/smoke-load.spec.ts
+- [ ] 29. Create e2e/smoke-load.spec.ts
   - Playwright test: navigate to `localhost:5173`, assert main heading visible, assert textarea and picker present with non-empty accessible names via `page.accessibility.snapshot()`
   - _Requirements: R1.10, R9.1, R9.8_
 
-- [~] 30. Create e2e/smoke-demo-audit.spec.ts
+- [ ] 30. Create e2e/smoke-demo-audit.spec.ts
   - Playwright test: select "Foxglove Bakery" from the picker, click "Reveal the twin", wait up to 10 seconds for at least one `.mark` element to appear in the DOM
   - _Requirements: R2.7, R6.10_
 
-- [~] 31. Create e2e/smoke-honesty.spec.ts
+- [ ] 31. Create e2e/smoke-honesty.spec.ts
   - Playwright test: complete any audit, assert honesty note is visible and its `textContent` matches `"Automated checks find only some barriers. A clean mirror is not a certificate."` exactly
   - _Requirements: R8.2, R8.3_
 
-- [~] 32. Create e2e/smoke-contrast.spec.ts
+- [ ] 32. Create e2e/smoke-contrast.spec.ts
   - Playwright test: for each of the three demo pages, inject and run axe-core in the real browser context, assert at least one `color-contrast` violation — this is the only place `color-contrast` is verifiable (jsdom has no layout engine)
   - _Requirements: R2.3, R2.7_
 
-- [~] 33. Final verification and commit
+- [ ] 33. Final verification and commit
   - Run `npm run lint && npm test -- --run && npm run build` and confirm all three commands exit with code 0
   - Run `git add -A && git commit -m "bootstrap mirror-core foundation"`
   - No code changes in this task — only verification and commit

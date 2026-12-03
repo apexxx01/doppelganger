@@ -313,6 +313,335 @@
         "chatSessionId": "sess_70c63fd5-e7c9-41ea-ac28-bcfbcb51efde",
         "timestamp": 1796319920094
       }
+    ],
+    "5.1 Implement Creature culling": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267008
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320275662
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320412137
+      }
+    ],
+    "5.2 Replace MonsterMark with static Creatures": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267059
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320276091
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320412519
+      }
+    ],
+    "5.4 Animate Creatures and apply culling": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267100
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320415473
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320553772
+      }
+    ],
+    "5.6 Gate: increment 5 green": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267134
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320557061
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320598796
+      }
+    ],
+    "6.1 Add the speaking signal, tremble and oxblood glow": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267170
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320602434
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320702074
+      }
+    ],
+    "6.2 Add the chromatic-aberration shiver": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267205
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320705582
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320833973
+      }
+    ],
+    "6.3 Add the ghostly Caption": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267237
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320838676
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320989186
+      }
+    ],
+    "6.4 Add the \"Hear it healed\" ash dissolve": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267272
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320992379
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321119877
+      }
+    ],
+    "6.6 Gate: increment 6 green": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267307
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321123268
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321175773
+      }
+    ],
+    "7.1 Implement the heartbeat rate function": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267340
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321180350
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321208429
+      }
+    ],
+    "7.3 Add motes, fog and the Heartbeat_Vignette": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267370
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321214914
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321311785
+      }
+    ],
+    "7.4 Add synthesized sound and the Sound_Toggle": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267400
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321315083
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321431468
+      }
+    ],
+    "7.6 Gate: increment 7 green": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267429
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321431913
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321473998
+      }
+    ],
+    "8.1 Implement the Intro": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267460
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321477942
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321657031
+      }
+    ],
+    "8.3 Add the Calm_Mode e2e spec": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267498
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321660686
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321760162
+      }
+    ],
+    "8.4 Add the frame-budget receipt script": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267525
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321661090
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321760532
+      }
+    ],
+    "8.5 Gate: increment 8 green": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267554
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321764027
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321814366
+      }
+    ],
+    "9.1 Run the full suite and commit": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320267587
+      },
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321818415
+      }
+    ],
+    "5. Increment 5: Living monsters": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796320598828
+      }
+    ],
+    "6. Increment 6: Possession effects": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321175805
+      }
+    ],
+    "7. Increment 7: Atmosphere": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321474027
+      }
+    ],
+    "8. Increment 8: The arrival, plus release checks": [
+      {
+        "executionId": "077fa77c-0a39-412d-b246-79f952f8097a",
+        "chatSessionId": "sess_fce27076-7fd8-43ac-bb6f-787dab052954",
+        "timestamp": 1796321814399
+      }
     ]
   }
 }
