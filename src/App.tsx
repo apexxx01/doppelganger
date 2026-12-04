@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FrameLoopContext, useCreateFrameLoop } from './ui/useFrameLoop';
 import { createFlashBudget } from './core/flashBudget';
 import { sanitize } from './core/sanitize';
@@ -11,8 +11,7 @@ import { Mirror } from './ui/Mirror';
 import { BestiaryDrawer } from './ui/BestiaryDrawer';
 import { Dock } from './ui/Dock';
 import { BindDialog } from './ui/BindDialog';
-import { Intro } from './ui/Intro';
-import { PortalScene } from './ui/PortalScene';
+import { Arrival } from './ui/arrival/Arrival';
 import type { ShatterRequest } from './ui/Shatter';
 import { useSound } from './ui/sound';
 import styles from './App.module.css';
@@ -27,7 +26,19 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
   const [state, setState] = useState<AppState>({ phase: 'idle' });
   const [showStructural, setShowStructural] = useState(false);
   const [bindOpen, setBindOpen] = useState(false);
-  const [glowPicker, setGlowPicker] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  const focusWorkspace = useRef(false);
+  const enter = useCallback(() => {
+    focusWorkspace.current = true;
+    setEntered(true);
+  }, []);
+  useLayoutEffect(() => {
+    if (entered && focusWorkspace.current) {
+      focusWorkspace.current = false;
+      workspaceRef.current?.focus();
+    }
+  }, [entered]);
   const bindDialog = useRef<HTMLDialogElement>(null);
   const bindButton = useRef<HTMLButtonElement>(null);
   const [shatter, setShatter] = useState<ShatterRequest | null>(null);
@@ -72,6 +83,7 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
   }, []);
 
   const reveal = useCallback((req: RevealRequest, origin: { x: number; y: number } | null) => {
+    setEntered(true);
     const raw = req.source === 'paste' ? req.html : DEMO_HTML[req.demo];
     const label = req.source === 'paste' ? 'your page' : DEMO_LABELS[req.demo];
     const cleanHtml = sanitize(raw);
@@ -128,20 +140,19 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
   };
   return (
     <FrameLoopContext.Provider value={frameLoopValue}>
-    <div className={styles.app} data-calm={calm ? '' : undefined}>
-      <TopBar
-        busy={busy}
-        error={state.phase === 'error' ? state.message : null}
-        onReveal={reveal}
-        calm={calm}
-        calmLocked={calmLocked}
-        onToggleCalm={toggleCalm}
-        glowPicker={glowPicker}
-      />
-      <Intro calm={calm} idle={!showMirror} onGlow={setGlowPicker} />
-
+    <div className={styles.app} data-arrival={!entered ? '' : undefined} data-calm={calm ? '' : undefined}>
       <main className={styles.main}>
-        <section className={styles.stage} aria-label="The mirror">
+        {!entered && <Arrival calm={calm} onEnter={enter} />}
+        <div className={styles.workspace} ref={workspaceRef} role="region" aria-label="Audit workspace" tabIndex={-1}>
+          <TopBar
+            busy={busy}
+            error={state.phase === 'error' ? state.message : null}
+            onReveal={reveal}
+            calm={calm}
+            calmLocked={calmLocked}
+            onToggleCalm={toggleCalm}
+          />
+          <section className={styles.stage} aria-label="The mirror">
           <div className={styles.mirrorWrap} data-audit={showMirror ? '' : undefined}>
           {showMirror ? (
             <Mirror
@@ -167,8 +178,8 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
             <div className={styles.empty}>
               <div className={styles.heroCopy}>
                 <p className={styles.heroLabel}>Web accessibility audit</p>
-                <h2 className={styles.emptyLead}><span>Every site</span> <span>has an</span> <em>evil twin.</em></h2>
-                <p className={styles.emptyBody}>See where a page shuts people out. Turn each finding into a repair task for Kiro.</p>
+                <h2 className={styles.emptyLead}>The glass is still.</h2>
+                <p className={styles.emptyBody}>Choose a demo or paste your HTML. Find the barriers and turn them into repair tasks for Kiro.</p>
                 <button
                   type="button"
                   className={styles.heroAction}
@@ -183,7 +194,6 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
                   Try Foxglove Bakery <span aria-hidden="true">↗</span>
                 </button>
               </div>
-              <PortalScene calm={calm} />
             </div>
           )}
           <BestiaryDrawer
@@ -195,8 +205,8 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
             onToggleStructural={() => { setShowStructural((v) => !v); }}
           />
           </div>
-        </section>
-
+          </section>
+        </div>
       </main>
 
       <Dock

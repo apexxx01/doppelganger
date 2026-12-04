@@ -39,6 +39,8 @@
   --glow-candle-dim: rgba(232, 179, 106, 0.18);  /* Candle_Glow falloff */
   --glow-oxblood:    rgba(122, 38, 48, 0.65);    /* Possession glow on the spoken element */
   --glow-quicksilver: rgba(244, 247, 248, 0.85); /* Seam specular edge, heal glint */
+  --room-black: #070506;
+  --candle-pale: #f5c88b;
   --candle-diameter: 220px;                      /* Candle_Glow size */
   /* ── Occult archive (cinematic-mirror) ───── */
   --plum-black:  #090a12;   /* page ground */

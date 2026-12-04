@@ -6,7 +6,7 @@ The barrier is the monster, never the user.
 
 Automated checks find only some barriers. A clean mirror is not a certificate.
 
-![A three-dimensional crystal with orbiting shards on the Doppelgänger welcome screen](docs/portal.png)
+![A candle illuminating the procedural antique mirror on the Doppelgänger welcome screen](docs/portal.png)
 
 [See the audit workspace with the mirror, Bestiary, Possession, and Kiro export](docs/mirror.png)
 
@@ -50,7 +50,8 @@ The Ward checks supported HTML edits for pages in `wards.json`. Colour contrast 
 - **Specs and steering** structured the mirror, Possession, and installable power. The exported EARS requirements tie each fix to a `DG-<rule>-<n>` ID and an affected element. [Project specs](.kiro/specs) · [Steering](.kiro/steering)
 - **Bug Fix spec** addressed keyboard focus in the mirror viewport. [Viewport keyboard focus spec](.kiro/specs/mirror-viewport-keyboard-focus-fix)
 - **Mirror redesign** used Kiro's requirements, design, and task runner to deliver independently testable increments, including the full-bleed layout and Candlelight. [Mirror redesign spec](.kiro/specs/mirror-redesign)
-- **Cinematic mirror** used Kiro to write the spec and implement the dark palette, brass mirror frame, impact labels, and controls. The initial artwork, the responsive Bestiary layout, and the paste editor fix were completed outside Kiro. The subsequent motion pass added the rotating crystal, pointer-driven camera, audit sweep, and animated results and export outside Kiro. [Cinematic mirror spec](.kiro/specs/cinematic-mirror)
+- **Cinematic mirror** used Kiro to write the spec and implement the dark palette, brass mirror frame, impact labels, and controls. The initial artwork, the responsive Bestiary layout, and the paste editor fix were completed outside Kiro. The motion pass added the audit sweep, animated results and export outside Kiro. [Cinematic mirror spec](.kiro/specs/cinematic-mirror)
+- **Cursed mirror** replaces the arrival with a procedural Three.js scene. This follow-up was developed outside Kiro. [Cursed mirror spec](.kiro/specs/cursed-mirror)
 - **Agent hooks** use `PreToolUse` to compare the current and proposed HTML. A detected regression exits with code `2` and names the matching requirement. The `PostFileSave` hook rechecks which wards remain. [Ward implementation](packages/ward/ward.mjs) · [Demo hooks](haunted-shop/.kiro/hooks)
 - **Kiro power** packages steering, banish instructions, and the Ward for other repositories. [Doppelgänger power](power/doppelganger)
 
