@@ -41,16 +41,18 @@
   --glow-quicksilver: rgba(244, 247, 248, 0.85); /* Seam specular edge, heal glint */
   --candle-diameter: 220px;                      /* Candle_Glow size */
   /* ── Occult archive (cinematic-mirror) ───── */
-  --plum-black:  #0c070b;   /* page ground */
-  --charcoal:    #17121a;   /* raised surfaces */
-  --plum:        #221823;   /* inputs, panels */
-  --ivory:       #efe6d4;   /* editorial type */
-  --ivory-dim:   #cbbfa9;   /* secondary type */
+  --plum-black:  #090a12;   /* page ground */
+  --charcoal:    #151525;   /* raised surfaces */
+  --plum:        #201d32;   /* inputs, panels */
+  --ivory:       #f3f0f8;   /* editorial type */
+  --ivory-dim:   #c4c2d7;   /* secondary type */
   --brass:       #b08d4e;   /* action edges, frames */
   --brass-deep:  #5c4a2a;   /* frame shadow */
   --brass-pale:  #ecd69a;   /* Reveal fill */
   --mercury:     #cfd6db;   /* silver highlights */
-  --hairline:    rgb(176 141 78 / 0.45);
+  --hairline:    rgb(184 184 243 / 0.35);
+  --spectral:    #9ff9d5;
+  --violet:      #b29af8;
   --impact-critical: #f09aa5;
   --impact-serious:  #ecd69a;
   --impact-moderate: #9cc3d6;

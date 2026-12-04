@@ -16,7 +16,10 @@ The dark archive palette is defined in `tokens.css`. Component CSS modules style
 ## Constraints
 No new keyframes. Calm rules in `global.css` stay. Frames keep `sandbox="allow-same-origin"`.
 
-## Backdrop provenance
-The decorative WebP was made with the built-in image generation tool and compressed to 80 kB. The image brief follows.
+## Motion pass
+The welcome screen projects a faceted mesh and its orbiting shards with a perspective camera. Lighting follows the faces as they turn, and the camera eases toward pointer movement. Canvas paints on the existing application frame loop and draws a single static frame in Calm mode. The audit reveals with a short sweep, and selecting a Bestiary result brings its marker into view. The Kiro export enters on a short transition. The viewport, mouse and keyboard controls continue to use the live audit and spec bundle.
+
+## Prior backdrop provenance
+The first visual pass used a decorative WebP made with the built-in image generation tool. The projected scene replaced it. The original image brief follows.
 
 > Production raster background for an original cinematic Halloween web app about an accessibility audit hidden in a haunted mirror. Wide landscape 16:9, finely detailed dark fine-art editorial photograph, authentic tangible 19th-century blackened walnut and silver mercury mirror. An ornate oversized oval standing mirror is dead center, occupying the middle third, tall enough that its frame nearly meets top and bottom. The mirror glass is foggy near-black with very subtle ghostlike cool silver reflection near edges and dark empty center for a pale UI heading added separately. One cluster of two tiny beeswax candles with amber flames far bottom right, aged near-black walls, wisps of violet-gray smoke and a dusting of film grain, subdued slate violet and antique warm brass color grade. Gallery lighting, elegant and rich, headroom dark, deeply dark edges for reading. No text, lettering, people, skeletons, faces, logos, border, or interface. Minimal grounded horror, richly textured, avoid saturated orange or neon. Compose to retain central mirror when cropped to square.

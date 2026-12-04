@@ -22,60 +22,108 @@
   gap: var(--space-m);
 }
 .stage { display: grid; gap: var(--space-m); min-width: 0; }
-/* Keep the glass dark behind the title while the frame and candles retain their detail. */
+/* The audit and the opening scene share the viewport, with the scene as a distinct 3D stage. */
 .empty {
   position: relative;
+  isolation: isolate;
   display: grid;
-  gap: var(--space-m);
-  place-content: center;
-  justify-items: center;
-  text-align: center;
-  min-height: clamp(320px, 56vh, 720px);
-  padding: var(--space-xl) var(--space-m);
-  color: var(--ivory);
-  background-color: var(--plum-black);
-  background-image:
-    radial-gradient(ellipse at 50% 48%, rgb(8 5 8 / 0.64) 0 13%, rgb(8 5 8 / 0.16) 49%, rgb(8 5 8 / 0.32) 100%),
-    linear-gradient(0deg, rgb(8 5 8 / 0.48), transparent 32%),
-    url('./assets/mercury-chamber.webp');
-  background-size: cover;
-  background-position: center;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(0px, 1.25vw, 20px);
+  align-items: center;
+  min-height: min(660px, 76vh);
+  padding: 0 clamp(24px, 5.4vw, 92px);
+  overflow: hidden;
   border: 1px solid var(--hairline);
-  box-shadow: inset 0 0 0 6px var(--plum-black), inset 0 0 0 7px var(--hairline);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 77% 49%, #211438 0, transparent 48%),
+    radial-gradient(ellipse at 3% 96%, #112722, transparent 48%),
+    linear-gradient(145deg, #11101c, #080910 58%);
 }
-/* Hairline corner brackets */
-.empty::before, .empty::after {
+.empty::before {
   content: '';
   position: absolute;
-  width: 36px;
-  height: 36px;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.3;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(168 177 211 / 0.07) 3px 4px);
   pointer-events: none;
-  border: 0 solid var(--brass);
 }
-.empty::before { top: 18px; left: 18px; border-width: 1px 0 0 1px; }
-.empty::after { right: 18px; bottom: 18px; border-width: 0 1px 1px 0; }
-.empty p { margin: 0; }
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: clamp(12px, 1.7vw, 22px);
+  max-width: 620px;
+  animation: arrive 500ms ease-out both;
+}
+.heroLabel {
+  margin: 0;
+  color: var(--spectral);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 .emptyLead {
-  font-family: var(--font-bestiary);
-  font-size: clamp(2.4rem, 7vw, 4.5rem);
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-  color: var(--ivory);
-  text-shadow: 0 2px 24px rgb(0 0 0 / 0.8);
+  margin: 0;
+  font-size: clamp(3.2rem, 7.5vw, 7.2rem);
+  font-weight: 700;
+  line-height: 0.89;
+  letter-spacing: -0.08em;
 }
-.emptyLead::after {
-  content: '';
+.emptyLead span { display: block; }
+.emptyLead em {
   display: block;
-  width: 72px;
-  height: 1px;
-  margin: var(--space-m) auto 0;
-  background: linear-gradient(to right, transparent, var(--mercury), transparent);
+  margin: 0.04em 0 0 0.005em;
+  color: var(--spectral);
+  font-family: var(--font-bestiary);
+  font-weight: 400;
+  letter-spacing: -0.065em;
 }
 .emptyBody {
-  max-width: 38ch;
-  color: var(--ivory);
-  font-size: 1.05rem;
-  text-shadow: 0 1px 6px var(--plum-black), 0 0 18px var(--plum-black);
+  max-width: 37ch;
+  margin: 0;
+  color: var(--ivory-dim);
+  font-size: clamp(1rem, 1.45vw, 1.23rem);
+  line-height: 1.45;
+}
+.heroAction {
+  display: inline-flex;
+  gap: clamp(12px, 3vw, 36px);
+  align-items: center;
+  min-height: 50px;
+  padding: 9px 16px;
+  color: #091613;
+  background: var(--spectral);
+  border: 1px solid var(--spectral);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgb(118 252 209 / 0.18);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.heroAction:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgb(118 252 209 / 0.38); }
+.heroAction:active { transform: translateY(0); }
+.heroAction:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
+.heroAction span { font-size: 1.3em; line-height: 1; }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
+
+@media (max-width: 760px) {
+  .empty {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 38px clamp(15px, 5vw, 32px) 3rem;
+    border-radius: 14px;
+  }
+  .emptyLead { font-size: clamp(2.85rem, 11.5vw, 5.6rem); }
+  .heroCopy { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroCopy { animation: none; }
+  .heroAction { transition: none; }
 }
 @media (min-width: 900px) {
   .mirrorWrap[data-audit] {

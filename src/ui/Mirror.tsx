@@ -47,6 +47,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
   focusRef,
 ) {
   const hostRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
   const livingRef = useRef<HTMLIFrameElement>(null);
   const twinRef = useRef<HTMLIFrameElement>(null);
   const [twinLoaded, setTwinLoaded] = useState(0);
@@ -56,6 +57,11 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
   const markLayerRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef<{ x: number; y: number } | null>(null);
   const [rects, setRects] = useState<Map<string, MarkRect>>(new Map());
+  const attachViewport = useCallback((viewport: HTMLDivElement | null) => {
+    viewportRef.current = viewport;
+    if (typeof focusRef === 'function') focusRef(viewport);
+    else if (focusRef) focusRef.current = viewport;
+  }, [focusRef]);
 
   useCreatureAnimation(markLayerRef, pointerRef, rects, calm);
   useSpeakingEffect(markLayerRef, speakingEarId, calm);
@@ -96,6 +102,22 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
     return () => { ro.disconnect(); };
   }, [remeasure]);
 
+  useEffect(() => {
+    if (!selectedRuleId || (!showStructural && isStructuralRule(selectedRuleId))) return;
+    const selected = entries.find((entry) => entry.ruleId === selectedRuleId && rects.has(entry.earId));
+    const rect = selected ? rects.get(selected.earId) : undefined;
+    const viewport = viewportRef.current;
+    if (!rect || !viewport) return;
+
+    const center = rect.top + rect.height / 2;
+    if (center < viewport.scrollTop || center > viewport.scrollTop + viewport.clientHeight) {
+      viewport.scrollTo({
+        top: center - viewport.clientHeight / 2,
+        behavior: calm ? 'auto' : 'smooth',
+      });
+    }
+  }, [calm, entries, rects, selectedRuleId, showStructural]);
+
   return (
     <figure ref={hostRef} className={styles.mirror} aria-busy={busy ? 'true' : undefined}>
       <div className={styles.plaque}>
@@ -104,7 +126,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
       </div>
       <div className={styles.frame}>
         <div
-          ref={focusRef}
+          ref={attachViewport}
           className={styles.viewport}
           tabIndex={0}
           aria-label={`Mirror showing ${label}`}

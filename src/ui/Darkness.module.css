@@ -37,13 +37,13 @@
   padding: var(--space-xs) var(--space-s);
   color: var(--ivory);
   background: var(--plum-black);
-  border: 1px solid var(--brass);
-  border-radius: 2px;
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
   cursor: pointer;
 }
-.lightButton:hover:not(:disabled) { border-color: var(--brass-pale); }
+.lightButton:hover:not(:disabled) { border-color: var(--spectral); }
 .lightButton:focus-visible { outline: 3px solid var(--mercury); outline-offset: 2px; }
-.lightButton[aria-pressed='true'] { color: var(--plum-black); background: var(--brass-pale); border-color: var(--brass-pale); }
+.lightButton[aria-pressed='true'] { color: var(--plum-black); background: var(--spectral); border-color: var(--spectral); }
 .lightButton:disabled {
   cursor: default;
   color: var(--ivory-dim);

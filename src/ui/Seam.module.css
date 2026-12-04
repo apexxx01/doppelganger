@@ -36,10 +36,10 @@
   position: relative;
   width: 30px;
   height: 52px;
-  border-radius: 3px;
-  background: linear-gradient(160deg, #3a2d18, #14100a 60%, #2c2212);
-  border: 1px solid var(--brass-pale);
-  box-shadow: 0 0 0 2px #0c070b, 0 0 0 3px var(--brass), 0 4px 14px rgb(0 0 0 / 0.6);
+  border-radius: 8px;
+  background: linear-gradient(160deg, #38525d, #13152b 62%, #2c264a);
+  border: 1px solid var(--spectral);
+  box-shadow: 0 0 0 2px #111323, 0 0 14px rgb(170 255 223 / 0.45), 0 4px 14px rgb(0 0 0 / 0.6);
 }
 
 .grip::before,
@@ -56,6 +56,6 @@
 .grip::after { right: 3px; border-left-color: var(--mercury); }
 
 .thumb:focus-visible .grip {
-  outline: 3px solid var(--brass-pale);
+  outline: 3px solid var(--spectral);
   outline-offset: 5px;
 }

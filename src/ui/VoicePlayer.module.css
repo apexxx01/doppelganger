@@ -6,23 +6,23 @@
   color: var(--ivory);
   border: 1px solid var(--hairline);
   border-top-color: var(--brass);
-  border-radius: 2px;
+  border-radius: 7px;
 }
 .row { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: center; }
 .primary {
-  font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 2px; cursor: pointer;
-  color: var(--plum-black); background: var(--brass-pale); border: 1px solid var(--brass-pale);
+  font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 7px; cursor: pointer;
+  color: var(--plum-black); background: var(--violet); border: 1px solid var(--violet);
 }
 .control, .toggle {
-  font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 2px; cursor: pointer;
-  color: var(--ivory); background: transparent; border: 1px solid var(--brass);
+  font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 7px; cursor: pointer;
+  color: var(--ivory); background: transparent; border: 1px solid var(--hairline);
 }
 .toggle[aria-pressed='true'] { color: var(--plum-black); background: var(--mercury); border-color: var(--mercury); }
 .primary:focus-visible, .control:focus-visible, .toggle:focus-visible, .rate select:focus-visible {
   outline: 3px solid var(--mercury); outline-offset: 2px;
 }
 .rate { display: flex; gap: var(--space-s); align-items: center; }
-.rate select { font: inherit; padding: 6px 8px; border-radius: 2px; color: var(--ivory); background: var(--plum); border: 1px solid var(--brass); }
+.rate select { font: inherit; padding: 6px 8px; border-radius: 7px; color: var(--ivory); background: var(--plum); border: 1px solid var(--hairline); }
 .healedNote { margin: 0; max-width: var(--measure); font-size: 0.9rem; color: var(--ivory-dim); }
 .approximation { margin: 0; max-width: var(--measure); font-size: 0.9rem; color: var(--ivory-dim); }
 .message { margin: 0; max-width: var(--measure); color: var(--ivory); }

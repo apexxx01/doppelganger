@@ -12,6 +12,7 @@ import { BestiaryDrawer } from './ui/BestiaryDrawer';
 import { Dock } from './ui/Dock';
 import { BindDialog } from './ui/BindDialog';
 import { Intro } from './ui/Intro';
+import { PortalScene } from './ui/PortalScene';
 import type { ShatterRequest } from './ui/Shatter';
 import { useSound } from './ui/sound';
 import styles from './App.module.css';
@@ -39,6 +40,13 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
   const runId = useRef(0);
   const timer = useRef<number | undefined>(undefined);
   const twinDoc = useRef<Document | null>(null);
+  const focusOnReveal = useRef(false);
+  const focusMirror = useCallback((viewport: HTMLDivElement | null) => {
+    if (viewport && focusOnReveal.current) {
+      focusOnReveal.current = false;
+      viewport.focus({ preventScroll: true });
+    }
+  }, []);
   const sound = useSound();
   const { crack } = sound;
   const { calm, locked: calmLocked, toggle: toggleCalm } = useCalmMode();
@@ -137,6 +145,7 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
           <div className={styles.mirrorWrap} data-audit={showMirror ? '' : undefined}>
           {showMirror ? (
             <Mirror
+              ref={focusMirror}
               showStructural={showStructural}
               calm={calm}
               shatter={shatter}
@@ -156,8 +165,25 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
             />
           ) : (
             <div className={styles.empty}>
-              <p className={styles.emptyLead}>The glass is still.</p>
-              <p className={styles.emptyBody}>Pick a demo page or paste your own HTML, then reveal its twin: the page as some of its visitors meet it.</p>
+              <div className={styles.heroCopy}>
+                <p className={styles.heroLabel}>Web accessibility audit</p>
+                <h2 className={styles.emptyLead}><span>Every site</span> <span>has an</span> <em>evil twin.</em></h2>
+                <p className={styles.emptyBody}>See where a page shuts people out. Turn each finding into a repair task for Kiro.</p>
+                <button
+                  type="button"
+                  className={styles.heroAction}
+                  onClick={(event) => {
+                    focusOnReveal.current = true;
+                    reveal(
+                      { source: 'demo', demo: 'bakery' },
+                      event.detail === 0 ? null : { x: event.clientX, y: event.clientY },
+                    );
+                  }}
+                >
+                  Try Foxglove Bakery <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <PortalScene calm={calm} />
             </div>
           )}
           <BestiaryDrawer
