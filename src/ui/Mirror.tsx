@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { BestiaryEntry } from '../core/bestiary';
 import { SafeFrame } from './SafeFrame';
 import { Seam } from './Seam';
@@ -48,6 +48,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
 ) {
   const hostRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const twinLayerRef = useRef<HTMLDivElement>(null);
   const livingRef = useRef<HTMLIFrameElement>(null);
   const twinRef = useRef<HTMLIFrameElement>(null);
   const [twinLoaded, setTwinLoaded] = useState(0);
@@ -92,6 +93,17 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
     const doc = twinRef.current?.contentDocument;
     if (doc?.documentElement) haunt(doc, entries);
   }, [entries, twinLoaded, cleanHtml]);
+
+  useLayoutEffect(() => {
+    const layer = twinLayerRef.current;
+    if (calm || !shatter || !layer || typeof layer.animate !== 'function') return;
+    const reveal = layer.animate([
+      { opacity: 0 },
+      { opacity: 0, offset: 0.7, easing: 'cubic-bezier(.24,.72,.36,1)' },
+      { opacity: 1 },
+    ], { duration: 1285 });
+    return () => { reveal.cancel(); };
+  }, [calm, shatter]);
 
   useEffect(() => {
     remeasure();
@@ -154,6 +166,7 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
               }}
             />
             <div
+              ref={twinLayerRef}
               className={styles.twinLayer}
               style={{ clipPath: `inset(0 0 0 ${String(sliderPosition)}%)` }}
             >

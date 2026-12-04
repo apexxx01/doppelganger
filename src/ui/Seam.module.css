@@ -37,9 +37,11 @@
   width: 30px;
   height: 52px;
   border-radius: 8px;
-  background: linear-gradient(160deg, #38525d, #13152b 62%, #2c264a);
-  border: 1px solid var(--spectral);
-  box-shadow: 0 0 0 2px #111323, 0 0 14px rgb(170 255 223 / 0.45), 0 4px 14px rgb(0 0 0 / 0.6);
+  background:
+    linear-gradient(105deg, rgb(255 255 255 / 0.56), transparent 23% 76%, rgb(132 103 64 / 0.65)),
+    linear-gradient(160deg, #d7d0bd, #6f6c69 35%, #272421 68%, #a08a66);
+  border: 1px solid #e5d4b1;
+  box-shadow: 0 0 0 2px #15120f, 0 0 14px rgb(221 185 124 / 0.32), 0 4px 14px rgb(0 0 0 / 0.68);
 }
 
 .grip::before,
@@ -52,10 +54,10 @@
   margin-top: -5px;
   border: 5px solid transparent;
 }
-.grip::before { left: 3px; border-right-color: var(--mercury); }
-.grip::after { right: 3px; border-left-color: var(--mercury); }
+.grip::before { left: 3px; border-right-color: #f3eee3; }
+.grip::after { right: 3px; border-left-color: #f3eee3; }
 
 .thumb:focus-visible .grip {
-  outline: 3px solid var(--spectral);
+  outline: 3px solid #f0c87d;
   outline-offset: 5px;
 }

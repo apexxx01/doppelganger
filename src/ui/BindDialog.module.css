@@ -4,11 +4,11 @@
   padding: var(--space-m);
   border: 1px solid var(--hairline);
   border-radius: 7px;
-  background: linear-gradient(150deg, #201a38, var(--plum-black) 75%);
+  background: linear-gradient(150deg, #322019, var(--plum-black) 75%);
   color: var(--ivory);
   box-shadow: inset 0 0 0 5px var(--plum-black), inset 0 0 0 6px var(--hairline), 0 24px 60px rgb(0 0 0 / 0.8);
 }
-.dialog::backdrop { background: rgba(7, 8, 17, 0.83); }
+.dialog::backdrop { background: rgba(10, 6, 7, 0.84); }
 .close {
   font: inherit; font-weight: 700; cursor: pointer; margin-bottom: var(--space-s);
   padding: 8px 14px; border-radius: 7px; color: var(--ivory);

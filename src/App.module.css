@@ -24,7 +24,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-m);
 }
-.stage { display: grid; gap: var(--space-m); min-width: 0; padding-inline: clamp(var(--space-s), 2vw, var(--space-l)); }
+.stage { display: grid; gap: var(--space-s); min-width: 0; }
 /* The audit and the opening scene share the viewport, with the scene as a distinct 3D stage. */
 .empty {
   position: relative;
@@ -122,7 +122,7 @@
 @media (min-width: 900px) {
   .mirrorWrap[data-audit] {
     grid-template-columns: minmax(0, 1fr) clamp(15rem, 24vw, var(--drawer-width));
-    gap: clamp(var(--space-s), 1.25vw, var(--space-m));
+    gap: clamp(4px, 0.6vw, 10px);
   }
 }
 /* Laptop and desktop: the shell is exactly one viewport tall (Top_Bar, Mirror, Dock) and the Mirror takes the rest.

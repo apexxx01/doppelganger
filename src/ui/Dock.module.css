@@ -4,15 +4,15 @@
 .actions {
   display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center;
   padding: var(--space-s); border: 1px solid var(--hairline); border-radius: 10px;
-  background: linear-gradient(138deg, var(--charcoal), #111c24);
+  background: linear-gradient(138deg, var(--charcoal), #2b1a19);
 }
 .download { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; }
 .primary, .secondary {
   font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 7px; cursor: pointer;
   min-width: 14rem; min-height: 44px; max-width: 100%;
 }
-.primary { color: var(--plum-black); background: var(--spectral); border: 1px solid var(--spectral); box-shadow: 0 0 18px rgb(152 249 216 / 0.15); }
-.primary:hover { background: #c9ffe9; }
+.primary { color: var(--plum-black); background: var(--spectral); border: 1px solid var(--spectral); box-shadow: 0 0 18px rgb(246 188 128 / 0.15); }
+.primary:hover { background: #ffe2ae; }
 .secondary { color: var(--ivory); background: transparent; border: 1px solid var(--hairline); min-width: 0; }
 .secondary:hover { border-color: var(--spectral); }
 .primary:focus-visible, .secondary:focus-visible { outline: 3px solid var(--mercury); outline-offset: 4px; }

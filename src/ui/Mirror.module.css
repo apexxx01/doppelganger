@@ -17,20 +17,25 @@
   font-size: 0.85rem;
   border: 1px solid var(--hairline);
   border-radius: 8px;
-  background: linear-gradient(90deg, #1c1834, var(--charcoal));
+  background: linear-gradient(110deg, #241b13, #100e0d 68%, #1b1713);
+  box-shadow: inset 0 1px rgb(226 194 133 / 0.13), 0 4px 18px rgb(0 0 0 / 0.25);
 }
 .plaqueName { font-family: var(--font-bestiary); font-size: 1.2rem; color: var(--ivory); }
 .frame {
   position: relative;
-  /* Dark brass frame: a thin polished edge over a deep brass body */
+  /* A restrained gilt edge over dark, honest wood. */
   padding: var(--bezel-width);
-  border-radius: 12px;
-  background: linear-gradient(133deg, #7477a1, #28213d 23%, #16142b 61%, #4b7b78);
+  border-radius: 14px;
+  background:
+    linear-gradient(132deg, rgb(246 214 155 / 0.78), transparent 11% 76%, rgb(167 115 56 / 0.8)),
+    linear-gradient(105deg, #392919, #18130f 18%, #0b0a09 50%, #211810 82%, #4a3320);
   box-shadow:
-    0 0 0 1px #25243a,
-    inset 0 0 0 1px rgb(204 215 255 / 0.46),
-    inset 0 0 0 2px #161628,
-    0 18px 40px rgb(0 0 0 / 0.55);
+    0 0 0 1px rgb(235 195 124 / 0.33),
+    inset 0 0 0 1px rgb(248 221 169 / 0.48),
+    inset 0 0 0 3px rgb(13 10 8 / 0.96),
+    inset 0 0 15px 4px rgb(210 154 78 / 0.13),
+    0 18px 46px rgb(0 0 0 / 0.7),
+    0 0 50px rgb(188 112 48 / 0.08);
 }
 /* Hairline corner brackets over the glass; decorative only. */
 .spot {
@@ -39,8 +44,8 @@
   width: 22px;
   height: 22px;
   pointer-events: none;
-  border: 0 solid var(--spectral);
-  opacity: 0.8;
+  border: 0 solid #d5b676;
+  opacity: 0.68;
 }
 .spotTl { top: calc(var(--bezel-width) + 8px); left: calc(var(--bezel-width) + 8px); border-width: 1px 0 0 1px; }
 .spotTr { top: calc(var(--bezel-width) + 8px); right: calc(var(--bezel-width) + 8px); border-width: 1px 1px 0 0; }
@@ -52,7 +57,8 @@
   overflow-y: auto;
   overflow-x: hidden;
   border-radius: 7px;
-  background: var(--quicksilver);
+  background: #11100f;
+  box-shadow: inset 0 0 52px rgb(0 0 0 / 0.2);
   scrollbar-gutter: stable;
   outline: none;
 }
@@ -73,7 +79,7 @@
 }
 
 .twin {
-  filter: saturate(0.25) sepia(0.35) brightness(0.94);
+  filter: saturate(0.18) sepia(0.22) brightness(0.94) contrast(1.025);
 }
 
 .foxing {
@@ -82,12 +88,12 @@
   pointer-events: none;
   mix-blend-mode: multiply;
   background:
-    radial-gradient(circle at 12% 18%, rgb(168 134 79 / 0.35) 0 3%, transparent 9%),
-    radial-gradient(circle at 78% 9%, rgb(168 134 79 / 0.3) 0 2%, transparent 7%),
-    radial-gradient(circle at 63% 47%, rgb(122 38 48 / 0.16) 0 4%, transparent 12%),
-    radial-gradient(circle at 28% 72%, rgb(168 134 79 / 0.32) 0 3%, transparent 10%),
-    radial-gradient(circle at 88% 83%, rgb(168 134 79 / 0.28) 0 2%, transparent 8%),
-    linear-gradient(to right, rgb(36 26 23 / 0.18), transparent 30%, transparent 70%, rgb(36 26 23 / 0.24));
+    radial-gradient(ellipse at 50% 50%, transparent 49%, rgb(27 17 11 / 0.08) 73%, rgb(10 8 7 / 0.3) 100%),
+    radial-gradient(circle at 12% 18%, rgb(174 128 61 / 0.11) 0 2%, transparent 8%),
+    radial-gradient(circle at 78% 9%, rgb(174 128 61 / 0.09) 0 2%, transparent 7%),
+    radial-gradient(circle at 63% 47%, rgb(105 47 33 / 0.075) 0 3%, transparent 10%),
+    radial-gradient(circle at 28% 72%, rgb(174 128 61 / 0.1) 0 2%, transparent 9%),
+    radial-gradient(circle at 88% 83%, rgb(174 128 61 / 0.09) 0 2%, transparent 8%);
 }
 
 /* Shiver: red and cyan fringes at the Mirror edges, driven by --shiver-offset. Never takes pointer input. */
@@ -98,8 +104,8 @@
   pointer-events: none;
   opacity: 0;
   box-shadow:
-    inset var(--shiver-offset, 0px) 0 0 rgb(122 38 48 / 0.55),
-    inset calc(var(--shiver-offset, 0px) * -1) 0 0 rgb(120 190 200 / 0.45);
+    inset var(--shiver-offset, 0px) 0 0 rgb(184 112 55 / 0.38),
+    inset calc(var(--shiver-offset, 0px) * -1) 0 0 rgb(179 194 193 / 0.32);
 }
 
 .markLayer {
@@ -131,7 +137,8 @@
   font-family: var(--font-bestiary);
   font-size: 1.6rem;
   color: var(--ivory);
-  background: rgb(15 11 28 / 0.86);
+  background: rgb(14 12 11 / 0.9);
+  backdrop-filter: blur(3px);
 }
 
 .caption {
@@ -146,11 +153,6 @@
   color: var(--ivory);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .clouding { animation: breathe 1.8s ease-in-out infinite; }
-  @keyframes breathe { 50% { background: rgb(29 21 53 / 0.86); } }
-}
-
 /* The iframes paint over an outline drawn on the viewport itself, so the visible ring lives on the bezel frame */
 .frame:has(> .viewport:focus-visible) {
   outline: 3px solid var(--brass-pale);
@@ -163,24 +165,4 @@
   .frame { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
   .viewport { height: auto; min-height: 0; }
   .caption { padding: 0 var(--space-xs); }
-}
-
-/* A short sweep over the bevel gives each audit an arrival without moving the document or the seam. */
-.frame::after {
-  content: '';
-  position: absolute;
-  inset: var(--bezel-width);
-  z-index: 7;
-  pointer-events: none;
-  border-radius: 7px;
-  background: linear-gradient(108deg, transparent, rgb(149 255 218 / 0.24) 48% 51%, transparent);
-  animation: expose 860ms ease-out both;
-}
-@keyframes expose {
-  0% { opacity: 0.85; clip-path: inset(0 90% 0 0); }
-  75%, 100% { opacity: 0; clip-path: inset(0 0 0 90%); }
-}
-[data-calm] .frame::after { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .frame::after { display: none; }
 }

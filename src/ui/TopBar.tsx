@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import type { DemoName } from '../types';
 import { PasteField } from './PasteField';
 import { cx } from './cx';
@@ -31,10 +31,18 @@ export function TopBar({ busy, error, initialDemo = 'bakery', onReveal, calm, ca
   const [demo, setDemo] = useState<DemoName | ''>(initialDemo);
   const [collapseSignal, setCollapseSignal] = useState(0);
   const [lockedNotice, setLockedNotice] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
   const originRef = useRef<{ x: number; y: number } | null>(null);
   const pasteRef = useRef<HTMLTextAreaElement>(null);
+  const editorRef = useRef<HTMLDialogElement>(null);
+  const editorTrigger = useRef<HTMLButtonElement>(null);
+  const editorTitle = useId();
+  const editorField = useId();
   const hasPaste = html.trim().length > 0;
   const disabled = !hasPaste && demo === '';
+  useLayoutEffect(() => {
+    if (editorOpen) editorRef.current?.showModal();
+  }, [editorOpen]);
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -74,6 +82,17 @@ export function TopBar({ busy, error, initialDemo = 'bakery', onReveal, calm, ca
           Paste HTML
         </button>
         <button
+          type="button"
+          ref={editorTrigger}
+          className={cx(styles.secondary, styles.editorTrigger)}
+          aria-label="Open full HTML editor"
+          aria-haspopup="dialog"
+          title="Open full HTML editor"
+          onClick={() => { setEditorOpen(true); }}
+        >
+          <span aria-hidden="true">⤢</span>
+        </button>
+        <button
           type="submit"
           className={styles.reveal}
           disabled={disabled}
@@ -93,6 +112,28 @@ export function TopBar({ busy, error, initialDemo = 'bakery', onReveal, calm, ca
           Calm mode
         </button>
       </form>
+      {editorOpen && <dialog
+        className={styles.editor}
+        ref={editorRef}
+        aria-labelledby={editorTitle}
+        onClose={() => {
+          setEditorOpen(false);
+          editorTrigger.current?.focus();
+        }}
+      >
+        <h2 id={editorTitle}>Paste HTML</h2>
+        <label htmlFor={editorField}>HTML to audit</label>
+        <textarea
+          id={editorField}
+          rows={11}
+          spellCheck={false}
+          value={html}
+          onChange={(event) => { setHtml(event.target.value); }}
+        />
+        <button type="button" className={styles.reveal} onClick={() => { editorRef.current?.close(); }}>
+          Use this HTML
+        </button>
+      </dialog>}
       {calmLocked && lockedNotice && (
         <p className={styles.notice} role="status">Your system asks for reduced motion.</p>
       )}
