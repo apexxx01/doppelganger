@@ -12,30 +12,34 @@ interface PasteFieldProps {
 
 /**
  * The always-visible Paste_Field: one labelled textarea that is a one-row field
- * at rest and expands into a larger non-modal panel on focus (CSS `:focus-within`).
- * The panel is absolutely positioned, so the Mirror never shifts. Escape collapses
- * it and keeps the text.
+ * at rest and expands into a larger non-modal panel on focus. Escape collapses
+ * it and keeps the text. On narrow screens it stays expanded until explicitly
+ * closed so moving focus to a control below the editor does not move that control.
  */
 export function PasteField({ value, onChange, textareaRef, collapseSignal = 0 }: PasteFieldProps) {
-  const [escaped, setEscaped] = useState(false);
+  const [editor, setEditor] = useState<'pristine' | 'expanded' | 'collapsed'>('pristine');
   const [seenSignal, setSeenSignal] = useState(collapseSignal);
   // Derived state: a new collapse request collapses the panel without an effect.
   if (seenSignal !== collapseSignal) {
     setSeenSignal(collapseSignal);
-    setEscaped(true);
+    setEditor('collapsed');
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === 'Escape') {
       e.stopPropagation();
-      setEscaped(true);
-    } else if (escaped) {
-      setEscaped(false);
+      setEditor('collapsed');
+    } else if (editor === 'collapsed') {
+      setEditor('expanded');
     }
   }
 
   return (
-    <div className={styles.slot} data-collapsed={escaped ? 'true' : undefined}>
+    <div
+      className={styles.slot}
+      data-expanded={editor === 'expanded' ? '' : undefined}
+      data-collapsed={editor === 'collapsed' ? 'true' : undefined}
+    >
       <label htmlFor="paste-input" className={styles.label}>Or paste your page&apos;s HTML</label>
       <textarea
         id="paste-input"
@@ -46,8 +50,8 @@ export function PasteField({ value, onChange, textareaRef, collapseSignal = 0 }:
         placeholder="Paste your page's HTML…"
         value={value}
         onChange={(e) => { onChange(e.target.value); }}
-        onFocus={() => { setEscaped(false); }}
-        onClick={() => { setEscaped(false); }}
+        onFocus={() => { setEditor('expanded'); }}
+        onClick={() => { setEditor('expanded'); }}
         onKeyDown={onKeyDown}
       />
     </div>

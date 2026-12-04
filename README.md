@@ -48,7 +48,7 @@ The Ward checks supported HTML edits for pages in `wards.json`. Colour contrast 
 - **Specs and steering** structured the mirror, Possession, and installable power. The exported EARS requirements tie each fix to a `DG-<rule>-<n>` ID and an affected element. [Project specs](.kiro/specs) · [Steering](.kiro/steering)
 - **Bug Fix spec** addressed keyboard focus in the mirror viewport. [Viewport keyboard focus spec](.kiro/specs/mirror-viewport-keyboard-focus-fix)
 - **Mirror redesign** used Kiro's requirements, design, and task runner to deliver independently testable increments, including the full-bleed layout and Candlelight. [Mirror redesign spec](.kiro/specs/mirror-redesign)
-- **Cinematic mirror** used Kiro to write the spec and implement the dark palette, brass mirror frame, impact labels, and controls. Artwork and the responsive layout pass that moved the Bestiary beside the mirror were completed outside Kiro. [Cinematic mirror spec](.kiro/specs/cinematic-mirror)
+- **Cinematic mirror** used Kiro to write the spec and implement the dark palette, brass mirror frame, impact labels, and controls. Artwork, the responsive Bestiary layout, and a follow-up fix to keep Reveal clickable while the paste editor is open were completed outside Kiro. [Cinematic mirror spec](.kiro/specs/cinematic-mirror)
 - **Agent hooks** use `PreToolUse` to compare the current and proposed HTML. A detected regression exits with code `2` and names the matching requirement. The `PostFileSave` hook rechecks which wards remain. [Ward implementation](packages/ward/ward.mjs) · [Demo hooks](haunted-shop/.kiro/hooks)
 - **Kiro power** packages steering, banish instructions, and the Ward for other repositories. [Doppelgänger power](power/doppelganger)
 

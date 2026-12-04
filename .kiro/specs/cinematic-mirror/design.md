@@ -8,7 +8,7 @@ The dark archive palette is defined in `tokens.css`. Component CSS modules style
 
 ## Components
 - **App idle**: `.empty` is a centered stage with a hairline corner frame. CSS layers a shaded vignette over the locally bundled artwork to keep the lead readable. The illustration is decorative.
-- **TopBar**: dark bar, hairline bottom rule, labelled picker and paste field with brass borders, pale-gold Reveal, ghost secondary buttons.
+- **TopBar**: dark bar, hairline bottom rule, labelled picker and paste field with brass borders, pale-gold Reveal, ghost secondary buttons. The paste editor expands within its own column on wide screens and holds open its layout space on narrow screens until Escape or submission.
 - **Mirror**: brass frame with hairline inner border and corner brackets (replaces foxing blobs), a plaque above the frame with source name and barrier count taken from `entries`, a mercury Seam with brass grip.
 - **BestiaryDrawer**: each row shows severity and barrier type. Audit results sit beside the mirror at 900px and above, and below it on smaller screens. The desktop audit workspace constrains the mirror and findings panel to the space above the Dock, with independent scroll regions.
 - **Dock / BindDialog / BindPanel / VoicePlayer / Caption / Status / Honesty**: same palette, brass hairline groups, ivory serif status.

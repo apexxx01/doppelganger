@@ -10,7 +10,7 @@ Give the accessibility audit a cohesive occult archive design. This builds on `m
 4. WHEN audited, THE Mirror SHALL keep page art inside the sandboxed frames, surround them with a dark brass frame, keep the Seam operable, and show the source name and the loaded barrier count.
 5. THE Bestiary SHALL show each rule with its impact as text and a distinct colour per impact level, plus a rule type. WHILE viewing an audit, THE Bestiary SHALL sit beside the mirror at desktop widths and below it on smaller screens so it leaves the comparison controls and page visible.
 6. THE Dock, Bind dialog, status, empty, error, caption, export and opt-in effect controls SHALL share the same system.
-7. THE App SHALL add no animation loops, flashes, dependencies, workflow changes or test edits; Calm mode and reduced motion paths SHALL behave as before.
+7. THE App SHALL add no animation loops, flashes, dependencies, workflow changes or edits to existing tests; Calm mode and reduced motion paths SHALL behave as before.
 8. Counts SHALL come from the current audit state, never constants.
 9. THE layout SHALL keep the one-viewport desktop shell and SHALL NOT overflow horizontally at 390px.
 10. Text and controls SHALL keep contrast of at least 4.5:1 (3:1 for large text and component borders).

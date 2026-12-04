@@ -1,4 +1,4 @@
-/* The slot keeps a fixed one-row footprint. The textarea grows out of it, so nothing else moves. */
+/* On desktop the editor grows below its own column, leaving the actions beside it clickable. */
 .slot {
   position: relative;
   flex: 1 1 14rem;
@@ -39,11 +39,21 @@
   outline: 3px solid var(--mercury);
   outline-offset: 2px;
 }
-.slot:focus-within:not([data-collapsed]) .field {
+.slot[data-expanded]:focus-within .field {
   z-index: 20;
-  width: min(36rem, 90vw);
+  width: 100%;
   height: min(18rem, 50vh);
   overflow: auto;
   resize: vertical;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Wrapped toolbars put actions below the editor, so expansion must take up space in the layout. */
+@media (max-width: 1099px) {
+  .slot[data-expanded] { height: min(18rem, 50vh); }
+  .slot[data-expanded] .field {
+    height: 100%;
+    overflow: auto;
+    resize: none;
+  }
 }
