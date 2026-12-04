@@ -3,8 +3,10 @@
   z-index: 30;
   display: grid;
   gap: var(--space-xs);
-  padding: 0 clamp(var(--space-s), 2vw, var(--space-l));
-  background: var(--silver);
+  padding: var(--space-s) clamp(var(--space-s), 2vw, var(--space-l));
+  background: var(--charcoal);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 1px 0 rgb(207 214 219 / 0.08);
 }
 .form {
   display: flex;
@@ -15,65 +17,79 @@
 }
 .title {
   margin: 0;
+  flex: 1 1 100%;
   font-family: var(--font-bestiary);
   font-weight: 400;
   font-size: 1.9rem;
   line-height: 1;
-  color: var(--tarnish);
+  letter-spacing: 0.02em;
+  color: var(--ivory);
 }
-.field { display: flex; align-items: center; gap: var(--space-s); }
-.pickerLabel { font-weight: 700; color: var(--tarnish); font-size: 0.9rem; }
+.field { display: flex; align-items: center; gap: var(--space-s); flex: 1 1 100%; }
+.pickerLabel { font-weight: 700; color: var(--ivory-dim); font-size: 0.9rem; white-space: nowrap; }
 .picker {
   font: inherit;
   font-size: 0.9rem;
-  color: var(--ink);
-  background: #f9fbfb;
-  border: 1px solid #9aa6ac;
-  border-radius: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ivory);
+  background: var(--plum);
+  border: 1px solid var(--brass);
+  border-radius: 2px;
   padding: 6px 10px;
 }
-.pickerGlow { box-shadow: 0 0 0 3px var(--foxing), 0 0 14px 4px var(--glow-candle-dim); }
+.pickerGlow { box-shadow: 0 0 0 3px var(--brass), 0 0 14px 4px var(--glow-candle-dim); }
 .picker:focus-visible, .secondary:focus-visible, .reveal:focus-visible {
-  outline: 3px solid var(--oxblood);
+  outline: 3px solid var(--mercury);
   outline-offset: 2px;
 }
 .secondary {
   font: inherit;
   font-size: 0.9rem;
-  padding: 6px 12px;
-  color: var(--tarnish);
+  padding: 6px 14px;
+  color: var(--ivory);
   background: transparent;
-  border: 1px solid var(--tarnish);
-  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
   cursor: pointer;
 }
-.secondary[aria-pressed='true'] { color: var(--quicksilver); background: var(--tarnish); }
+.secondary:hover { border-color: var(--brass); }
+.secondary[aria-pressed='true'] { color: var(--plum-black); background: var(--mercury); border-color: var(--mercury); }
 .reveal {
   font: inherit;
   font-weight: 700;
-  padding: 8px 16px;
-  color: var(--quicksilver);
-  background: var(--tarnish);
-  border: 2px solid var(--foxing);
-  border-radius: 10px;
+  letter-spacing: 0.02em;
+  padding: 8px 20px;
+  color: var(--plum-black);
+  background: var(--brass-pale);
+  border: 1px solid var(--brass-pale);
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--charcoal), 0 0 0 3px var(--brass);
   cursor: pointer;
 }
-.reveal:hover:not(:disabled) { background: #3a2a24; }
-.reveal:disabled { cursor: not-allowed; color: #3d464f; background: #c9d0d3; border-color: #9aa6ac; }
-.notice { margin: 0; font-size: 0.85rem; color: var(--ink); }
+.reveal:hover:not(:disabled) { background: #f5e4b3; }
+.reveal:disabled { cursor: not-allowed; color: #a79c86; background: var(--plum); border-color: var(--hairline); box-shadow: none; }
+.notice { margin: 0; font-size: 0.85rem; color: var(--ivory-dim); }
 .error {
   padding: var(--space-s) var(--space-m);
-  color: var(--quicksilver);
-  background: var(--oxblood);
-  border-radius: 8px;
+  color: var(--ivory);
+  background: #3a141c;
+  border: 1px solid var(--impact-critical);
+  border-left-width: 4px;
+  border-radius: 2px;
 }
-
+@media (min-width: 700px) {
+  .title { flex: 0 0 auto; }
+  .field { flex: 0 1 auto; }
+  .picker { flex: 0 0 auto; }
+}
 /* Laptop: one compact row, title and controls shrink instead of wrapping. */
 @media (min-width: 1100px) {
+  .bar { padding-block: 0; }
   .form { flex-wrap: nowrap; gap: var(--space-s) var(--space-s); height: var(--topbar-height); min-height: 0; }
-  .title { font-size: 1.5rem; white-space: nowrap; }
+  .title { font-size: 1.5rem; white-space: nowrap; margin-right: var(--space-s); }
   .field { flex: 0 0 auto; }
-  .pickerLabel { font-size: 0.85rem; white-space: nowrap; }
+  .pickerLabel { font-size: 0.85rem; }
   .secondary, .reveal { white-space: nowrap; padding-block: 6px; }
-  .reveal { padding-inline: 12px; }
+  .reveal { padding-inline: 14px; }
 }

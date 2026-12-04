@@ -1,18 +1,19 @@
 /* The Dock has no entrance animation and no stacking context of its own, so the Caption can sit over the Mirror's bottom edge. */
-.dock { position: relative; display: grid; gap: var(--space-s); padding: 0 clamp(var(--space-s), 2vw, var(--space-l)); }
-.verdict { display: grid; gap: var(--space-s); }
+.dock { position: relative; display: grid; gap: var(--space-s); padding: 0 clamp(var(--space-s), 2vw, var(--space-l)); min-width: 0; }
+.verdict { display: grid; gap: var(--space-s); min-width: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; }
 .download { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; }
 .primary, .secondary {
-  font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 8px; cursor: pointer;
-  min-width: 14rem; min-height: 44px;
+  font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 2px; cursor: pointer;
+  min-width: 14rem; min-height: 44px; max-width: 100%;
 }
-.primary { color: var(--tarnish); background: var(--quicksilver); border: 2px solid var(--tarnish); }
-.secondary { color: var(--ink); background: transparent; border: 2px solid var(--tarnish); min-width: 0; }
-.primary:focus-visible, .secondary:focus-visible { outline: 3px solid var(--foxing); outline-offset: 2px; }
-.saved { margin: 0; color: var(--ink); }
-.line { margin: 0; font-size: 0.85rem; color: #46505c; }
-
+.primary { color: var(--plum-black); background: var(--brass-pale); border: 1px solid var(--brass-pale); box-shadow: 0 0 0 2px var(--plum-black), 0 0 0 3px var(--brass); }
+.primary:hover { background: #f5e4b3; }
+.secondary { color: var(--ivory); background: transparent; border: 1px solid var(--brass); min-width: 0; }
+.secondary:hover { border-color: var(--brass-pale); }
+.primary:focus-visible, .secondary:focus-visible { outline: 3px solid var(--mercury); outline-offset: 4px; }
+.saved { margin: 0; color: var(--ivory); }
+.line { margin: 0; font-size: 0.85rem; color: var(--ivory-dim); }
 /* Laptop: a compact Dock so the Mirror keeps the space. Status on top, Possession beside the actions, honesty note below. */
 @media (min-width: 1100px) and (min-height: 600px) {
   .dock { gap: var(--space-xs); }
@@ -21,12 +22,11 @@
   .primary, .secondary { padding-block: 6px; min-height: 40px; }
   .line { font-size: 0.8rem; }
 }
-
-.footRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); }
+.footRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); padding-top: var(--space-xs); border-top: 1px solid var(--hairline); }
 .sound {
-  font: inherit; font-size: 0.85rem; padding: 4px 12px; color: var(--tarnish); background: transparent;
-  border: 1px solid var(--tarnish); border-radius: 8px; cursor: pointer;
+  font: inherit; font-size: 0.85rem; padding: 4px 12px; color: var(--ivory); background: transparent;
+  border: 1px solid var(--hairline); border-radius: 2px; cursor: pointer;
 }
-.sound[aria-pressed='true'] { color: var(--quicksilver); background: var(--tarnish); }
-.sound:disabled { cursor: not-allowed; color: #3d464f; border-color: #6b747c; }
-.sound:focus-visible { outline: 3px solid var(--foxing); outline-offset: 2px; }
+.sound[aria-pressed='true'] { color: var(--plum-black); background: var(--mercury); border-color: var(--mercury); }
+.sound:disabled { cursor: not-allowed; color: #a79c86; border-color: var(--hairline); }
+.sound:focus-visible { outline: 3px solid var(--mercury); outline-offset: 2px; }

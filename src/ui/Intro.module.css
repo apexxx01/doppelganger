@@ -15,15 +15,15 @@
 .root[data-intro='playing'] {
   place-items: center;
   padding-bottom: 0;
-  background: #0b0807;
-  color: var(--quicksilver);
+  background: var(--plum-black);
+  color: var(--ivory);
 }
-.root[data-intro='done'] { color: var(--ink); }
+.root[data-intro='done'] { color: var(--ivory-dim); }
 
 .glass {
   position: absolute;
   inset: 18vh 18vw;
-  border: 2px solid var(--foxing);
+  border: 1px solid var(--brass);
   background: radial-gradient(
     ellipse at 50% 60%,
     rgba(232, 179, 106, calc(0.28 * var(--intro-candle))) 0%,
@@ -53,8 +53,9 @@
 .tagline {
   margin: 0;
   font-family: var(--font-bestiary);
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   line-height: 1.3;
+  padding-inline: var(--space-m);
 }
 .stroke {
   width: 100%;

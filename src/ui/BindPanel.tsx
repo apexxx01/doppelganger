@@ -27,8 +27,8 @@ export function BindPanel({ entries, pageName }: BindPanelProps) {
     <section className={styles.panel} aria-labelledby="bind-heading">
       <h2 id="bind-heading" className={styles.heading}>Bind them with Kiro</h2>
       <p className={styles.lead}>
-        Each barrier becomes an EARS acceptance criterion and a Kiro task. Run the tasks in Kiro, and the
-        ward hook stops any of them from coming back.
+        Each barrier becomes an EARS acceptance criterion and a Kiro task. The Ward checks supported
+        edits for regressions before Kiro writes them.
       </p>
       <div className={styles.row}>
         <label htmlFor="source-path">Page file in your repo</label>

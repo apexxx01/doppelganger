@@ -134,7 +134,7 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
 
       <main className={styles.main}>
         <section className={styles.stage} aria-label="The mirror">
-          <div className={styles.mirrorWrap}>
+          <div className={styles.mirrorWrap} data-audit={showMirror ? '' : undefined}>
           {showMirror ? (
             <Mirror
               showStructural={showStructural}
@@ -157,10 +157,11 @@ export function App({ shatterSeedOverride }: AppProps = {}) {
           ) : (
             <div className={styles.empty}>
               <p className={styles.emptyLead}>The glass is still.</p>
-              <p>Pick a demo page or paste your own HTML, then reveal its twin: the page as some of its visitors meet it.</p>
+              <p className={styles.emptyBody}>Pick a demo page or paste your own HTML, then reveal its twin: the page as some of its visitors meet it.</p>
             </div>
           )}
           <BestiaryDrawer
+            phase={state.phase}
             entries={state.phase === 'audited' ? state.entries : []}
             selectedRuleId={state.phase === 'audited' ? state.selectedRuleId : null}
             onSelect={selectRule}

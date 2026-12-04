@@ -35,12 +35,18 @@
   font: inherit;
   font-style: normal;
   padding: var(--space-xs) var(--space-s);
-  color: var(--quicksilver);
-  background: var(--tarnish);
-  border: 1px solid var(--foxing);
+  color: var(--ivory);
+  background: var(--plum-black);
+  border: 1px solid var(--brass);
+  border-radius: 2px;
   cursor: pointer;
 }
-.lightButton:hover:not(:disabled) { background: #3a2b26; }
-.lightButton:focus-visible { outline: 3px solid var(--oxblood); outline-offset: 2px; }
-.lightButton[aria-pressed='true'] { color: var(--tarnish); background: var(--glow-candle); border-color: var(--tarnish); }
-.lightButton:disabled { cursor: default; }
+.lightButton:hover:not(:disabled) { border-color: var(--brass-pale); }
+.lightButton:focus-visible { outline: 3px solid var(--mercury); outline-offset: 2px; }
+.lightButton[aria-pressed='true'] { color: var(--plum-black); background: var(--brass-pale); border-color: var(--brass-pale); }
+.lightButton:disabled {
+  cursor: default;
+  color: var(--ivory-dim);
+  background: var(--plum);
+  border-color: var(--hairline);
+}

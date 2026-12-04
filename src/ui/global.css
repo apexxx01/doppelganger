@@ -1,16 +1,16 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: light; }
+html { color-scheme: dark; background: var(--plum-black); }
 body {
   margin: 0;
+  min-width: 0;
+  overflow-x: hidden;
   font-family: var(--font-ui);
   font-size: var(--font-size-base);
   line-height: var(--line-height);
-  color: var(--ink);
-  background:
-    radial-gradient(ellipse at 50% -10%, #f4f7f8 0%, var(--silver) 55%, #cdd5d9 100%) fixed;
+  color: var(--ivory);
+  background: var(--plum-black);
 }
 code { font-family: ui-monospace, Menlo, monospace; }
-
 /* Calm_Mode (mirror-redesign R9.5): no animation, no transition, except a
    0.01s opacity or colour change on elements that opt in with .calm-fade. */
 [data-calm] *,

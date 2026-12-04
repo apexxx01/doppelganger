@@ -11,11 +11,12 @@
   pointer-events: none;
   padding: var(--space-xs) var(--space-m);
   /* Opaque backing: #EFE6D4 on #120C0A is above 4.5:1 once the letters are in. */
-  background: #120c0a;
-  border-radius: 6px;
+  background: #0c070b;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
   text-align: center;
 }
-.line { margin: 0; font-size: 1.1rem; color: #efe6d4; text-shadow: 0 0 8px rgb(239 230 212 / 35%); }
+.line { margin: 0; font-size: 1.1rem; color: var(--ivory); text-shadow: 0 0 8px rgb(239 230 212 / 35%); }
 .word { display: inline-block; }
 
 @media (min-width: 1100px) and (min-height: 600px) {

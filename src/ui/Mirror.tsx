@@ -98,6 +98,10 @@ export const Mirror = forwardRef<HTMLDivElement, MirrorProps>(function Mirror(
 
   return (
     <figure ref={hostRef} className={styles.mirror} aria-busy={busy ? 'true' : undefined}>
+      <div className={styles.plaque}>
+        <span>Source: <span className={styles.plaqueName}>{label}</span></span>
+        {!busy && <span>{entries.length} audit {entries.length === 1 ? 'finding' : 'findings'}</span>}
+      </div>
       <div className={styles.frame}>
         <div
           ref={focusRef}

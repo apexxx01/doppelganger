@@ -2,29 +2,47 @@
   margin: 0;
   display: grid;
   gap: var(--space-s);
+  min-width: 0;
+  min-height: 0;
 }
 
+.plaque {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-l);
+  padding: 0 var(--space-xs) var(--space-xs);
+  color: var(--ivory-dim);
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.plaqueName { font-family: var(--font-bestiary); font-size: 1.2rem; color: var(--ivory); }
 .frame {
   position: relative;
-  /* Bezel: a thin tarnished border in --tarnish with a --foxing edge; no arch, no rounding */
+  /* Dark brass frame: a thin polished edge over a deep brass body */
   padding: var(--bezel-width);
-  background: var(--tarnish);
-  box-shadow: inset 0 0 0 1px var(--foxing);
+  background: linear-gradient(135deg, #6f5a33 0%, #2a2012 38%, #1a130a 62%, #6a5430 100%);
+  box-shadow:
+    0 0 0 1px #0c070b,
+    inset 0 0 0 1px rgb(236 214 154 / 0.55),
+    inset 0 0 0 2px #1a130a,
+    0 18px 40px rgb(0 0 0 / 0.55);
 }
-
-/* Foxing_Spots: decorative decay in the four corners, over the Bezel and glass */
+/* Hairline corner brackets over the glass; decorative only. */
 .spot {
   position: absolute;
   z-index: 5;
-  width: 56px;
-  height: 56px;
+  width: 22px;
+  height: 22px;
   pointer-events: none;
+  border: 0 solid var(--brass-pale);
+  opacity: 0.8;
 }
-.spotTl { top: 0; left: 0; background: radial-gradient(circle at 0 0, rgb(168 134 79 / 0.55) 0 28%, transparent 70%); }
-.spotTr { top: 0; right: 0; background: radial-gradient(circle at 100% 0, rgb(168 134 79 / 0.5) 0 24%, transparent 70%); }
-.spotBl { bottom: 0; left: 0; background: radial-gradient(circle at 0 100%, rgb(168 134 79 / 0.5) 0 24%, transparent 70%); }
-.spotBr { bottom: 0; right: 0; background: radial-gradient(circle at 100% 100%, rgb(168 134 79 / 0.55) 0 28%, transparent 70%); }
-
+.spotTl { top: calc(var(--bezel-width) + 8px); left: calc(var(--bezel-width) + 8px); border-width: 1px 0 0 1px; }
+.spotTr { top: calc(var(--bezel-width) + 8px); right: calc(var(--bezel-width) + 8px); border-width: 1px 1px 0 0; }
+.spotBl { bottom: calc(var(--bezel-width) + 8px); left: calc(var(--bezel-width) + 8px); border-width: 0 0 1px 1px; }
+.spotBr { bottom: calc(var(--bezel-width) + 8px); right: calc(var(--bezel-width) + 8px); border-width: 0 1px 1px 0; }
 .viewport {
   position: relative;
   height: clamp(320px, 70vh, 720px);
@@ -36,7 +54,7 @@
 }
 .viewport:focus-visible {
   /* An outline paints above the viewport's own background; an inset box-shadow can be covered by the child iframes. */
-  outline: 3px solid var(--oxblood);
+  outline: 3px solid var(--brass-pale);
   outline-offset: -3px;
 }
 
@@ -108,18 +126,20 @@
   place-items: center;
   font-family: var(--font-bestiary);
   font-size: 1.6rem;
-  color: var(--quicksilver);
-  background: rgb(36 26 23 / 0.72);
+  color: var(--ivory);
+  background: rgb(12 7 11 / 0.8);
 }
 
 .caption {
   display: flex;
   justify-content: space-between;
-  padding: 0 var(--space-l);
+  padding: var(--space-xs) var(--space-s) 0;
+  align-items: center;
+  gap: var(--space-s);
   font-family: var(--font-bestiary);
   font-style: italic;
   font-size: 1.05rem;
-  color: var(--ink);
+  color: var(--ivory);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -129,14 +149,14 @@
 
 /* The iframes paint over an outline drawn on the viewport itself, so the visible ring lives on the bezel frame */
 .frame:has(> .viewport:focus-visible) {
-  outline: 3px solid var(--oxblood);
+  outline: 3px solid var(--brass-pale);
   outline-offset: 4px;
 }
 
 /* Desktop shell: the Bezel runs edge to edge and the viewport fills the space the shell gives it. */
 @media (min-width: 1100px) and (min-height: 600px) {
-  .mirror { height: 100%; grid-template-rows: minmax(0, 1fr) auto; }
+  .mirror { height: 100%; grid-template-rows: auto minmax(0, 1fr) auto; }
   .frame { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
   .viewport { height: auto; min-height: 0; }
-  .caption { padding: 0 var(--space-m); }
+  .caption { padding: 0 var(--space-xs); }
 }

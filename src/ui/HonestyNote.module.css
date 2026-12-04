@@ -2,11 +2,10 @@
   margin: 0;
   max-width: var(--measure);
   font-size: 0.95rem;
-  color: var(--ink);
+  color: var(--ivory-dim);
   padding-left: var(--space-s);
-  border-left: 3px solid var(--foxing);
+  border-left: 1px solid var(--brass);
 }
-
 @media (min-width: 1100px) and (min-height: 600px) {
   .note { font-size: 0.82rem; }
 }
