@@ -1,5 +1,7 @@
 # Doppelgänger
 
+**Live app: [doppelganger-mirror.vercel.app](https://doppelganger-mirror.vercel.app)**
+
 Every website has an evil twin. Doppelgänger uses axe-core to reveal detectable accessibility barriers as monsters behind a cracked mirror. Bind with Kiro exports repair tasks and a Ward manifest. The Ward checks supported Kiro edits for regressions before they land.
 
 The barrier is the monster, never the user.
@@ -12,7 +14,7 @@ Automated checks find only some barriers. A clean mirror is not a certificate.
 
 ## Try the mirror
 
-1. Open the live app, pick a demo or paste HTML, and select **Reveal the twin**. [Live app](https://apexxx01.github.io/doppelganger/)
+1. Open the live app, pick a demo or paste HTML, and select **Reveal the twin**. [Live app](https://doppelganger-mirror.vercel.app)
 2. Move **Mirror reveal** by pointer or keyboard. Select a monster to inspect its rule, affected elements, and WCAG reference.
 3. Play **Hear it** in Possession for a spoken approximation of the accessibility tree. **Hear it healed** previews fallback names where available.
 4. Use **Bind with Kiro** to download `requirements.md`, `design.md`, `tasks.md`, and `wards.json` under `.kiro/specs/<page>-a11y/`. Unzip the bundle at the target repository root.
